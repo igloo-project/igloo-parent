@@ -17,6 +17,7 @@ import igloo.hibernateconfig.api.HibernateSearchAnalyzer;
 import igloo.hibernateconfig.api.HibernateSearchNormalizer;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Cacheable;
+import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -110,7 +111,8 @@ public class User extends GenericEntity<Long, User> implements IUser, INotificat
   @FullTextField(name = LAST_NAME_AUTOCOMPLETE, analyzer = HibernateSearchAnalyzer.TEXT)
   private String lastName;
 
-  @Basic
+  @Basic(optional = false)
+  @Column(unique = true)
   @Type(EmailAddressType.class)
   @FullTextField(
       name = EMAIL_ADDRESS_AUTOCOMPLETE,

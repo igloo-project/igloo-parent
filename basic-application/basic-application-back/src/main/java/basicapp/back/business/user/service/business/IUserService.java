@@ -11,31 +11,17 @@ import org.iglooproject.jpa.security.business.user.service.ICoreUserSecurityServ
 public interface IUserService
     extends ICoreUserSecurityService<User>, IGenericEntityService<Long, User> {
 
-  void saveBasicUser(User user, String password) throws SecurityServiceException, ServiceException;
+  void saveUserAdmin(User user) throws SecurityServiceException, ServiceException;
 
-  void saveTechnicalUser(User user, String password)
-      throws SecurityServiceException, ServiceException;
+  void updateRolesAdmin(User user) throws SecurityServiceException, ServiceException;
 
-  void onSignIn(User user);
+  void enableAdmin(User user) throws ServiceException, SecurityServiceException;
 
-  void onSignInFail(User user);
-
-  void setPassword(User user, String rawPassword) throws ServiceException, SecurityServiceException;
-
-  boolean hasPassword(User user);
-
-  void initPasswordRecoveryRequest(EmailAddress emailAddress)
-      throws SecurityServiceException, ServiceException;
-
-  void enable(User user) throws ServiceException, SecurityServiceException;
-
-  void disable(User user) throws ServiceException, SecurityServiceException;
+  void disableAdmin(User user) throws ServiceException, SecurityServiceException;
 
   void updateLastLoginDate(User user) throws ServiceException, SecurityServiceException;
 
   void updateLocale(User user, Locale locale) throws ServiceException, SecurityServiceException;
-
-  void updateRoles(User user) throws SecurityServiceException, ServiceException;
 
   void openAnnouncement(User user) throws ServiceException, SecurityServiceException;
 

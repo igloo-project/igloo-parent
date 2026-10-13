@@ -1,10 +1,11 @@
 package basicapp.back.security.service.controller;
 
+import static basicapp.back.security.model.BasicApplicationSecurityExpressionConstants.USER_RESET_PASSWORD_ADMIN;
+import static basicapp.back.security.model.BasicApplicationSecurityExpressionConstants.USER_UPDATE_PASSWORD_USER;
+
+import basicapp.back.business.common.model.EmailAddress;
 import basicapp.back.business.user.model.User;
-import basicapp.back.business.user.model.atomic.UserPasswordRecoveryRequestInitiator;
-import basicapp.back.business.user.model.atomic.UserPasswordRecoveryRequestType;
 import basicapp.back.business.user.model.atomic.UserType;
-import basicapp.back.security.model.BasicApplicationSecurityExpressionConstants;
 import basicapp.back.security.model.SecurityOptions;
 import org.iglooproject.commons.util.security.PermissionObject;
 import org.iglooproject.jpa.exception.SecurityServiceException;
@@ -13,34 +14,30 @@ import org.springframework.security.access.prepost.PreAuthorize;
 
 public interface ISecurityManagementControllerService {
 
-  @PreAuthorize(BasicApplicationSecurityExpressionConstants.USER_EDIT_PASSWORD)
-  void updatePassword(@PermissionObject User user, String password)
+  @PreAuthorize(USER_UPDATE_PASSWORD_USER)
+  void updatePasswordUser(@PermissionObject User user, String password)
       throws ServiceException, SecurityServiceException;
 
-  @PreAuthorize(BasicApplicationSecurityExpressionConstants.USER_RECOVERY_PASSWORD)
-  void initiatePasswordRecoveryRequest(
-      @PermissionObject User user,
-      UserPasswordRecoveryRequestType type,
-      UserPasswordRecoveryRequestInitiator initiator)
+  @PreAuthorize(USER_RESET_PASSWORD_ADMIN)
+  void resetPasswordAdmin(@PermissionObject User user)
       throws ServiceException, SecurityServiceException;
 
-  @PreAuthorize(BasicApplicationSecurityExpressionConstants.ADMIN_EDIT_PASSWORD)
-  void updatePassword(@PermissionObject User user, String password, User author)
+  void resetPasswordUser(EmailAddress emailAddress)
+      throws SecurityServiceException, ServiceException;
+
+  boolean isPasswordRecoveryRequestValid(User user, String token);
+
+  void updatePasswordUserFromRecoveryRequest(User user, String token, String password)
       throws ServiceException, SecurityServiceException;
 
-  @PreAuthorize(BasicApplicationSecurityExpressionConstants.ADMIN_RECOVERY_PASSWORD)
-  void initiatePasswordRecoveryRequest(
-      @PermissionObject User user,
-      UserPasswordRecoveryRequestType type,
-      UserPasswordRecoveryRequestInitiator initiator,
-      User author)
-      throws ServiceException, SecurityServiceException;
-
-  boolean checkPassword(String password, User user);
+  @PreAuthorize(USER_UPDATE_PASSWORD_USER)
+  boolean checkPassword(@PermissionObject User user, String password);
 
   boolean isPasswordExpired(User user);
 
-  boolean isPasswordRecoveryRequestExpired(User user);
+  void onSignIn(User user);
+
+  void onSignInFail(String username);
 
   SecurityOptions getSecurityOptions(UserType userType);
 

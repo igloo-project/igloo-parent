@@ -5,6 +5,7 @@ import static org.iglooproject.spring.property.SpringSecurityPropertyIds.PASSWOR
 import static org.iglooproject.spring.property.SpringSecurityPropertyIds.PASSWORD_RECOVERY_REQUEST_EXPIRATION_MINUTES;
 import static org.iglooproject.spring.property.SpringSecurityPropertyIds.PASSWORD_RECOVERY_REQUEST_TOKEN_RANDOM_COUNT;
 
+import basicapp.back.business.common.model.EmailAddress;
 import basicapp.back.business.history.model.atomic.HistoryLogEventType;
 import basicapp.back.business.history.model.bean.HistoryLogAdditionalInformationBean;
 import basicapp.back.business.history.service.IHistoryLogService;
@@ -15,52 +16,60 @@ import basicapp.back.business.user.model.atomic.UserPasswordRecoveryRequestType;
 import basicapp.back.business.user.model.atomic.UserType;
 import basicapp.back.business.user.service.business.IUserService;
 import basicapp.back.security.model.SecurityOptions;
+import com.google.common.base.Preconditions;
 import com.google.common.collect.EvictingQueue;
 import com.google.common.collect.ImmutableMap;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.iglooproject.jpa.exception.SecurityServiceException;
 import org.iglooproject.jpa.exception.ServiceException;
 import org.iglooproject.spring.property.service.IPropertyService;
 import org.iglooproject.spring.util.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-@SuppressWarnings("squid:S6813")
 public class SecurityManagementServiceImpl implements ISecurityManagementService {
 
-  @Autowired private IUserService userService;
-
-  @Autowired private INotificationService notificationService;
-
-  @Autowired private IPropertyService propertyService;
-
-  @Autowired private IHistoryLogService historyLogService;
-
-  @Autowired private PasswordEncoder passwordEncoder;
-
-  private final SecurityOptions securityOptionsDefault;
+  private final IUserService userService;
+  private final INotificationService notificationService;
+  private final IPropertyService propertyService;
+  private final IHistoryLogService historyLogService;
+  private final PasswordEncoder passwordEncoder;
 
   private final Map<UserType, SecurityOptions> securityOptionsUsers;
 
   public SecurityManagementServiceImpl(
-      SecurityOptions securityOptionsDefault,
-      ImmutableMap<UserType, SecurityOptions> securityOptionsUsers) {
-    this.securityOptionsDefault = securityOptionsDefault;
+      IUserService userService,
+      INotificationService notificationService,
+      IPropertyService propertyService,
+      IHistoryLogService historyLogService,
+      PasswordEncoder passwordEncoder,
+      Map<UserType, SecurityOptions> securityOptionsUsers) {
+    this.userService = userService;
+    this.notificationService = notificationService;
+    this.propertyService = propertyService;
+    this.historyLogService = historyLogService;
+    this.passwordEncoder = passwordEncoder;
     this.securityOptionsUsers = ImmutableMap.copyOf(securityOptionsUsers);
   }
 
   @Override
-  public void updatePassword(User user, String password, User author)
+  public void updatePasswordUser(User user, String password)
       throws ServiceException, SecurityServiceException {
-    if (user == null || !StringUtils.hasText(password)) {
-      return;
-    }
+    updatePassword(user, password);
+  }
 
-    userService.setPassword(user, password);
+  private void updatePassword(User user, String password)
+      throws ServiceException, SecurityServiceException {
+    Objects.requireNonNull(user);
+    Preconditions.checkArgument(StringUtils.hasText(password));
+
+    setPassword(user, password);
     user.getPasswordInformation().setLastUpdateDate(Instant.now());
 
     if (getSecurityOptions(user).isPasswordHistoryEnabled()) {
@@ -83,21 +92,51 @@ public class SecurityManagementServiceImpl implements ISecurityManagementService
   }
 
   @Override
-  public void initiatePasswordRecoveryRequest(
+  public void resetPasswordAdmin(User user) throws ServiceException, SecurityServiceException {
+    if (user == null
+        || !user.isEnabled()
+        || !user.isNotificationEnabled()
+        || !getSecurityOptions(user).isPasswordAdminRecoveryEnabled()) {
+      return;
+    }
+
+    resetPassword(
+        user,
+        hasPassword(user)
+            ? UserPasswordRecoveryRequestType.RESET
+            : UserPasswordRecoveryRequestType.CREATION,
+        UserPasswordRecoveryRequestInitiator.ADMIN);
+  }
+
+  @Override
+  public void resetPasswordUser(EmailAddress emailAddress)
+      throws SecurityServiceException, ServiceException {
+    User user = userService.getByEmailAddressCaseInsensitive(emailAddress);
+
+    if (user == null
+        || !user.isEnabled()
+        || !user.isNotificationEnabled()
+        || !getSecurityOptions(user).isPasswordUserRecoveryEnabled()) {
+      return;
+    }
+
+    resetPassword(
+        user,
+        hasPassword(user)
+            ? UserPasswordRecoveryRequestType.RESET
+            : UserPasswordRecoveryRequestType.CREATION,
+        UserPasswordRecoveryRequestInitiator.USER);
+  }
+
+  private void resetPassword(
       User user,
       UserPasswordRecoveryRequestType type,
       UserPasswordRecoveryRequestInitiator initiator)
       throws ServiceException, SecurityServiceException {
-    initiatePasswordRecoveryRequest(user, type, initiator, user);
-  }
+    Objects.requireNonNull(user);
+    Objects.requireNonNull(type);
+    Objects.requireNonNull(initiator);
 
-  @Override
-  public void initiatePasswordRecoveryRequest(
-      User user,
-      UserPasswordRecoveryRequestType type,
-      UserPasswordRecoveryRequestInitiator initiator,
-      User author)
-      throws ServiceException, SecurityServiceException {
     user.getPasswordRecoveryRequest()
         .setToken(
             RandomStringUtils.secure()
@@ -118,8 +157,36 @@ public class SecurityManagementServiceImpl implements ISecurityManagementService
     historyLogService.log(eventType, user, HistoryLogAdditionalInformationBean.empty());
   }
 
+  /**
+   * Encode and set password to user.
+   *
+   * <p>check that password cannot be more than 72 bytes.
+   *
+   * @see <a href="https://spring.io/security/cve-2025-22228">CVE-2025-22228</a>
+   * @see org.springframework.security.crypto.bcrypt.BCrypt#hashpw(byte[], String, boolean)
+   */
   @Override
-  public boolean checkPassword(String password, User user) {
+  public void setPassword(User user, String password)
+      throws ServiceException, SecurityServiceException {
+    Objects.requireNonNull(user);
+    Preconditions.checkArgument(StringUtils.hasText(password));
+
+    if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
+      throw new SecurityServiceException("password cannot be more than 72 bytes");
+    }
+
+    user.setPasswordHash(passwordEncoder.encode(password));
+  }
+
+  @Override
+  public boolean hasPassword(User user) {
+    Objects.requireNonNull(user);
+    return StringUtils.hasText(user.getPasswordHash());
+  }
+
+  @Override
+  public boolean checkPassword(User user, String password) {
+    Objects.requireNonNull(user);
     return passwordEncoder.matches(password, user.getPasswordHash());
   }
 
@@ -141,8 +208,27 @@ public class SecurityManagementServiceImpl implements ISecurityManagementService
   }
 
   @Override
+  public boolean isPasswordRecoveryRequestValid(User user, String token) {
+    if (user == null
+        || !user.isEnabled()
+        || !StringUtils.hasText(token)
+        || user.getPasswordRecoveryRequest().getToken() == null) {
+      return false;
+    }
+
+    return MessageDigest.isEqual(
+            user.getPasswordRecoveryRequest().getToken().getBytes(StandardCharsets.UTF_8),
+            token.getBytes(StandardCharsets.UTF_8))
+        && (Objects.equals(
+                user.getPasswordRecoveryRequest().getType(),
+                UserPasswordRecoveryRequestType.CREATION)
+            || !isPasswordRecoveryRequestExpired(user));
+  }
+
+  @Override
   public boolean isPasswordRecoveryRequestExpired(User user) {
     if (user == null
+        || !user.isEnabled()
         || user.getPasswordRecoveryRequest().getToken() == null
         || user.getPasswordRecoveryRequest().getCreationDate() == null) {
       return true;
@@ -160,23 +246,39 @@ public class SecurityManagementServiceImpl implements ISecurityManagementService
   }
 
   @Override
-  public SecurityOptions getSecurityOptionsDefault() {
-    return securityOptionsDefault;
+  public void updatePasswordUserFromRecoveryRequest(User user, String token, String password)
+      throws ServiceException, SecurityServiceException {
+    Objects.requireNonNull(user);
+    Preconditions.checkState(isPasswordRecoveryRequestValid(user, token));
+    updatePassword(user, password);
+  }
+
+  @Override
+  public void onSignIn(User user) {
+    Objects.requireNonNull(user);
+    historyLogService.log(
+        HistoryLogEventType.SIGN_IN, user, HistoryLogAdditionalInformationBean.empty());
+  }
+
+  @Override
+  public void onSignInFail(String username) {
+    User user = userService.getByUsername(username);
+    if (user != null) {
+      historyLogService.log(
+          HistoryLogEventType.SIGN_IN_FAIL, user, HistoryLogAdditionalInformationBean.empty());
+    }
   }
 
   @Override
   public SecurityOptions getSecurityOptions(UserType userType) {
-    if (securityOptionsUsers.containsKey(userType)) {
-      return securityOptionsUsers.get(userType);
-    }
-    return getSecurityOptionsDefault();
+    Objects.requireNonNull(userType);
+    Preconditions.checkState(securityOptionsUsers.containsKey(userType));
+    return securityOptionsUsers.get(userType);
   }
 
   @Override
   public SecurityOptions getSecurityOptions(User user) {
-    if (user == null) {
-      return getSecurityOptionsDefault();
-    }
+    Objects.requireNonNull(user);
     return getSecurityOptions(user.getType());
   }
 }

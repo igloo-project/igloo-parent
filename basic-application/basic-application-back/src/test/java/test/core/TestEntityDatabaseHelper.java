@@ -11,6 +11,7 @@ import basicapp.back.business.user.model.atomic.UserType;
 import basicapp.back.business.user.service.business.IUserService;
 import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Consumer;
 import org.iglooproject.jpa.exception.SecurityServiceException;
 import org.iglooproject.jpa.exception.ServiceException;
@@ -102,7 +103,7 @@ public class TestEntityDatabaseHelper {
     user.setUsername(token);
     user.setFirstName(token);
     user.setLastName(token);
-    user.setEmailAddress(new EmailAddress(token + "@kobalt.fr"));
+    user.setEmailAddress(new EmailAddress(token + "-" + UUID.randomUUID() + "@kobalt.fr"));
     user.setPasswordHash(passwordEncoder.encode(USER_PASSWORD));
 
     Optional.ofNullable(userConsumer).ifPresent(consumer -> consumer.accept(user));

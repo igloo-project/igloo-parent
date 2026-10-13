@@ -1,8 +1,7 @@
 package basicapp.back.security.service.controller;
 
+import basicapp.back.business.common.model.EmailAddress;
 import basicapp.back.business.user.model.User;
-import basicapp.back.business.user.model.atomic.UserPasswordRecoveryRequestInitiator;
-import basicapp.back.business.user.model.atomic.UserPasswordRecoveryRequestType;
 import basicapp.back.business.user.model.atomic.UserType;
 import basicapp.back.security.model.SecurityOptions;
 import basicapp.back.security.service.ISecurityManagementService;
@@ -20,39 +19,36 @@ public class SecurityManagerControllerService implements ISecurityManagementCont
   }
 
   @Override
-  public void updatePassword(User user, String password)
+  public void updatePasswordUser(User user, String password)
       throws ServiceException, SecurityServiceException {
-    securityManagementService.updatePassword(user, password, user);
+    securityManagementService.updatePasswordUser(user, password);
   }
 
   @Override
-  public void initiatePasswordRecoveryRequest(
-      User user,
-      UserPasswordRecoveryRequestType type,
-      UserPasswordRecoveryRequestInitiator initiator)
-      throws ServiceException, SecurityServiceException {
-    securityManagementService.initiatePasswordRecoveryRequest(user, type, initiator, user);
+  public void resetPasswordAdmin(User user) throws ServiceException, SecurityServiceException {
+    securityManagementService.resetPasswordAdmin(user);
   }
 
   @Override
-  public void updatePassword(User user, String password, User author)
-      throws ServiceException, SecurityServiceException {
-    securityManagementService.updatePassword(user, password, author);
+  public void resetPasswordUser(EmailAddress emailAddress)
+      throws SecurityServiceException, ServiceException {
+    securityManagementService.resetPasswordUser(emailAddress);
   }
 
   @Override
-  public void initiatePasswordRecoveryRequest(
-      User user,
-      UserPasswordRecoveryRequestType type,
-      UserPasswordRecoveryRequestInitiator initiator,
-      User author)
-      throws ServiceException, SecurityServiceException {
-    securityManagementService.initiatePasswordRecoveryRequest(user, type, initiator, author);
+  public boolean isPasswordRecoveryRequestValid(User user, String token) {
+    return securityManagementService.isPasswordRecoveryRequestValid(user, token);
   }
 
   @Override
-  public boolean checkPassword(String password, User user) {
-    return securityManagementService.checkPassword(password, user);
+  public void updatePasswordUserFromRecoveryRequest(User user, String token, String password)
+      throws ServiceException, SecurityServiceException {
+    securityManagementService.updatePasswordUserFromRecoveryRequest(user, token, password);
+  }
+
+  @Override
+  public boolean checkPassword(User user, String password) {
+    return securityManagementService.checkPassword(user, password);
   }
 
   @Override
@@ -61,8 +57,13 @@ public class SecurityManagerControllerService implements ISecurityManagementCont
   }
 
   @Override
-  public boolean isPasswordRecoveryRequestExpired(User user) {
-    return securityManagementService.isPasswordRecoveryRequestExpired(user);
+  public void onSignIn(User user) {
+    securityManagementService.onSignIn(user);
+  }
+
+  @Override
+  public void onSignInFail(String username) {
+    securityManagementService.onSignInFail(username);
   }
 
   @Override
