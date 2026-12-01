@@ -1,7 +1,5 @@
 package org.iglooproject.test.jpa.security.business.person.model;
 
-import static org.iglooproject.jpa.security.service.CoreJpaUserDetailsServiceImpl.EMPTY_PASSWORD_HASH;
-
 import jakarta.persistence.Basic;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -24,7 +22,7 @@ public class MockUser extends GenericEntity<Long, MockUser> implements IUser {
   @NaturalId(mutable = true)
   private String username;
 
-  @Basic private String passwordHash = EMPTY_PASSWORD_HASH;
+  @Basic private String passwordHash;
 
   @Basic(optional = false)
   private String firstName;

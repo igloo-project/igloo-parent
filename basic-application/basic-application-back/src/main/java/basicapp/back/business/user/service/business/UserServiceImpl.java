@@ -1,7 +1,5 @@
 package basicapp.back.business.user.service.business;
 
-import static org.iglooproject.jpa.security.service.CoreJpaUserDetailsServiceImpl.EMPTY_PASSWORD_HASH;
-
 import basicapp.back.business.common.model.EmailAddress;
 import basicapp.back.business.history.model.atomic.HistoryLogEventType;
 import basicapp.back.business.history.model.bean.HistoryLogAdditionalInformationBean;
@@ -167,7 +165,7 @@ public class UserServiceImpl extends GenericEntityServiceImpl<Long, User> implem
   @Override
   public boolean hasPassword(User user) {
     Objects.requireNonNull(user);
-    return !Objects.equals(user.getPasswordHash(), EMPTY_PASSWORD_HASH);
+    return StringUtils.hasText(user.getPasswordHash());
   }
 
   @Override

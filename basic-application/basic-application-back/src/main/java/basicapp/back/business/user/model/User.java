@@ -1,7 +1,5 @@
 package basicapp.back.business.user.model;
 
-import static org.iglooproject.jpa.security.service.CoreJpaUserDetailsServiceImpl.EMPTY_PASSWORD_HASH;
-
 import basicapp.back.business.common.model.EmailAddress;
 import basicapp.back.business.role.model.Role;
 import basicapp.back.business.role.model.comparator.RoleComparator;
@@ -90,7 +88,7 @@ public class User extends GenericEntity<Long, User> implements IUser, INotificat
   @FullTextField(name = USERNAME_AUTOCOMPLETE, analyzer = HibernateSearchAnalyzer.TEXT)
   private String username;
 
-  @Basic @JsonIgnore private String passwordHash = EMPTY_PASSWORD_HASH;
+  @Basic @JsonIgnore private String passwordHash;
 
   @Embedded private UserPasswordInformation passwordInformation;
 

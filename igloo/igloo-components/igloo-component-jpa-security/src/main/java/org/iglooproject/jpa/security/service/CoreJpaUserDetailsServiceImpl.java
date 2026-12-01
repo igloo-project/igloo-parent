@@ -17,7 +17,6 @@ import org.springframework.security.acls.model.Permission;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.util.StringUtils;
 
 /**
  * 2024-09-25 - this class is now abstract to force implementation of {@link
@@ -27,8 +26,6 @@ import org.springframework.util.StringUtils;
  * <p>All custom hierarchies was deleted, Spring implements {@link NullRoleHierarchy} by default
  */
 public abstract class CoreJpaUserDetailsServiceImpl implements ICoreUserDetailsService {
-
-  public static final String EMPTY_PASSWORD_HASH = "*NO PASSWORD*";
 
   @Autowired private ICoreUserSecurityService<?> userService;
 
@@ -62,8 +59,7 @@ public abstract class CoreJpaUserDetailsServiceImpl implements ICoreUserDetailsS
 
     return new CoreUserDetails(
         user.getUsername(),
-        // In any case, we can't pass an empty password hash to the CoreUserDetails
-        StringUtils.hasText(user.getPasswordHash()) ? user.getPasswordHash() : EMPTY_PASSWORD_HASH,
+        user.getPasswordHash(),
         user.isEnabled(),
         true,
         true,
