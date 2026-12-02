@@ -30,7 +30,7 @@ import org.javatuples.Triplet;
 abstract class GTable<R, C, V, T extends Table<R, C, V>>
     extends AbstractGroupExpression<Triplet<R, C, V>, T> {
 
-  private static final long serialVersionUID = 7106389414200843920L;
+  private static final long serialVersionUID = 1L;
 
   public GTable(QTriplet<R, C, V> qtriplet) {
     super(Table.class, qtriplet);
@@ -97,7 +97,7 @@ abstract class GTable<R, C, V, T extends Table<R, C, V>>
   static class Mixin<R, C, V, R2, C2, V2, T extends Table<? super R2, ? super C2, ? super V2>>
       extends AbstractGroupExpression<Triplet<R, C, V>, T> {
 
-    private static final long serialVersionUID = 1939989270493531116L;
+    private static final long serialVersionUID = 1L;
 
     private class GroupCollectorImpl implements GroupCollector<Triplet<R, C, V>, T> {
 

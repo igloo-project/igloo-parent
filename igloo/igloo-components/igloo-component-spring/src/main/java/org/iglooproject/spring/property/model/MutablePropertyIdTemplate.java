@@ -3,7 +3,7 @@ package org.iglooproject.spring.property.model;
 public final class MutablePropertyIdTemplate<T> extends PropertyIdTemplate<T, MutablePropertyId<T>>
     implements IMutablePropertyRegistryKey<T> {
 
-  private static final long serialVersionUID = -4239136517475520257L;
+  private static final long serialVersionUID = 1L;
 
   /**
    * This constructor is package-protected. Use {@link AbstractPropertyIds#mutableTemplate(String)}

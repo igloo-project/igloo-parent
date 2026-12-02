@@ -14,7 +14,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 @Deprecated
 public class ScrollToTopBehavior extends Behavior {
 
-  private static final long serialVersionUID = -4834541827215125178L;
+  private static final long serialVersionUID = 1L;
 
   private ScrollToTop scrollToTop;
 

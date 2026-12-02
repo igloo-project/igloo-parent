@@ -10,7 +10,7 @@ import org.apache.wicket.feedback.IFeedbackMessageFilter;
  */
 class ErrorLevelContainerFeedbackMessageFilter implements IFeedbackMessageFilter {
 
-  private static final long serialVersionUID = -8307834623085786613L;
+  private static final long serialVersionUID = 1L;
 
   private final MarkupContainer container;
 

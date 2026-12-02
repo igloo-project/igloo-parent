@@ -27,7 +27,7 @@ import org.springframework.core.convert.TypeDescriptor;
 public class CollectionLinkParameterMappingEntry<C extends Collection>
     extends AbstractLinkParameterMappingEntry {
 
-  private static final long serialVersionUID = 2126702467532153474L;
+  private static final long serialVersionUID = 1L;
 
   public static <C extends Collection> ILinkParameterMappingEntryFactory<Unit<IModel<C>>> factory(
       final String parameterName,

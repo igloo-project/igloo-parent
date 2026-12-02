@@ -15,7 +15,7 @@ import org.bindgen.Bindable;
 @Bindable
 public class UserPasswordRecoveryRequest implements Serializable {
 
-  private static final long serialVersionUID = 5217823856674984551L;
+  private static final long serialVersionUID = 1L;
 
   @Column private String token;
 

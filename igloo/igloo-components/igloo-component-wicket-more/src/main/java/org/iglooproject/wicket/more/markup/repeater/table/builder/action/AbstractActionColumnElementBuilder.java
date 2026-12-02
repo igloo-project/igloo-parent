@@ -33,7 +33,7 @@ public abstract class AbstractActionColumnElementBuilder<
         T, L extends AbstractLink, F extends AbstractActionColumnElementBuilder<T, L, F>>
     implements IActionColumnBaseBuilder<T> {
 
-  private static final long serialVersionUID = 8791565179874571105L;
+  private static final long serialVersionUID = 1L;
 
   private final IBootstrapRenderer<? super T> renderer;
 

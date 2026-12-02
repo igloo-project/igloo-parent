@@ -24,7 +24,7 @@ import org.iglooproject.wicket.more.markup.html.form.IVueComponent;
 public abstract class AbstractDatePickerVueField<T> extends AbstractTextComponent<T>
     implements IVueComponent {
 
-  private static final long serialVersionUID = -1;
+  private static final long serialVersionUID = 1L;
 
   protected AbstractDatePickerVueField(
       String id, IModel<T> model, SerializableConsumer<Builder> jsVueDatePickerConsumer) {

@@ -6,7 +6,7 @@ import test.jpa.more.business.util.transaction.service.ITestTransactionSynchroni
 
 public class TestAbstractTransactionSynchronizationTask implements Serializable {
 
-  private static final long serialVersionUID = -1235254300180063058L;
+  private static final long serialVersionUID = 1L;
 
   @Autowired
   protected ITestTransactionSynchronizationTaskService transactionSynchronizationTaskService;

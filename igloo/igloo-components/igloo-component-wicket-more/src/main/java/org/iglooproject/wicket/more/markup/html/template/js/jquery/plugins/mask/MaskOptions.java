@@ -8,12 +8,12 @@ import org.wicketstuff.wiquery.core.options.Options;
 
 public class MaskOptions extends Options {
 
-  private static final long serialVersionUID = 8361789161890761478L;
+  private static final long serialVersionUID = 1L;
 
   private final Options translationOptions = new Options();
 
   private static class MaskTranslationOptions implements IComplexOption {
-    private static final long serialVersionUID = -7911528421294931614L;
+    private static final long serialVersionUID = 1L;
 
     private final String pattern;
     private final boolean optional;

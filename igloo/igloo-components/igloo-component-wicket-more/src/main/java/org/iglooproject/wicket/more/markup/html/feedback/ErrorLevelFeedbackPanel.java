@@ -5,7 +5,7 @@ import org.apache.wicket.markup.html.panel.FeedbackPanel;
 
 public class ErrorLevelFeedbackPanel extends FeedbackPanel {
 
-  private static final long serialVersionUID = -731818705093875451L;
+  private static final long serialVersionUID = 1L;
   protected int level;
 
   public ErrorLevelFeedbackPanel(String id, int level) {

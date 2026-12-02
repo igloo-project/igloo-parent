@@ -24,7 +24,7 @@ import org.springframework.security.authentication.DisabledException;
 
 public class ConsoleMaintenanceAuthenticationPage extends ConsoleMaintenanceTemplate {
 
-  private static final long serialVersionUID = 3401416708867386953L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private ICoreUserSecurityService<?> userService;
 

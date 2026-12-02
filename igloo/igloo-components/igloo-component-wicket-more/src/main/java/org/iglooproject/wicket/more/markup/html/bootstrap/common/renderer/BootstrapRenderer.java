@@ -14,7 +14,7 @@ import org.apache.wicket.model.IModel;
 
 public abstract class BootstrapRenderer<T> extends Renderer<T> implements IBootstrapRenderer<T> {
 
-  private static final long serialVersionUID = -715674989551497434L;
+  private static final long serialVersionUID = 1L;
 
   public static <T> IBootstrapRenderer<T> constant(
       final String resourceKey, final String icon, final IBootstrapColor color) {
@@ -78,7 +78,7 @@ public abstract class BootstrapRenderer<T> extends Renderer<T> implements IBoots
 
   private final class BootstrapRendererModel extends LocaleAwareReadOnlyModel<String>
       implements IBootstrapRendererModel {
-    private static final long serialVersionUID = -1080017215611311157L;
+    private static final long serialVersionUID = 1L;
 
     private final IModel<? extends T> valueModel;
 

@@ -4,7 +4,7 @@ import de.agilecoders.wicket.webjars.request.resource.WebjarsJavaScriptResourceR
 
 public final class Popper1JavaScriptResourceReference extends WebjarsJavaScriptResourceReference {
 
-  private static final long serialVersionUID = 1762476460042247594L;
+  private static final long serialVersionUID = 1L;
 
   private static final Popper1JavaScriptResourceReference INSTANCE =
       new Popper1JavaScriptResourceReference();

@@ -10,7 +10,7 @@ import org.iglooproject.wicket.more.webjars.WebjarUtil;
 public final class Bootstrap4ModalJavaScriptResourceReference
     extends WebjarsJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = -8799742276479282371L;
+  private static final long serialVersionUID = 1L;
 
   private static final SerializableSupplier2<List<HeaderItem>> DEPENDENCIES =
       WebjarUtil.memoizeHeaderItemsforReferences(BootstrapUtilJavaScriptResourceReference.get());

@@ -50,7 +50,7 @@ class TestGenericEntity {
   }
 
   public static final class MyEntity extends GenericEntity<Long, MyEntity> {
-    private static final long serialVersionUID = 8301422572480953947L;
+    private static final long serialVersionUID = 1L;
 
     private Long id;
 

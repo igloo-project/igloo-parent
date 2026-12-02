@@ -189,6 +189,8 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
 
     add(
         new AjaxLink<>("all") {
+          private static final long serialVersionUID = 1L;
+
           @Override
           public void onClick(AjaxRequestTarget target) {
             choicesSearchTermModel.setObject(null);
@@ -215,6 +217,8 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
                                     .add(new LabelPlaceholderBehavior())
                                     .add(
                                         new AjaxFormComponentUpdatingBehavior("input") {
+                                          private static final long serialVersionUID = 1L;
+
                                           @Override
                                           protected void onUpdate(AjaxRequestTarget target) {
                                             target.add(entitiesFormComponent);
@@ -237,6 +241,8 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
                             .add(new LabelPlaceholderBehavior())
                             .add(
                                 new AjaxFormSubmitBehavior("dblclick") {
+                                  private static final long serialVersionUID = 1L;
+
                                   @Override
                                   protected void onSubmit(AjaxRequestTarget target) {
                                     target.focusComponent(null);

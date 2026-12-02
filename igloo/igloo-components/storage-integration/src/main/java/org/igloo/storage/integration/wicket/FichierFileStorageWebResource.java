@@ -26,7 +26,7 @@ import org.iglooproject.wicket.more.model.GenericEntityModel;
 
 public class FichierFileStorageWebResource extends AbstractFichierFileStorageWebResource {
 
-  private static final long serialVersionUID = 4055986406247245615L;
+  private static final long serialVersionUID = 1L;
   private static final FichierBinding FICHIER = new FichierBinding();
 
   @SpringBean private IStorageService storageService;

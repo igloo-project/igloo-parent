@@ -10,7 +10,7 @@ import org.apache.wicket.util.lang.Bytes;
 
 public class BytesRenderer extends Renderer<Bytes> {
 
-  private static final long serialVersionUID = -5011963259015482288L;
+  private static final long serialVersionUID = 1L;
 
   private static final double BYTES_IN_KB = 1024;
 

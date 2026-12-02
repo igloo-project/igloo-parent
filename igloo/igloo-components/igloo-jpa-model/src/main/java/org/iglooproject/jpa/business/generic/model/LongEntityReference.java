@@ -20,7 +20,7 @@ import org.hibernate.type.descriptor.jdbc.VarcharJdbcType;
 public final class LongEntityReference
     extends GenericEntityReference<Long, GenericEntity<Long, ?>> {
 
-  private static final long serialVersionUID = -1385838799400769763L;
+  private static final long serialVersionUID = 1L;
 
   private Long id;
 

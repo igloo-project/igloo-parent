@@ -10,7 +10,7 @@ import org.apache.wicket.markup.head.OnDomReadyHeaderItem;
 
 public class ShowPasswordBehavior extends Behavior {
 
-  private static final long serialVersionUID = -4723509811711123272L;
+  private static final long serialVersionUID = 1L;
 
   private final Component target;
 

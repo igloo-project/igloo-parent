@@ -7,7 +7,7 @@ import org.javatuples.Quintet;
 
 public abstract class AbstractFiveParameterLinkDescriptorMapper<L, T1, T2, T3, T4, T5>
     implements IFiveParameterLinkDescriptorMapper<L, T1, T2, T3, T4, T5> {
-  private static final long serialVersionUID = -6898001132755212341L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public void detach() {}

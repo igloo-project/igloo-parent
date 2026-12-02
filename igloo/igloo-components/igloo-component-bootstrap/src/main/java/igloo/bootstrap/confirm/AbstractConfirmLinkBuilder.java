@@ -27,7 +27,7 @@ public abstract class AbstractConfirmLinkBuilder<L extends AbstractLink, O>
         IConfirmLinkBuilderStepOneParameterTerminal<L, O>,
         IConfirmLinkBuilderStepTerminal<L, O> {
 
-  private static final long serialVersionUID = 365949870142796149L;
+  private static final long serialVersionUID = 1L;
 
   protected IDetachableFactory<? super IModel<O>, ? extends IModel<String>> titleModelFactory;
 
@@ -248,7 +248,7 @@ public abstract class AbstractConfirmLinkBuilder<L extends AbstractLink, O>
   }
 
   protected static class FunctionalAjaxConfirmLink<O> extends AjaxConfirmLink<O> {
-    private static final long serialVersionUID = -2098954474307467112L;
+    private static final long serialVersionUID = 1L;
 
     private final IOneParameterAjaxAction<? super IModel<O>> onClick;
 
@@ -303,7 +303,7 @@ public abstract class AbstractConfirmLinkBuilder<L extends AbstractLink, O>
   }
 
   protected static class FunctionalConfirmLink<O> extends ConfirmLink<O> {
-    private static final long serialVersionUID = -2098954474307467112L;
+    private static final long serialVersionUID = 1L;
 
     private final IOneParameterAction<? super IModel<O>> onClick;
 

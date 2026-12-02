@@ -6,7 +6,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 public abstract class AbstractGenericEntityChoiceRenderer<E extends GenericEntity<?, ?>>
     extends ChoiceRenderer<E> {
 
-  private static final long serialVersionUID = 644472424513953048L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public String getIdValue(E object, int index) {

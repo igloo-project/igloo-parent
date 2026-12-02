@@ -14,7 +14,7 @@ import org.apache.wicket.markup.html.form.FormComponent;
 public class AjaxInputPrerequisiteVisibilityAllowedBehavior<T>
     extends AjaxInputPrerequisiteBehavior<T> {
 
-  private static final long serialVersionUID = -745132571908314845L;
+  private static final long serialVersionUID = 1L;
 
   public AjaxInputPrerequisiteVisibilityAllowedBehavior(FormComponent<T> prerequisiteField) {
     super(prerequisiteField, ComponentBooleanProperty.VISIBILITY_ALLOWED);

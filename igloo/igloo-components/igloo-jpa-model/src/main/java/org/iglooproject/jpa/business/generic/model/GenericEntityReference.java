@@ -17,7 +17,7 @@ public class GenericEntityReference<
         K extends Comparable<K> & Serializable, E extends GenericEntity<K, ?>>
     implements IReference<E>, Serializable {
 
-  private static final long serialVersionUID = 1357434247523209721L;
+  private static final long serialVersionUID = 1L;
 
   private /* final */ Class<? extends E> type;
 

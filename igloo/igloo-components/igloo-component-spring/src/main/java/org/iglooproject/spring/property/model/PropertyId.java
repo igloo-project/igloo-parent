@@ -7,7 +7,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 public abstract class PropertyId<T> implements IPropertyRegistryKey<T> {
 
-  private static final long serialVersionUID = 995641080772195895L;
+  private static final long serialVersionUID = 1L;
 
   private final IPropertyRegistryKeyDeclaration declaration;
 

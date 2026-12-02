@@ -7,7 +7,7 @@ import org.iglooproject.wicket.more.markup.html.CoreWebPage;
 
 public class LogoutPage extends CoreWebPage {
 
-  private static final long serialVersionUID = -1336719504268894384L;
+  private static final long serialVersionUID = 1L;
 
   public LogoutPage() {
     this(CoreWicketAuthenticatedApplication.get().getSignInPageLinkDescriptor());

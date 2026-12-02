@@ -8,7 +8,7 @@ import org.iglooproject.jpa.more.util.binding.CoreJpaMoreBindings;
 
 public class TaskBatchReportBeanModel<B extends BatchReportBean> extends BatchReportBeanModel<B> {
 
-  private static final long serialVersionUID = 421890607339627456L;
+  private static final long serialVersionUID = 1L;
 
   public TaskBatchReportBeanModel(Class<B> clazz, IModel<QueuedTaskHolder> queuedTaskHolderModel) {
     super(

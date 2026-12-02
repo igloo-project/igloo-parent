@@ -13,7 +13,7 @@ import org.iglooproject.functional.SerializablePredicate2;
 
 public class PredicateValidator<T> extends Behavior implements IValidator<T> {
 
-  private static final long serialVersionUID = 2351404391379818307L;
+  private static final long serialVersionUID = 1L;
 
   private final SerializablePredicate2<? super T> predicate;
 

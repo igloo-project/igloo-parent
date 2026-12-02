@@ -15,7 +15,7 @@ import org.iglooproject.functional.SerializablePredicate2;
 
 public class HistoryLogDetailColumnPanel extends GenericPanel<HistoryLog> {
 
-  private static final long serialVersionUID = 1188689543635870482L;
+  private static final long serialVersionUID = 1L;
 
   public HistoryLogDetailColumnPanel(
       String id,

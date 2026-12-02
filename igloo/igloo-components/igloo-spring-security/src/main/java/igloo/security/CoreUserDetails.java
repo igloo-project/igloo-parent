@@ -8,7 +8,7 @@ import org.springframework.security.core.userdetails.User;
 
 public class CoreUserDetails extends User implements UserDetails {
 
-  private static final long serialVersionUID = -3194785312438750915L;
+  private static final long serialVersionUID = 1L;
 
   private Set<Permission> permissions;
 

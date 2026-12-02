@@ -2,7 +2,7 @@ package org.iglooproject.wicket.more.css;
 
 public class WicketCssPrecompilationException extends RuntimeException {
 
-  private static final long serialVersionUID = -1761121529431529383L;
+  private static final long serialVersionUID = 1L;
 
   public WicketCssPrecompilationException() {
     super();

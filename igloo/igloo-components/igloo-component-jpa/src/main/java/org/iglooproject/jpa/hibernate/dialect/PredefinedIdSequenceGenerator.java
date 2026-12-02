@@ -17,6 +17,8 @@ import org.iglooproject.jpa.business.generic.model.IPredefinedIdEntity;
  */
 public class PredefinedIdSequenceGenerator extends PerTableSequenceStyleGenerator {
 
+  private static final long serialVersionUID = 1L;
+
   public static final String CLASS_NAME =
       "org.iglooproject.jpa.hibernate.dialect.PredefinedIdSequenceGenerator";
 

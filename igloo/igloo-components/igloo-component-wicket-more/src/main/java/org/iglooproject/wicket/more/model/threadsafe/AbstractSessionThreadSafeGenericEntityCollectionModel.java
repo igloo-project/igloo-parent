@@ -20,7 +20,7 @@ public abstract class AbstractSessionThreadSafeGenericEntityCollectionModel<
     extends SessionThreadSafeDerivedSerializableStateLoadableDetachableModel<
         C, AbstractSessionThreadSafeGenericEntityCollectionModel<K, E, C>.SerializableState> {
 
-  private static final long serialVersionUID = -1768835911782930879L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private IEntityService entityService;
 

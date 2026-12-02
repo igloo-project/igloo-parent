@@ -4,7 +4,7 @@ public final class ImmutablePropertyIdTemplate<T>
     extends PropertyIdTemplate<T, ImmutablePropertyId<T>>
     implements IImmutablePropertyRegistryKey<T> {
 
-  private static final long serialVersionUID = -4239136517475520257L;
+  private static final long serialVersionUID = 1L;
 
   /**
    * This constructor is package-protected. Use {@link

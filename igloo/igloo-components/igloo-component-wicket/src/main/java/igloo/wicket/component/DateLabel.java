@@ -24,7 +24,7 @@ import org.apache.wicket.model.IModel;
 
 public class DateLabel extends AbstractCoreLabel<DateLabel> {
 
-  private static final long serialVersionUID = 7214422620839758144L;
+  private static final long serialVersionUID = 1L;
 
   public DateLabel(String id, IModel<Date> model, IDatePattern datePattern) {
     super(id, Renderer.fromDatePattern(datePattern).asModel(model));

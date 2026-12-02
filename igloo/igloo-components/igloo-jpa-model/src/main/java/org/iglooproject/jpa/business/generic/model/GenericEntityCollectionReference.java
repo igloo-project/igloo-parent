@@ -18,7 +18,7 @@ public class GenericEntityCollectionReference<
         K extends Comparable<K> & Serializable, E extends GenericEntity<K, ?>>
     implements Serializable {
 
-  private static final long serialVersionUID = 1357434247523209721L;
+  private static final long serialVersionUID = 1L;
 
   @Column(nullable = true)
   private final Class<? extends E> entityClass;

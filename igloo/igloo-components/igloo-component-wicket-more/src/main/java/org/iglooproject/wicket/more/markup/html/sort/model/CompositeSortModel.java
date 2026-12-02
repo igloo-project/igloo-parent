@@ -16,7 +16,7 @@ import org.iglooproject.wicket.more.markup.html.sort.TableSortLink;
 
 public class CompositeSortModel<T extends ISort<?>> implements IModel<Map<T, SortOrder>> {
 
-  private static final long serialVersionUID = -3881057053212320743L;
+  private static final long serialVersionUID = 1L;
 
   private final CompositingStrategy compositingStrategy;
 

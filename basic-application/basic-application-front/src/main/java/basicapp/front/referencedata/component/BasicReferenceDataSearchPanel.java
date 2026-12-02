@@ -20,7 +20,7 @@ import org.wicketstuff.wiquery.core.events.StateEvent;
 
 public class BasicReferenceDataSearchPanel<T extends ReferenceData<? super T>> extends Panel {
 
-  private static final long serialVersionUID = 3027788723051745121L;
+  private static final long serialVersionUID = 1L;
 
   public BasicReferenceDataSearchPanel(
       String id,

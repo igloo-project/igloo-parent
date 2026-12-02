@@ -4,7 +4,7 @@ import org.apache.wicket.model.IModel;
 
 public class CacheModel<T> implements IModel<T> {
 
-  private static final long serialVersionUID = -4049247716740595168L;
+  private static final long serialVersionUID = 1L;
 
   private boolean cached = false;
 

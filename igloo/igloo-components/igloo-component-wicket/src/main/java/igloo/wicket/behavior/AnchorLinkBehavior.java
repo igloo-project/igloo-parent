@@ -7,7 +7,7 @@ import org.apache.wicket.model.Model;
 
 public class AnchorLinkBehavior extends AttributeAppender {
 
-  private static final long serialVersionUID = -1051427671590955890L;
+  private static final long serialVersionUID = 1L;
 
   private static final String HREF_ATTRIBUTE = "href";
   private static final String SEPARATOR = "#";

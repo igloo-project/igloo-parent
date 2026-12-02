@@ -17,7 +17,7 @@ import org.iglooproject.wicket.more.markup.html.internal.InternalInlineEnclosure
 public final class InlineEnclosureComponentHandler extends AbstractMarkupFilter
     implements IComponentResolver {
 
-  private static final long serialVersionUID = 7296604782230893979L;
+  private static final long serialVersionUID = 1L;
 
   public static final String INLINE_ENCLOSURE_COMPONENT_ID_PREFIX = "InlineEnclosureComponent-";
 

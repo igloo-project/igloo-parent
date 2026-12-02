@@ -13,7 +13,7 @@ import org.apache.wicket.markup.html.form.validation.AbstractFormValidator;
 
 public class ComparableFormValidator<T extends Comparable<?>> extends AbstractFormValidator {
 
-  private static final long serialVersionUID = 2750525584310932237L;
+  private static final long serialVersionUID = 1L;
 
   private final Collection<FormComponent<T>> components;
 

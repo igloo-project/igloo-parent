@@ -5,7 +5,7 @@ import org.apache.wicket.model.IModel;
 
 public final class DefaultResetter implements Resetter {
 
-  private static final long serialVersionUID = -4019437091633343436L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public void reset(Component component) {

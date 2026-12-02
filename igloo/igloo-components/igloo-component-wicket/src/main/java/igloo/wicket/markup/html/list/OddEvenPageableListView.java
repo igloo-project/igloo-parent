@@ -7,7 +7,7 @@ import org.apache.wicket.model.IModel;
 
 public abstract class OddEvenPageableListView<T> extends PageableListView<T> {
 
-  private static final long serialVersionUID = 1195268737114390619L;
+  private static final long serialVersionUID = 1L;
 
   public OddEvenPageableListView(
       final String id, final IModel<? extends List<T>> model, int rowsPerPage) {

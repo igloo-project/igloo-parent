@@ -9,7 +9,7 @@ import org.springframework.util.StringUtils;
 
 public final class PostalCodeConverter extends AbstractConverter<PostalCode> {
 
-  private static final long serialVersionUID = 7575610087030468757L;
+  private static final long serialVersionUID = 1L;
 
   private static final PostalCodeConverter INSTANCE = new PostalCodeConverter();
 

@@ -5,7 +5,7 @@ import org.apache.wicket.util.lang.Bytes;
 
 public class BytesModel implements IModel<Bytes> {
 
-  private static final long serialVersionUID = -4537289783663569276L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<Long> wrappedModel;
 

@@ -7,7 +7,7 @@ import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.validator.RangeValidator;
 
 public class PositiveIntegerTextField extends TextField<Integer> {
-  private static final long serialVersionUID = -3071860178961793589L;
+  private static final long serialVersionUID = 1L;
 
   private static IValidator<Integer> minimumValidator = RangeValidator.minimum(0);
 

@@ -10,7 +10,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbElement
 
 public class MaintenancePage extends ApplicationAccessTemplate {
 
-  private static final long serialVersionUID = 7371109597310862894L;
+  private static final long serialVersionUID = 1L;
 
   public MaintenancePage(PageParameters parameters) {
     super(parameters);

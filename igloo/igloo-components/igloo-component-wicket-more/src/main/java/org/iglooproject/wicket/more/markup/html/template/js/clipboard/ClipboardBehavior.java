@@ -16,7 +16,7 @@ import org.iglooproject.spring.util.StringUtils;
 
 public class ClipboardBehavior extends Behavior {
 
-  private static final long serialVersionUID = 3323980221810150352L;
+  private static final long serialVersionUID = 1L;
 
   private static final String DATA_CLIPBOARD = "data-clipboard";
   private static final String DATA_CLIPBOARD_TARGET = "data-clipboard-target";

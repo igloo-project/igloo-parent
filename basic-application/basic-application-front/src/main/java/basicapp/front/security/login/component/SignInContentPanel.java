@@ -26,7 +26,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 public class SignInContentPanel extends Panel {
 
-  private static final long serialVersionUID = 5503959273448832421L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(SignInContentPanel.class);
 

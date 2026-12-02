@@ -10,7 +10,7 @@ import org.iglooproject.jpa.hibernate.usertype.AbstractMaterializedPrimitiveValu
 @Bindable
 public final class PhoneNumber extends AbstractMaterializedPrimitiveValue<String, PhoneNumber> {
 
-  private static final long serialVersionUID = 7055290426664681655L;
+  private static final long serialVersionUID = 1L;
 
   private static final CharMatcher SEPARATOR_MATCHER =
       CharMatcher.whitespace().or(CharMatcher.anyOf(".-"));

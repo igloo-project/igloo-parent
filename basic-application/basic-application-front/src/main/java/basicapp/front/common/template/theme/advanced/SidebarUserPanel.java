@@ -23,7 +23,7 @@ import org.springframework.security.core.Authentication;
 
 public class SidebarUserPanel extends Panel {
 
-  private static final long serialVersionUID = -4710074067415473028L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(SidebarUserPanel.class);
 

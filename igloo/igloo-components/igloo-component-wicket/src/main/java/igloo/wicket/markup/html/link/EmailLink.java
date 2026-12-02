@@ -6,7 +6,7 @@ import org.apache.wicket.model.IModel;
 
 public class EmailLink extends AbstractLink {
 
-  private static final long serialVersionUID = 6275214385143438381L;
+  private static final long serialVersionUID = 1L;
 
   private static final String MAILTO_PREFIX = "mailto:";
 

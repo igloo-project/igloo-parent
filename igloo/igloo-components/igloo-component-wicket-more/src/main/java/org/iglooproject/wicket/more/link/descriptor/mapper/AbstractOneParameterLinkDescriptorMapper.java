@@ -7,7 +7,7 @@ import org.apache.wicket.model.IModel;
 public abstract class AbstractOneParameterLinkDescriptorMapper<L, T1>
     implements IOneParameterLinkDescriptorMapper<L, T1> {
 
-  private static final long serialVersionUID = 5478611315785648670L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public void detach() {}

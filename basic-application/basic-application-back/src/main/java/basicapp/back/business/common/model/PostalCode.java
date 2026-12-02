@@ -6,7 +6,7 @@ import org.iglooproject.jpa.hibernate.usertype.AbstractMaterializedPrimitiveValu
 @Bindable
 public class PostalCode extends AbstractMaterializedPrimitiveValue<String, PostalCode> {
 
-  private static final long serialVersionUID = -2876716982785775871L;
+  private static final long serialVersionUID = 1L;
 
   public PostalCode(String value) {
     super(value);

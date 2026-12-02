@@ -13,7 +13,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 
 public class MoreBehavior extends Behavior {
 
-  private static final long serialVersionUID = 6124848862459414294L;
+  private static final long serialVersionUID = 1L;
 
   private static final String DEFAULT_LABEL_MESSAGE_KEY = "common.seeMore";
 

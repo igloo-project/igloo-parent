@@ -30,7 +30,7 @@ public class WOptionHelpers {
   }
 
   private static class Wrapper<T extends Serializable> implements IWOption<T> {
-    private static final long serialVersionUID = 5529415952219867345L;
+    private static final long serialVersionUID = 1L;
     private final T option;
 
     public Wrapper(T option) {

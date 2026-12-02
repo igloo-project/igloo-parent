@@ -13,7 +13,7 @@ import org.igloo.monitoring.service.IHealthService;
  */
 public class SpringBackedMonitoringResource extends MonitoringResource {
 
-  private static final long serialVersionUID = 1397957655541241281L;
+  private static final long serialVersionUID = 1L;
 
   public static final ResourceReference get(String name) {
     return new ResourceReference(SpringBackedMonitoringResource.class, "name") {

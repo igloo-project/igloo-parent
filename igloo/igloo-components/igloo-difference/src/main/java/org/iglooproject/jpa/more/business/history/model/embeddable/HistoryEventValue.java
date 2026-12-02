@@ -27,7 +27,7 @@ import org.iglooproject.jpa.search.bridge.GenericEntityReferenceIdBridge;
 @Access(AccessType.FIELD)
 public class HistoryEventValue implements IHistoryValue, Serializable {
 
-  private static final long serialVersionUID = 1251495816635000683L;
+  private static final long serialVersionUID = 1L;
 
   public static final String REFERENCE = "reference";
 

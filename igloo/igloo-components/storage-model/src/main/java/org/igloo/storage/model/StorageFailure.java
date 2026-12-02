@@ -17,7 +17,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 @Entity
 public class StorageFailure extends GenericEntity<Long, StorageFailure> {
 
-  private static final long serialVersionUID = -4337799097436432065L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

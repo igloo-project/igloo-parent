@@ -12,7 +12,7 @@ public class CoreSixParameterLinkDescriptorMapperImpl<
         TLinkDescriptor, TParam1, TParam2, TParam3, TParam4, TParam5, TParam6>
     implements ISixParameterLinkDescriptorMapper<
         TLinkDescriptor, TParam1, TParam2, TParam3, TParam4, TParam5, TParam6> {
-  private static final long serialVersionUID = 988165758736038961L;
+  private static final long serialVersionUID = 1L;
 
   private final IBuilderMapperLinkDescriptorFactory<TLinkDescriptor> factory;
 

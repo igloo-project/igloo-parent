@@ -7,7 +7,7 @@ import org.wicketstuff.wiquery.core.options.Options;
 
 public class ConditionalInputOptions extends Options {
 
-  private static final long serialVersionUID = 3560026007808787034L;
+  private static final long serialVersionUID = 1L;
 
   public ConditionalInputOptions(Component enableOption, ConditionalInputAction action) {
     super();

@@ -6,7 +6,7 @@ import org.apache.wicket.model.Model;
 
 public class ClassAttributeAppender extends AttributeAppender {
 
-  private static final long serialVersionUID = -1051427671590955890L;
+  private static final long serialVersionUID = 1L;
 
   private static final String CLASS_ATTRIBUTE = "class";
   private static final String SEPARATOR = " ";

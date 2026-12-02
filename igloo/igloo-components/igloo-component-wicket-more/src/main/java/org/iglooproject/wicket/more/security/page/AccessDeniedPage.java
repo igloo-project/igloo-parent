@@ -17,7 +17,7 @@ import org.iglooproject.wicket.more.markup.html.CoreWebPage;
  */
 public class AccessDeniedPage extends CoreWebPage {
 
-  private static final long serialVersionUID = 4583415457223655426L;
+  private static final long serialVersionUID = 1L;
 
   private final IPageLinkDescriptor redirectLinkDescriptor;
 

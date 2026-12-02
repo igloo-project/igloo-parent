@@ -148,7 +148,7 @@ public class DifferenceConfigurer {
   }
 
   private static class FieldPredicate implements SerializablePredicate2<DiffNode> {
-    private static final long serialVersionUID = -3331762514876209810L;
+    private static final long serialVersionUID = 1L;
 
     private final FieldPath expectedPath;
 

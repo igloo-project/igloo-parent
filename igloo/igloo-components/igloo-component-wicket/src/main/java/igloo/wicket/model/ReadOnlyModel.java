@@ -14,7 +14,7 @@ import org.iglooproject.functional.SerializableFunction2;
 
 public class ReadOnlyModel<F, T> implements IComponentAssignedModel<T> {
 
-  private static final long serialVersionUID = -6272545665317639093L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<? extends F> readModel;
 
@@ -81,7 +81,7 @@ public class ReadOnlyModel<F, T> implements IComponentAssignedModel<T> {
   }
 
   private class WrapModel extends ReadOnlyModel<F, T> implements IWrapModel<T> {
-    private static final long serialVersionUID = 7996314523359141428L;
+    private static final long serialVersionUID = 1L;
 
     protected WrapModel(Component component) {
       super(Models.wrap(readModel, component), function);

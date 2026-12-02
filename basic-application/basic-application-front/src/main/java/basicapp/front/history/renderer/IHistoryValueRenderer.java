@@ -9,7 +9,7 @@ import org.iglooproject.jpa.more.business.history.service.IHistoryValueService;
 
 public final class IHistoryValueRenderer extends Renderer<IHistoryValue> {
 
-  private static final long serialVersionUID = 4206395563932015847L;
+  private static final long serialVersionUID = 1L;
 
   private boolean initialized = false;
 

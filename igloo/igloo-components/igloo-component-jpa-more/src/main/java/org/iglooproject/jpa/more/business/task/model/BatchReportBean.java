@@ -18,7 +18,7 @@ import org.iglooproject.commons.util.report.BatchReportItem;
 @Bindable
 public class BatchReportBean implements Serializable {
 
-  private static final long serialVersionUID = -9115453894264070783L;
+  private static final long serialVersionUID = 1L;
 
   private Map<String, List<BatchReportItem>> items = Maps.newLinkedHashMap();
 

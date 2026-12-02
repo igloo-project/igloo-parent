@@ -7,7 +7,7 @@ import org.apache.wicket.markup.html.navigation.paging.IPageable;
 
 public class AjaxBootstrapPagingNavigationLink extends AjaxPagingNavigationLink {
 
-  private static final long serialVersionUID = 7335503096497367205L;
+  private static final long serialVersionUID = 1L;
 
   public AjaxBootstrapPagingNavigationLink(String id, IPageable pageable, long pageNumber) {
     super(id, pageable, pageNumber);

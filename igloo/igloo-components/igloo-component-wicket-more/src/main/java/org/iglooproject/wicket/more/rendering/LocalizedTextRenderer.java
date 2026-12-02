@@ -23,7 +23,7 @@ import org.iglooproject.jpa.more.business.localization.model.AbstractLocalizedTe
 
 public abstract class LocalizedTextRenderer extends Renderer<AbstractLocalizedText> {
 
-  private static final long serialVersionUID = -6397339082088737503L;
+  private static final long serialVersionUID = 1L;
 
   private static final Renderer<AbstractLocalizedText> INSTANCE =
       new LocalizedTextRenderer() {

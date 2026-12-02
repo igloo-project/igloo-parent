@@ -13,7 +13,7 @@ import org.javatuples.Triplet;
  */
 public final class QTriplet<R, C, V> extends ConstructorExpression<Triplet<R, C, V>> {
 
-  private static final long serialVersionUID = -1943990903548916056L;
+  private static final long serialVersionUID = 1L;
 
   public static <R, C, V> QTriplet<R, C, V> create(
       Expression<R> row, Expression<C> column, Expression<V> value) {

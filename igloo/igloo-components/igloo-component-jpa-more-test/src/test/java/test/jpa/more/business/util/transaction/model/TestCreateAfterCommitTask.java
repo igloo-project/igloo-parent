@@ -10,7 +10,7 @@ import test.jpa.more.business.entity.model.TestEntity;
 public class TestCreateAfterCommitTask extends TestAbstractTransactionSynchronizationTask
     implements ITransactionSynchronizationAfterCommitTask {
 
-  private static final long serialVersionUID = 20642307623916853L;
+  private static final long serialVersionUID = 1L;
 
   private Collection<GenericEntityReference<Long, TestEntity>> createdEntities =
       Lists.newArrayListWithExpectedSize(1);

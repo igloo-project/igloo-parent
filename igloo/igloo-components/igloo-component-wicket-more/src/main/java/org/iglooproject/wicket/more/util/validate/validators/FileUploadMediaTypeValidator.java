@@ -23,7 +23,7 @@ import org.iglooproject.commons.util.mime.MediaType;
  */
 public class FileUploadMediaTypeValidator extends Behavior implements IValidator<List<FileUpload>> {
 
-  private static final long serialVersionUID = 1507793945782623835L;
+  private static final long serialVersionUID = 1L;
 
   private static final String ACCEPT_ATTRIBUTE = "accept";
 

@@ -13,7 +13,7 @@ import org.apache.wicket.util.string.Strings;
 
 public class OneRequiredFormValidator extends AbstractFormValidator {
 
-  private static final long serialVersionUID = -7019352590059451557L;
+  private static final long serialVersionUID = 1L;
 
   protected Collection<FormComponent<?>> requiredFormComponents;
   protected OneRequiredMode mode = OneRequiredMode.ONE_OR_MORE;

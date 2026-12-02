@@ -5,7 +5,7 @@ import org.apache.wicket.markup.html.form.IChoiceRenderer;
 
 public abstract class AbstractChoiceRendererChoiceProvider<T> extends ChoiceProvider<T> {
 
-  private static final long serialVersionUID = -4654743240914954744L;
+  private static final long serialVersionUID = 1L;
 
   protected final IChoiceRenderer<? super T> choiceRenderer;
 

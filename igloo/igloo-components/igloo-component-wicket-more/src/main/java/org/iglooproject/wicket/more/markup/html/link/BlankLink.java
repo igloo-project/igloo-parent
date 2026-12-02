@@ -6,7 +6,7 @@ import org.apache.wicket.markup.html.link.AbstractLink;
 /** A link pointing to nothing in particular. Useful as a basis to add Javascript behaviors. */
 public class BlankLink extends AbstractLink {
 
-  private static final long serialVersionUID = 7324003053376463554L;
+  private static final long serialVersionUID = 1L;
 
   public BlankLink(String id) {
     super(id);

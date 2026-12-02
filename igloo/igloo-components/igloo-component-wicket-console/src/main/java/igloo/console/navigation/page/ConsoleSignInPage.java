@@ -27,7 +27,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 public class ConsoleSignInPage extends ConsoleAccessTemplate {
 
-  private static final long serialVersionUID = 3401416708867386953L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(ConsoleSignInPage.class);
 

@@ -9,7 +9,7 @@ import org.iglooproject.functional.Suppliers2;
 
 public class CheckGroup<T> extends org.apache.wicket.markup.html.form.CheckGroup<T> {
 
-  private static final long serialVersionUID = -4650865960701373800L;
+  private static final long serialVersionUID = 1L;
 
   public CheckGroup(String id) {
     super(id);

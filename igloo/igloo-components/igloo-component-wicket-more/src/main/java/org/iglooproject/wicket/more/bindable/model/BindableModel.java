@@ -23,7 +23,7 @@ import org.iglooproject.wicket.more.model.WorkingCopyModel;
 
 public class BindableModel<E> implements IBindableModel<E> {
 
-  private static final long serialVersionUID = -1361726182147235268L;
+  private static final long serialVersionUID = 1L;
 
   @SuppressWarnings("rawtypes") // Works for any T
   private static enum BindableModelWrappingFunction

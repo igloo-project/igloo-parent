@@ -96,7 +96,7 @@ public class RendererServiceImpl implements IRendererService, IRendererRegistry 
    * Wicket (especially the Localizer) when it's executed.
    */
   private class BackgroundWicketThreadContextRenderer<T> extends Renderer<T> {
-    private static final long serialVersionUID = 3035924297487452645L;
+    private static final long serialVersionUID = 1L;
     private final IConverter<? super T> delegate;
 
     public BackgroundWicketThreadContextRenderer(IConverter<? super T> delegate) {

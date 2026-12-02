@@ -31,7 +31,7 @@ import org.slf4j.LoggerFactory;
 
 public class ConsoleMaintenanceDataPage extends ConsoleMaintenanceTemplate {
 
-  private static final long serialVersionUID = -6149952103369498125L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(ConsoleMaintenanceDataPage.class);
 

@@ -26,7 +26,7 @@ import org.iglooproject.jpa.more.business.history.model.embeddable.HistoryEventS
 @Indexed
 public class Announcement extends GenericEntity<Long, Announcement> {
 
-  private static final long serialVersionUID = 3430831126687319860L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

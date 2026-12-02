@@ -363,7 +363,7 @@ public class StorageHousekeepingService implements IStorageHousekeepingService {
 
   private static class Interruption extends RuntimeException {
 
-    private static final long serialVersionUID = -8913127134427780961L;
+    private static final long serialVersionUID = 1L;
 
     public Interruption() {
       super();

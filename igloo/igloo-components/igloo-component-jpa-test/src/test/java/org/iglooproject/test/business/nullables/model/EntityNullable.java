@@ -12,7 +12,7 @@ import org.iglooproject.test.business.nullables.model.embeddable.NullablesSectio
 @Entity
 public class EntityNullable extends GenericEntity<Long, EntityNullable> {
 
-  private static final long serialVersionUID = -6305584811510441696L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

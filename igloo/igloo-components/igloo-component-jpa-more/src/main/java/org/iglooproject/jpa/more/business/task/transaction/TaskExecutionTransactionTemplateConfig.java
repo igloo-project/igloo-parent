@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public class TaskExecutionTransactionTemplateConfig implements Serializable {
 
-  private static final long serialVersionUID = 9011212624970034026L;
+  private static final long serialVersionUID = 1L;
 
   private final boolean transactional;
 

@@ -161,7 +161,7 @@ public final class Models {
 
   private static class TransientModel<T> implements IModel<T> {
 
-    private static final long serialVersionUID = -2160512073899616819L;
+    private static final long serialVersionUID = 1L;
 
     private final T value;
 

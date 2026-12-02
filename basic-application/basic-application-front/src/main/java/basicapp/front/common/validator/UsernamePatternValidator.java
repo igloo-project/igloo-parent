@@ -9,7 +9,7 @@ import org.apache.wicket.validation.validator.PatternValidator;
 
 public class UsernamePatternValidator extends PatternValidator {
 
-  private static final long serialVersionUID = 1303632566302541081L;
+  private static final long serialVersionUID = 1L;
 
   private static final String REGEX = "[A-Za-z0-9\\-\\_@.]+";
 

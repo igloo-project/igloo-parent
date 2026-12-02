@@ -15,7 +15,7 @@ import org.iglooproject.spring.util.StringUtils;
 
 public class NotificationTarget implements Serializable {
 
-  private static final long serialVersionUID = -1021739893358432630L;
+  private static final long serialVersionUID = 1L;
 
   private final InternetAddress address;
 

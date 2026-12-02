@@ -16,7 +16,7 @@ import org.iglooproject.wicket.more.model.ApplicationPropertyModel;
 
 public class FooterPanel extends Panel {
 
-  private static final long serialVersionUID = 7635635641028580879L;
+  private static final long serialVersionUID = 1L;
 
   public FooterPanel(String id) {
     super(id);

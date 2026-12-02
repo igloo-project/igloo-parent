@@ -8,7 +8,7 @@ import org.apache.wicket.util.resource.ResourceStreamNotFoundException;
 
 public class FichierStoreResourceStream extends FileResourceStream {
 
-  private static final long serialVersionUID = -8027981055479218267L;
+  private static final long serialVersionUID = 1L;
 
   public static FichierStoreResourceStream notFound() {
     return new FichierStoreResourceStream(new File("")) {

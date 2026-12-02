@@ -8,7 +8,7 @@ import org.javatuples.Pair;
 
 public abstract class AbstractTwoParameterLinkDescriptorMapper<L, T1, T2>
     implements ITwoParameterLinkDescriptorMapper<L, T1, T2> {
-  private static final long serialVersionUID = 1993813798185549585L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public void detach() {}

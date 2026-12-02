@@ -6,7 +6,7 @@ import jakarta.persistence.Entity;
 @Entity
 public class PersonSubTypeB extends Person {
 
-  private static final long serialVersionUID = 5763892592246291007L;
+  private static final long serialVersionUID = 1L;
 
   @Column private int specificData;
 

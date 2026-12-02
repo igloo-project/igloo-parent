@@ -24,7 +24,7 @@ import org.slf4j.LoggerFactory;
  */
 public class TableSortLink<T extends ISort<?>> extends AjaxLink<Void> {
 
-  private static final long serialVersionUID = 9088886381233297454L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(TableSortLink.class);
 

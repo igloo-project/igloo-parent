@@ -9,7 +9,7 @@ import org.iglooproject.wicket.more.markup.repeater.table.CoreDataTable;
 
 public class CoreNoRecordsToolbar extends AbstractCoreToolbar {
 
-  private static final long serialVersionUID = -6103179706160240604L;
+  private static final long serialVersionUID = 1L;
 
   public CoreNoRecordsToolbar(final CoreDataTable<?, ?> table, final IModel<String> messageModel) {
     super(table);

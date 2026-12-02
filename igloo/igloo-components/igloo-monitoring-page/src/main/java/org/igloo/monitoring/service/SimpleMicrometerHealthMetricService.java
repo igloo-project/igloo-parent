@@ -273,7 +273,7 @@ public class SimpleMicrometerHealthMetricService implements IHealthMetricService
 
   /** Local exception to allow to use a throw pattern in getHealthLookup method */
   private static class LookupResultException extends Exception {
-    private static final long serialVersionUID = -5174295046100386940L;
+    private static final long serialVersionUID = 1L;
     private final HealthLookup lookup;
 
     public LookupResultException(HealthLookup lookup) {

@@ -44,7 +44,7 @@ import org.iglooproject.functional.SerializablePredicate2;
  */
 public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
 
-  private static final long serialVersionUID = 4900817523619252790L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public abstract String render(T value, Locale locale);
@@ -112,7 +112,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
 
   private static final Renderer<Object> NULL_RENDERER =
       new ConstantRenderer<>(null) {
-        private static final long serialVersionUID = 5711969182760960576L;
+        private static final long serialVersionUID = 1L;
 
         private Object readResolve() {
           return NULL_RENDERER;
@@ -125,7 +125,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
 
   private static final Renderer<Object> BLANK_RENDERER =
       new ConstantRenderer<>("") {
-        private static final long serialVersionUID = 5711969182760960576L;
+        private static final long serialVersionUID = 1L;
 
         private Object readResolve() {
           return BLANK_RENDERER;
@@ -160,7 +160,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class DefaultingRenderer<T> extends Renderer<T> {
-    private static final long serialVersionUID = 3566036942853574753L;
+    private static final long serialVersionUID = 1L;
 
     private final SerializablePredicate2<? super T> validValuePredicate;
     private final IRenderer<? super T> validValueDelegate;
@@ -194,7 +194,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class JoiningRenderer<T> extends Renderer<T> {
-    private static final long serialVersionUID = 3566036942853574753L;
+    private static final long serialVersionUID = 1L;
 
     private final SerializableFunction2<? super Locale, ? extends Joiner> joinerFunction;
     private final Iterable<? extends Renderer<? super T>> renderers;
@@ -222,7 +222,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class ByFunctionRenderer<F, T> extends Renderer<F> {
-    private static final long serialVersionUID = 3566036942853574753L;
+    private static final long serialVersionUID = 1L;
 
     private final SerializableFunction2<? super F, ? extends T> function;
     private final Renderer<T> delegate;
@@ -250,7 +250,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class ComposeRenderer<T> extends Renderer<T> {
-    private static final long serialVersionUID = 3566036942853574753L;
+    private static final long serialVersionUID = 1L;
 
     private final SerializableFunction2<? super String, ? extends String> function;
     private final Renderer<T> delegate;
@@ -273,7 +273,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private class RendererFunction implements SerializableFunction2<T, String>, Serializable {
-    private static final long serialVersionUID = -1080017215611311157L;
+    private static final long serialVersionUID = 1L;
 
     private final Locale locale;
 
@@ -293,7 +293,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private class RendererModel extends LocaleAwareReadOnlyModel<String> {
-    private static final long serialVersionUID = -1080017215611311157L;
+    private static final long serialVersionUID = 1L;
 
     private final IModel<? extends T> valueModel;
 
@@ -323,7 +323,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class ResourceKeyWithRenderedParameterRenderer<T> extends Renderer<T> {
-    private static final long serialVersionUID = 7436587266161009083L;
+    private static final long serialVersionUID = 1L;
 
     private final Renderer<T> parameterRenderer;
 
@@ -353,7 +353,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class FromConverterRenderer<T> extends Renderer<T> {
-    private static final long serialVersionUID = 7436587266161009083L;
+    private static final long serialVersionUID = 1L;
 
     private final IConverter<? super T> converter;
 
@@ -378,7 +378,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class FromRendererWicketRenderer<T> extends Renderer<T> {
-    private static final long serialVersionUID = 7436587266161009083L;
+    private static final long serialVersionUID = 1L;
 
     private final IRenderer<? super T> renderer;
 
@@ -403,7 +403,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class ConstantRenderer<T> extends Renderer<T> {
-    private static final long serialVersionUID = 7436587266161009083L;
+    private static final long serialVersionUID = 1L;
 
     private final String value;
 
@@ -430,7 +430,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
 
   private static final Renderer<Object> STRING_VALUE_RENDERER =
       new Renderer<>() {
-        private static final long serialVersionUID = 5711969182760960576L;
+        private static final long serialVersionUID = 1L;
 
         @Override
         public String render(Object value, Locale locale) {
@@ -472,7 +472,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class FormatRenderer<T> extends Renderer<T> {
-    private static final long serialVersionUID = -2023856554950929671L;
+    private static final long serialVersionUID = 1L;
 
     private final SerializableFunction2<? super Locale, ? extends Format> formatFunction;
 
@@ -501,7 +501,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class DateTimeFormatterRenderer<T extends TemporalAccessor> extends Renderer<T> {
-    private static final long serialVersionUID = -2023856554950929671L;
+    private static final long serialVersionUID = 1L;
 
     private final SerializableFunction2<? super Locale, DateTimeFormatter>
         dateTimeFormatterFunction;
@@ -532,7 +532,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class IterableJoinerRenderer<T> extends Renderer<Iterable<? extends T>> {
-    private static final long serialVersionUID = -3594965870562973846L;
+    private static final long serialVersionUID = 1L;
 
     private final SerializableFunction2<? super Locale, ? extends Joiner> joinerFunction;
     private final Renderer<T> itemRenderer;
@@ -561,7 +561,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class MapJoinerRenderer extends Renderer<Map<?, ?>> {
-    private static final long serialVersionUID = 200989454412696381L;
+    private static final long serialVersionUID = 1L;
 
     private final SerializableFunction2<? super Locale, ? extends MapJoiner> joinerFunction;
 
@@ -588,7 +588,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class MapRenderer<K, V> extends Renderer<Map<? extends K, ? extends V>> {
-    private static final long serialVersionUID = 200989454412696381L;
+    private static final long serialVersionUID = 1L;
 
     private final SerializableFunction2<? super Locale, ? extends Joiner> joinerFunction;
     private final SerializableFunction2<? super Locale, ? extends Joiner> joinerKeyValueFunction;
@@ -629,7 +629,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class FromResourceKeyRenderer<T> extends Renderer<T> {
-    private static final long serialVersionUID = 7436587266161009083L;
+    private static final long serialVersionUID = 1L;
 
     private final String resourceKey;
 
@@ -727,7 +727,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class CountRenderer<T extends Number> extends Renderer<T> {
-    private static final long serialVersionUID = 7436587266161009083L;
+    private static final long serialVersionUID = 1L;
 
     private final String resourceKeyPrefix;
 
@@ -851,7 +851,7 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
   }
 
   private static class RangeRenderer<C extends Comparable<?>> extends Renderer<Range<C>> {
-    private static final long serialVersionUID = -3069600849637042624L;
+    private static final long serialVersionUID = 1L;
     private final String resourceKeyPrefix;
     private final Renderer<C> withUnitValueRenderer;
     private final Renderer<C> withoutUnitValueRenderer;

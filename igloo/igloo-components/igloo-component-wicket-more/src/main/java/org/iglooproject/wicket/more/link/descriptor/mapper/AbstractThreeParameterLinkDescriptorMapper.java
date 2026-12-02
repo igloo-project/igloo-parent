@@ -9,7 +9,7 @@ import org.javatuples.Triplet;
 
 public abstract class AbstractThreeParameterLinkDescriptorMapper<L, T1, T2, T3>
     implements IThreeParameterLinkDescriptorMapper<L, T1, T2, T3> {
-  private static final long serialVersionUID = 1993813798185549585L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public void detach() {}

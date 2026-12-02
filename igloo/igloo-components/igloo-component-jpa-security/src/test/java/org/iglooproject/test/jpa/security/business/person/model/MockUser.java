@@ -14,7 +14,7 @@ import org.iglooproject.jpa.security.business.user.model.IUser;
 @Indexed
 public class MockUser extends GenericEntity<Long, MockUser> implements IUser {
 
-  private static final long serialVersionUID = 4396833928821998996L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

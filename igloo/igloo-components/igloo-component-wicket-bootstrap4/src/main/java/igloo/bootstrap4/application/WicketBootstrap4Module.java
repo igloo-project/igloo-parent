@@ -82,7 +82,7 @@ public class WicketBootstrap4Module implements IWicketModule, IBootstrapProvider
 
       Event onShow =
           new Event(BootstrapModalEvent.SHOW) {
-            private static final long serialVersionUID = -5947286377954553132L;
+            private static final long serialVersionUID = 1L;
 
             @Override
             public JsScope callback() {
@@ -91,7 +91,7 @@ public class WicketBootstrap4Module implements IWicketModule, IBootstrapProvider
           };
       Event onHide =
           new Event(BootstrapModalEvent.HIDE) {
-            private static final long serialVersionUID = -5947286377954553132L;
+            private static final long serialVersionUID = 1L;
 
             @Override
             public JsScope callback() {
@@ -126,7 +126,7 @@ public class WicketBootstrap4Module implements IWicketModule, IBootstrapProvider
 
     Event event =
         new Event(MouseEvent.CLICK) {
-          private static final long serialVersionUID = 1410592312776274815L;
+          private static final long serialVersionUID = 1L;
 
           @Override
           public JsScope callback() {

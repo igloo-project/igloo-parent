@@ -6,7 +6,7 @@ import org.apache.wicket.model.IModel;
 public class AjaxConfirmLinkBuilder<O> extends AbstractConfirmLinkBuilder<AjaxConfirmLink<O>, O>
     implements IConfirmLinkBuilder<AjaxConfirmLink<O>, O> {
 
-  private static final long serialVersionUID = 5629930352899730245L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public AjaxConfirmLink<O> create(String wicketId, IModel<O> model) {

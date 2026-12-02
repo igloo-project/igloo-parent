@@ -27,7 +27,7 @@ import org.iglooproject.jpa.business.generic.model.LongEntityReference;
 @ObjectDiffEqualsOnlyType
 public class Fichier extends GenericEntity<Long, Fichier> {
 
-  private static final long serialVersionUID = 2683095626872762980L;
+  private static final long serialVersionUID = 1L;
 
   @Id
   @Basic(optional = false)

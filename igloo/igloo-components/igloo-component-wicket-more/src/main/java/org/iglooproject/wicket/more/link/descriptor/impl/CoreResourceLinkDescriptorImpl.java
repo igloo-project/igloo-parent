@@ -21,7 +21,7 @@ import org.iglooproject.wicket.more.link.descriptor.parameter.validator.LinkPara
 public class CoreResourceLinkDescriptorImpl
     extends AbstractCoreExplicitelyParameterizedLinkDescriptor implements IResourceLinkDescriptor {
 
-  private static final long serialVersionUID = -2046898427977725120L;
+  private static final long serialVersionUID = 1L;
 
   protected final IModel<? extends ResourceReference> resourceReferenceModel;
 

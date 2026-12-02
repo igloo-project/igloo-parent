@@ -25,7 +25,7 @@ import org.iglooproject.wicket.more.bindable.model.IBindableModel;
 public class AbstractCachingPanel<T> extends GenericPanel<T>
     implements IFormModelUpdateListener, IAjaxModalShowListener {
 
-  private static final long serialVersionUID = -61926721790962461L;
+  private static final long serialVersionUID = 1L;
 
   private final IBindableModel<T> bindableModel;
 

@@ -4,7 +4,7 @@ import igloo.wicket.action.IAction;
 import org.apache.wicket.model.IModel;
 
 public class ConfirmLinkBuilder<O> extends AbstractConfirmLinkBuilder<ConfirmLink<O>, O> {
-  private static final long serialVersionUID = 5629930352899730245L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public ConfirmLink<O> create(String wicketId, IModel<O> model) {

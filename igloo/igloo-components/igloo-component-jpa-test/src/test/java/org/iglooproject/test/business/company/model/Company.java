@@ -19,7 +19,7 @@ import org.iglooproject.test.business.project.model.Project;
 @Cacheable(true)
 public class Company extends GenericEntity<Long, Company> {
 
-  private static final long serialVersionUID = -2003394192412589142L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

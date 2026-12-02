@@ -13,7 +13,7 @@ import org.apache.wicket.markup.html.form.FormComponent;
  */
 public class AjaxInputPrerequisiteVisibleBehavior<T> extends AjaxInputPrerequisiteBehavior<T> {
 
-  private static final long serialVersionUID = -745132571908314845L;
+  private static final long serialVersionUID = 1L;
 
   public AjaxInputPrerequisiteVisibleBehavior(FormComponent<T> prerequisiteField) {
     super(prerequisiteField, ComponentBooleanProperty.VISIBLE);

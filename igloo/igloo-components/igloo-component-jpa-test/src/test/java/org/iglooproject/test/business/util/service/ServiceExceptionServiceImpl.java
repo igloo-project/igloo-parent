@@ -60,6 +60,6 @@ public class ServiceExceptionServiceImpl implements ServiceExceptionService {
   }
 
   private static class MyException extends ServiceException {
-    private static final long serialVersionUID = -6408089837070550022L;
+    private static final long serialVersionUID = 1L;
   }
 }

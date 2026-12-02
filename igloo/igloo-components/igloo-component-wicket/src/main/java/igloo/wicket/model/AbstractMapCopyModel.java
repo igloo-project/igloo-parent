@@ -31,7 +31,7 @@ abstract class AbstractMapCopyModel<
         K, V, M extends Map<K, V>, MK extends IModel<K>, MV extends IModel<V>>
     extends LoadableDetachableModel<M> implements IItemModelAwareMapModel<K, V, M, MK, MV> {
 
-  private static final long serialVersionUID = 8313241207877097043L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AbstractMapCopyModel.class);
 

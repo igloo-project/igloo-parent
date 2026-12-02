@@ -10,7 +10,7 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.util.convert.IConverter;
 
 public class PercentageTextField extends TextField<BigDecimal> {
-  private static final long serialVersionUID = -3071860178961793589L;
+  private static final long serialVersionUID = 1L;
 
   private static final int DEFAULT_SCALE = 2;
 

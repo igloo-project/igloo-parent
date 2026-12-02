@@ -10,7 +10,7 @@ public abstract class LoadableDetachableGenericEntityDataProvider<
         K extends Serializable & Comparable<K>, E extends GenericEntity<K, ?>>
     extends LoadableDetachableDataProvider<E> implements IGenericEntityDataProvider<K, E> {
 
-  private static final long serialVersionUID = 996035545779191799L;
+  private static final long serialVersionUID = 1L;
 
   private Long lastIdFirst;
 

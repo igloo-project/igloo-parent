@@ -8,7 +8,7 @@ import org.apache.wicket.request.UrlUtils;
 
 public class ConsoleMenuSection implements Serializable {
 
-  private static final long serialVersionUID = 3035535046310049094L;
+  private static final long serialVersionUID = 1L;
 
   private String name;
 

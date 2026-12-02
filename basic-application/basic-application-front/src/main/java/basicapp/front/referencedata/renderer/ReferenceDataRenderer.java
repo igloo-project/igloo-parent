@@ -7,7 +7,7 @@ import org.iglooproject.wicket.more.rendering.LocalizedTextRenderer;
 
 public abstract class ReferenceDataRenderer extends Renderer<ReferenceData<?>> {
 
-  private static final long serialVersionUID = -3042035624376063917L;
+  private static final long serialVersionUID = 1L;
 
   private static final Renderer<ReferenceData<?>> INSTANCE =
       new ReferenceDataRenderer() {

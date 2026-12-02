@@ -26,7 +26,7 @@ public class BasicReferenceDataListPanel<T extends ReferenceData<? super T>>
         BasicReferenceDataSearchQueryData<T>,
         BasicReferenceDataDataProvider<T>> {
 
-  private static final long serialVersionUID = -4026683202098875499L;
+  private static final long serialVersionUID = 1L;
 
   public BasicReferenceDataListPanel(String id, SerializableSupplier2<T> supplier, Class<T> clazz) {
     super(id, new BasicReferenceDataDataProvider<>(clazz), supplier);

@@ -35,7 +35,7 @@ import org.slf4j.LoggerFactory;
 
 public class NavbarPanel extends AbstractNavbarPanel {
 
-  private static final long serialVersionUID = 3273009208331893767L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(NavbarPanel.class);
 
@@ -100,7 +100,7 @@ public class NavbarPanel extends AbstractNavbarPanel {
 
             navbarNavSubContainer.add(
                 new ListView<>("navbarNavSubItems", subMenuItems) {
-                  private static final long serialVersionUID = -2257358650754295013L;
+                  private static final long serialVersionUID = 1L;
 
                   @Override
                   protected void populateItem(ListItem<NavigationMenuItem> item) {

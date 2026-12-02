@@ -5,7 +5,7 @@ import org.apache.wicket.markup.repeater.RepeatingView;
 
 public class CoreToolbarsContainer extends WebMarkupContainer {
 
-  private static final long serialVersionUID = 2842680043238970230L;
+  private static final long serialVersionUID = 1L;
 
   private final RepeatingView toolbars;
 

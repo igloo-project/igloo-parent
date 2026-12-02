@@ -7,7 +7,7 @@ import org.wicketstuff.wiquery.core.options.Options;
 
 public class MultivaluedExpand implements ChainableStatement, Serializable {
 
-  private static final long serialVersionUID = 4804809311019571322L;
+  private static final long serialVersionUID = 1L;
 
   private static final String MULTIVALUED_EXPAND = "multivaluedExpand";
 

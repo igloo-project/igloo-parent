@@ -48,7 +48,7 @@ import org.iglooproject.wicket.more.model.ApplicationPropertyModel;
 
 public abstract class MainTemplate extends AbstractWebPageTemplate {
 
-  private static final long serialVersionUID = -1312989780696228848L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private IPropertyService propertyService;
 

@@ -12,7 +12,7 @@ import org.wicketstuff.wiquery.core.javascript.JsUtils;
 
 public abstract class ConfirmLink<O> extends Link<O> {
 
-  private static final long serialVersionUID = -4124927130129944090L;
+  private static final long serialVersionUID = 1L;
 
   public static <O> IConfirmLinkBuilderStepStart<ConfirmLink<O>, O> build() {
     return new ConfirmLinkBuilder<>();
@@ -58,7 +58,7 @@ public abstract class ConfirmLink<O> extends Link<O> {
     super.renderHead(response);
     Event confirmEvent =
         new Event(BootstrapConfirmEvent.CONFIRM) {
-          private static final long serialVersionUID = 6466300052232971891L;
+          private static final long serialVersionUID = 1L;
 
           @Override
           public JsScope callback() {

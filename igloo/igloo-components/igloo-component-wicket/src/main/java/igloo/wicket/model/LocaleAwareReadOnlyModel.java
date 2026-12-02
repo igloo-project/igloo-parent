@@ -11,7 +11,7 @@ import org.apache.wicket.model.IWrapModel;
 
 public abstract class LocaleAwareReadOnlyModel<T> implements IComponentAssignedModel<T> {
 
-  private static final long serialVersionUID = 5634025837567024511L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public T getObject() {
@@ -26,7 +26,7 @@ public abstract class LocaleAwareReadOnlyModel<T> implements IComponentAssignedM
   }
 
   private class WrapModel implements IWrapModel<T> {
-    private static final long serialVersionUID = -1080017215611311157L;
+    private static final long serialVersionUID = 1L;
 
     private final Component component;
 

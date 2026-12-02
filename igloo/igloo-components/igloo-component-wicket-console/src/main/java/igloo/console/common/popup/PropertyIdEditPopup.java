@@ -25,7 +25,7 @@ import org.slf4j.LoggerFactory;
 
 public class PropertyIdEditPopup extends AbstractAjaxModalPopupPanel<MutablePropertyId<?>> {
 
-  private static final long serialVersionUID = -2999208922165619653L;
+  private static final long serialVersionUID = 1L;
 
   public static final Logger LOGGER = LoggerFactory.getLogger(PropertyIdEditPopup.class);
 

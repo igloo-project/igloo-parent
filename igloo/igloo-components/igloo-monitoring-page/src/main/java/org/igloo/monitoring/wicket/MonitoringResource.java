@@ -10,7 +10,7 @@ import org.igloo.monitoring.service.HealthStatusRenderer;
 
 public abstract class MonitoringResource implements IResource {
 
-  private static final long serialVersionUID = -1840613019641814018L;
+  private static final long serialVersionUID = 1L;
 
   private static final String MIMETYPE_TEXT = "text/plain";
   private static final String HEADER_X_STATUS = "X-Status";

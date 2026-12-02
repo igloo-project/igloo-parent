@@ -12,7 +12,7 @@ import org.wicketstuff.wiquery.core.options.Options;
 
 public final class BootstrapModal implements ChainableStatement, Serializable, IBootstrapModal {
 
-  private static final long serialVersionUID = 7943137804361253044L;
+  private static final long serialVersionUID = 1L;
 
   public static final String BOOTSTRAP_MODAL_CHAIN_LABEL = "modal";
 

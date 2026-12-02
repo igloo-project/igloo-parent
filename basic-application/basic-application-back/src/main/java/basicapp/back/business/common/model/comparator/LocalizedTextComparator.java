@@ -8,7 +8,7 @@ import org.iglooproject.jpa.more.business.localization.util.AbstractLocalizedTex
 
 public class LocalizedTextComparator extends AbstractLocalizedTextComparator<LocalizedText> {
 
-  private static final long serialVersionUID = -1217040817920839219L;
+  private static final long serialVersionUID = 1L;
 
   private static final LocalizedTextComparator INSTANCE =
       new LocalizedTextComparator(

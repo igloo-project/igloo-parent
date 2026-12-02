@@ -23,7 +23,7 @@ import org.iglooproject.wicket.more.link.descriptor.mapper.ILinkDescriptorMapper
 
 public class CoreBootstrapBadgeColumn<T, S extends ISort<?>, C> extends AbstractCoreColumn<T, S> {
 
-  private static final long serialVersionUID = -5344972073351010752L;
+  private static final long serialVersionUID = 1L;
 
   private final IDetachableFactory<IModel<T>, ? extends IModel<C>> modelFactory;
 

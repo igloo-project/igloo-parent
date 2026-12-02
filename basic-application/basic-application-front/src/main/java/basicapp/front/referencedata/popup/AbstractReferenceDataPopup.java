@@ -27,7 +27,7 @@ import org.slf4j.LoggerFactory;
 public abstract class AbstractReferenceDataPopup<T extends ReferenceData<? super T>>
     extends AbstractAjaxModalPopupPanel<T> {
 
-  private static final long serialVersionUID = 8594171911880178857L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AbstractReferenceDataPopup.class);
 

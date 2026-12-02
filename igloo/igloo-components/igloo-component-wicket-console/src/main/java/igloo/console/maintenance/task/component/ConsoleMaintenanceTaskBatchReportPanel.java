@@ -30,7 +30,7 @@ import org.iglooproject.wicket.more.rendering.BatchReportItemSeverityRenderer;
 
 public class ConsoleMaintenanceTaskBatchReportPanel extends GenericPanel<BatchReportBean> {
 
-  private static final long serialVersionUID = 9034827159987928421L;
+  private static final long serialVersionUID = 1L;
 
   public ConsoleMaintenanceTaskBatchReportPanel(
       String id, final IModel<BatchReportBean> batchReportBeanModel) {

@@ -26,7 +26,7 @@ import org.javatuples.Pair;
 public class ChainedLinkGeneratorMapper<L extends ILinkGenerator, T>
     extends AbstractOneParameterLinkDescriptorMapper<L, T> {
 
-  private static final long serialVersionUID = 1568363162862717474L;
+  private static final long serialVersionUID = 1L;
 
   /**
    * Start building a {@link ChainedLinkGeneratorMapper} for mappers that return {@link

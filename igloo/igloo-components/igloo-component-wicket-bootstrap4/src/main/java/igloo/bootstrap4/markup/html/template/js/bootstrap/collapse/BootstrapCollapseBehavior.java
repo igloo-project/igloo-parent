@@ -18,7 +18,7 @@ import org.iglooproject.wicket.more.ajax.AjaxListeners;
 
 public class BootstrapCollapseBehavior extends Behavior {
 
-  private static final long serialVersionUID = -6347561882576297515L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<Boolean> visibleModel;
 

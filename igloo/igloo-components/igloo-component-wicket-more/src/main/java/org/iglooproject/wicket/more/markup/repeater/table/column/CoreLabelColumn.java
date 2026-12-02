@@ -18,7 +18,7 @@ import org.iglooproject.wicket.more.link.descriptor.mapper.ILinkDescriptorMapper
 
 public abstract class CoreLabelColumn<T, S extends ISort<?>> extends AbstractCoreColumn<T, S> {
 
-  private static final long serialVersionUID = -8588236421923900497L;
+  private static final long serialVersionUID = 1L;
 
   private boolean multiline = false;
 

@@ -3,7 +3,7 @@ package igloo.wicket.condition;
 public class ComponentBooleanPropertyBehavior
     extends AbstractConfigurableComponentBooleanPropertyBehavior<ComponentBooleanPropertyBehavior> {
 
-  private static final long serialVersionUID = -4703385998400963974L;
+  private static final long serialVersionUID = 1L;
 
   public ComponentBooleanPropertyBehavior(ComponentBooleanProperty property, Operator operator) {
     super(property, operator);

@@ -1248,7 +1248,7 @@ public final class DataTableBuilder<T, S extends ISort<?>> implements IColumnSta
           C extends Component, P>
       extends AbstractDecoratingParameterizedComponentFactory<C, P> {
 
-    private static final long serialVersionUID = 4455974327179014829L;
+    private static final long serialVersionUID = 1L;
 
     private final String cssClass;
 

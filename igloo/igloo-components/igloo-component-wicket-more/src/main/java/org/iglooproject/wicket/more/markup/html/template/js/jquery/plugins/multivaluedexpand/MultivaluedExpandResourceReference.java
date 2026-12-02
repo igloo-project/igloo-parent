@@ -5,7 +5,7 @@ import igloo.jquery.util.AbstractCoreJQueryPluginResourceReference;
 public final class MultivaluedExpandResourceReference
     extends AbstractCoreJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = 4395351510950515587L;
+  private static final long serialVersionUID = 1L;
 
   private static final MultivaluedExpandResourceReference INSTANCE =
       new MultivaluedExpandResourceReference();

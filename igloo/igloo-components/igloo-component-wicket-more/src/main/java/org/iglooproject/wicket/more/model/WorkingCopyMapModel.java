@@ -13,7 +13,7 @@ public class WorkingCopyMapModel<
         K, V, M extends Map<K, V>, MK extends IModel<K>, MV extends IModel<V>>
     extends WorkingCopyModel<M> implements IItemModelAwareMapModel<K, V, M, MK, MV> {
 
-  private static final long serialVersionUID = -4049247716740595168L;
+  private static final long serialVersionUID = 1L;
 
   private final IItemModelAwareMapModel<K, V, M, MK, MV> mapWorkingCopy;
 

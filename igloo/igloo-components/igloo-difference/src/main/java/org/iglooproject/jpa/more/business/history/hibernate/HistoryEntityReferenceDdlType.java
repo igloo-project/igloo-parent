@@ -5,7 +5,7 @@ import org.hibernate.type.descriptor.jdbc.JdbcType;
 import org.hibernate.type.descriptor.sql.DdlType;
 
 public class HistoryEntityReferenceDdlType implements DdlType {
-  private static final long serialVersionUID = 1345434531879297143L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public int getSqlTypeCode() {

@@ -5,7 +5,7 @@ import org.apache.wicket.behavior.Behavior;
 
 public class JQueryAbstractBehavior extends Behavior {
 
-  private static final long serialVersionUID = 1663031730842864720L;
+  private static final long serialVersionUID = 1L;
 
   private Component component;
 

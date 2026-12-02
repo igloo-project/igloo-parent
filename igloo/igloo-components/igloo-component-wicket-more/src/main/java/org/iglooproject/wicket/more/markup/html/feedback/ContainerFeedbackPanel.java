@@ -10,7 +10,7 @@ import org.apache.wicket.markup.html.panel.FeedbackPanel;
  * <p>Si aucun message ne doit être affiché, le panel est caché.
  */
 public class ContainerFeedbackPanel extends AbstractFeedbackPanel {
-  private static final long serialVersionUID = 6100876122634391019L;
+  private static final long serialVersionUID = 1L;
 
   public ContainerFeedbackPanel(String id, MarkupContainer component) {
     super(id, component);

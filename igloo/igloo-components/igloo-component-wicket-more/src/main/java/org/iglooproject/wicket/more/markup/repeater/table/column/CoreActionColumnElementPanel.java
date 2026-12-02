@@ -8,7 +8,7 @@ import org.apache.wicket.model.IModel;
 
 public abstract class CoreActionColumnElementPanel<T> extends Panel {
 
-  private static final long serialVersionUID = -1236107673112549105L;
+  private static final long serialVersionUID = 1L;
 
   public CoreActionColumnElementPanel(String id, final IModel<T> rowModel) {
     super(id);

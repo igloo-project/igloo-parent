@@ -12,7 +12,7 @@ public class CoreFiveParameterLinkDescriptorMapperImpl<
         TLinkDescriptor, TParam1, TParam2, TParam3, TParam4, TParam5>
     implements IFiveParameterLinkDescriptorMapper<
         TLinkDescriptor, TParam1, TParam2, TParam3, TParam4, TParam5> {
-  private static final long serialVersionUID = 2175256293862302287L;
+  private static final long serialVersionUID = 1L;
 
   private final IBuilderMapperLinkDescriptorFactory<TLinkDescriptor> factory;
 

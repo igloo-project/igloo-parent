@@ -6,7 +6,7 @@ import org.wicketstuff.wiquery.ui.datepicker.DatePickerLanguageResourceReference
 
 public final class MonthPickerLanguageResourceReference extends JavaScriptResourceReference {
 
-  private static final long serialVersionUID = 163876806827272480L;
+  private static final long serialVersionUID = 1L;
 
   protected MonthPickerLanguageResourceReference(Locale locale, String filename) {
     super(MonthPickerLanguageResourceReference.class, filename, locale, null, null);

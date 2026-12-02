@@ -19,7 +19,7 @@ import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 public class OidcUserDetails extends DefaultOidcUser
     implements org.springframework.security.oauth2.core.oidc.user.OidcUser, UserDetails {
 
-  private static final long serialVersionUID = -2455798932693104211L;
+  private static final long serialVersionUID = 1L;
 
   /**
    * This attribute is needed when lookup is not exact (case insensitive) as we need to keep local

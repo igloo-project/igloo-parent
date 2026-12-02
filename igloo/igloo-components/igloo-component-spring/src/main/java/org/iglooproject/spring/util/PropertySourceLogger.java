@@ -200,7 +200,7 @@ public class PropertySourceLogger implements ApplicationListener<ContextRefreshe
   }
 
   private class OrderedProperties extends Properties {
-    private static final long serialVersionUID = -2742222749532447185L;
+    private static final long serialVersionUID = 1L;
 
     /** Java 11 ordering * */
     @Override

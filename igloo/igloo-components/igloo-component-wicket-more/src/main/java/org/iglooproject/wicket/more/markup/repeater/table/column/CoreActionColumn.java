@@ -10,7 +10,7 @@ import org.iglooproject.jpa.more.business.sort.ISort;
 
 public class CoreActionColumn<T, S extends ISort<?>> extends AbstractCoreColumn<T, S> {
 
-  private static final long serialVersionUID = -8748416651399483779L;
+  private static final long serialVersionUID = 1L;
 
   private final List<IOneParameterComponentFactory<?, IModel<T>>> factories = Lists.newArrayList();
 

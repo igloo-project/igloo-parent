@@ -18,7 +18,7 @@ import org.iglooproject.functional.SerializableFunction2;
 public class ReadOnlyCollectionModel<T, C extends Collection<T>>
     implements IItemModelAwareCollectionModel<T, C, IModel<T>>, IComponentAssignedModel<C> {
 
-  private static final long serialVersionUID = -6272545665317639093L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<? extends C> readModel;
 
@@ -119,7 +119,7 @@ public class ReadOnlyCollectionModel<T, C extends Collection<T>>
   }
 
   private class WrapModel extends ReadOnlyCollectionModel<T, C> implements IWrapModel<C> {
-    private static final long serialVersionUID = 7996314523359141428L;
+    private static final long serialVersionUID = 1L;
 
     protected WrapModel(Component component) {
       super(Models.wrap(readModel, component), itemModelFactory);

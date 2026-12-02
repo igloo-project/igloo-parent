@@ -6,7 +6,7 @@ import org.iglooproject.wicket.more.markup.html.select2.GenericSelect2DropDownSi
 
 public class JavaClassDropDownSingleChoice extends GenericSelect2DropDownSingleChoice<Class<?>> {
 
-  private static final long serialVersionUID = 8484823009218408585L;
+  private static final long serialVersionUID = 1L;
 
   public JavaClassDropDownSingleChoice(
       String id,

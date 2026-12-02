@@ -18,7 +18,7 @@ import org.iglooproject.wicket.more.markup.html.bootstrap.common.behavior.Bootst
 public class BootstrapBadge<T> extends GenericPanel<T>
     implements IBootstrapBadge<T, BootstrapBadge<T>> {
 
-  private static final long serialVersionUID = -7040646675697285281L;
+  private static final long serialVersionUID = 1L;
 
   private Condition badgePill = Condition.alwaysFalse();
 

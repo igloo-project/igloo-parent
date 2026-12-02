@@ -4,7 +4,7 @@ import de.agilecoders.wicket.webjars.request.resource.WebjarsJavaScriptResourceR
 
 public class ShowPasswordJavaScriptResourceReference extends WebjarsJavaScriptResourceReference {
 
-  private static final long serialVersionUID = 230717013908362914L;
+  private static final long serialVersionUID = 1L;
 
   private static final ShowPasswordJavaScriptResourceReference INSTANCE =
       new ShowPasswordJavaScriptResourceReference();

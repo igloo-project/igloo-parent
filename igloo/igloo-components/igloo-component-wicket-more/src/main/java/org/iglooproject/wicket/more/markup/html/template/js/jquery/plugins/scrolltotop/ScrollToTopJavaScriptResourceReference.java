@@ -5,7 +5,7 @@ import igloo.jquery.util.AbstractCoreJQueryPluginResourceReference;
 public final class ScrollToTopJavaScriptResourceReference
     extends AbstractCoreJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = 4300908585408220863L;
+  private static final long serialVersionUID = 1L;
 
   private static final ScrollToTopJavaScriptResourceReference INSTANCE =
       new ScrollToTopJavaScriptResourceReference();

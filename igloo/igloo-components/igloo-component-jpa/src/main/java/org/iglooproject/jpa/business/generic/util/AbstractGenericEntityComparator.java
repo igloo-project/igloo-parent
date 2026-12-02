@@ -29,7 +29,7 @@ public abstract class AbstractGenericEntityComparator<
         K extends Comparable<K> & Serializable, E extends GenericEntity<K, ?>>
     extends AbstractNullSafeComparator<E> {
 
-  private static final long serialVersionUID = -5933751018161012653L;
+  private static final long serialVersionUID = 1L;
 
   private final Comparator<? super K> keyComparator;
 

@@ -9,7 +9,7 @@ import org.iglooproject.wicket.more.markup.html.bootstrap.common.renderer.Bootst
 
 public class TaskResultRenderer extends BootstrapRenderer<TaskResult> {
 
-  private static final long serialVersionUID = -7575338719059086213L;
+  private static final long serialVersionUID = 1L;
 
   private static final TaskResultRenderer INSTANCE = new TaskResultRenderer();
 

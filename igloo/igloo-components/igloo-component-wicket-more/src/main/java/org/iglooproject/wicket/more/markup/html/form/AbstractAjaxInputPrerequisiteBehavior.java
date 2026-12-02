@@ -55,7 +55,7 @@ import org.wicketstuff.wiquery.core.events.StateEvent;
  */
 public abstract class AbstractAjaxInputPrerequisiteBehavior<T> extends Behavior {
 
-  private static final long serialVersionUID = 4689707482303046984L;
+  private static final long serialVersionUID = 1L;
 
   private final FormComponent<T> prerequisiteField;
 
@@ -385,7 +385,7 @@ public abstract class AbstractAjaxInputPrerequisiteBehavior<T> extends Behavior 
 
   private class ResetFormComponentsVisitor
       implements IVisitor<FormComponent<?>, Void>, Serializable {
-    private static final long serialVersionUID = 2038057558891912818L;
+    private static final long serialVersionUID = 1L;
 
     @Override
     public void component(FormComponent<?> object, IVisit<Void> visit) {

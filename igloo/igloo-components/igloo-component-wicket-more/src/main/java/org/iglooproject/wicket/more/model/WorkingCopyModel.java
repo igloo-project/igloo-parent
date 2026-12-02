@@ -6,7 +6,7 @@ import org.apache.wicket.model.IModel;
 
 public class WorkingCopyModel<T> implements IModel<T> {
 
-  private static final long serialVersionUID = -4049247716740595168L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<T> reference;
   private final IModel<T> workingCopy;

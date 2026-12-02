@@ -8,7 +8,7 @@ import org.apache.wicket.model.IModel;
 public abstract class AbstractDatePicker<T>
     extends org.wicketstuff.wiquery.ui.datepicker.DatePicker<T> {
 
-  private static final long serialVersionUID = 8051575483617364457L;
+  private static final long serialVersionUID = 1L;
 
   public AbstractDatePicker(String id, IModel<T> model, Class<T> clazz) {
     super(id, model, clazz);

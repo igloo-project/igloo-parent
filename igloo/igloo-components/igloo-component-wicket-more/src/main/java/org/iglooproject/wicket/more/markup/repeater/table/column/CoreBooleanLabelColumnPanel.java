@@ -8,7 +8,7 @@ import org.iglooproject.wicket.more.markup.html.image.BooleanIcon;
 public abstract class CoreBooleanLabelColumnPanel<S extends ISort<?>>
     extends GenericPanel<Boolean> {
 
-  private static final long serialVersionUID = 2599140137273335611L;
+  private static final long serialVersionUID = 1L;
 
   public CoreBooleanLabelColumnPanel(String id, IModel<Boolean> rowModel) {
     super(id, rowModel);

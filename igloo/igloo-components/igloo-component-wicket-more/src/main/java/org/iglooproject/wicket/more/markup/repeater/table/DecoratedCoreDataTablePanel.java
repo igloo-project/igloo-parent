@@ -33,7 +33,7 @@ import org.iglooproject.wicket.more.model.IErrorAwareDataProvider;
 public class DecoratedCoreDataTablePanel<T, S extends ISort<?>> extends Panel
     implements IPageableItems {
 
-  private static final long serialVersionUID = 3327546179785797119L;
+  private static final long serialVersionUID = 1L;
 
   private final CoreDataTable<T, S> dataTable;
 
@@ -205,7 +205,7 @@ public class DecoratedCoreDataTablePanel<T, S extends ISort<?>> extends Panel
   }
 
   public static class LabelAddInComponentFactory implements IComponentFactory<Component> {
-    private static final long serialVersionUID = 7358590231263113101L;
+    private static final long serialVersionUID = 1L;
 
     private final IModel<?> labelModel;
 
@@ -221,7 +221,7 @@ public class DecoratedCoreDataTablePanel<T, S extends ISort<?>> extends Panel
   }
 
   public static class CountAddInComponentFactory implements IComponentFactory<Component> {
-    private static final long serialVersionUID = 7358590231263113101L;
+    private static final long serialVersionUID = 1L;
 
     private final ISequenceProvider<?> sequenceProvider;
     private final String countResourceKey;
@@ -244,7 +244,7 @@ public class DecoratedCoreDataTablePanel<T, S extends ISort<?>> extends Panel
 
   public static class AjaxPagerAddInComponentFactory
       implements IOneParameterComponentFactory<Component, DecoratedCoreDataTablePanel<?, ?>> {
-    private static final long serialVersionUID = 7358590231263113101L;
+    private static final long serialVersionUID = 1L;
 
     private final int viewSize;
 
@@ -263,7 +263,7 @@ public class DecoratedCoreDataTablePanel<T, S extends ISort<?>> extends Panel
 
   public static class PagerAddInComponentFactory
       implements IOneParameterComponentFactory<Component, IPageable> {
-    private static final long serialVersionUID = 7358590231263113101L;
+    private static final long serialVersionUID = 1L;
 
     private final int viewSize;
 

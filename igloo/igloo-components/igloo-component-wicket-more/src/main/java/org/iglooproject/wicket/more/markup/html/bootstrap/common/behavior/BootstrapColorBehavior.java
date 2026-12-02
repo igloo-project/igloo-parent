@@ -7,7 +7,7 @@ import org.apache.wicket.model.IModel;
 
 public class BootstrapColorBehavior extends ClassAttributeAppender {
 
-  private static final long serialVersionUID = 7272137227196691195L;
+  private static final long serialVersionUID = 1L;
 
   public static BootstrapColorBehavior text(IModel<IBootstrapColor> colorModel) {
     return new BootstrapColorBehavior("text-", colorModel);

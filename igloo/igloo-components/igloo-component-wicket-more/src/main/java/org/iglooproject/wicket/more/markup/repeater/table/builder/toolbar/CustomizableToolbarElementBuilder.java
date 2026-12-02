@@ -24,7 +24,7 @@ import org.iglooproject.wicket.more.markup.repeater.table.CoreDataTable;
 public class CustomizableToolbarElementBuilder<T, S extends ISort<?>>
     implements IOneParameterComponentFactory<Component, CoreDataTable<T, S>> {
 
-  private static final long serialVersionUID = 8327298869880437772L;
+  private static final long serialVersionUID = 1L;
 
   private final IOneParameterComponentFactory<Component, CoreDataTable<T, S>> factory;
 

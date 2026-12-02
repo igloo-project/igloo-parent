@@ -8,7 +8,7 @@ import org.iglooproject.wicket.more.link.descriptor.generator.ILinkGenerator;
 public class FunctionOneParameterLinkDescriptorMapper<R, T>
     extends AbstractOneParameterLinkDescriptorMapper<ILinkGenerator, R> {
 
-  private static final long serialVersionUID = -1677511112381705789L;
+  private static final long serialVersionUID = 1L;
 
   private final SerializableFunction2<? super R, T> function;
 

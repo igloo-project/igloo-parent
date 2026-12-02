@@ -46,7 +46,7 @@ import org.iglooproject.test.business.project.model.Project;
 @Inheritance(strategy = InheritanceType.JOINED)
 public class Person extends GenericEntity<Long, Person> {
 
-  private static final long serialVersionUID = -2471930493134125282L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

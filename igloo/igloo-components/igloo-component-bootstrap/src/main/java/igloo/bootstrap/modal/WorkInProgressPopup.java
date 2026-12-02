@@ -13,7 +13,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 
 public class WorkInProgressPopup extends AbstractModalPopupPanel<String> {
 
-  private static final long serialVersionUID = 187656092203183255L;
+  private static final long serialVersionUID = 1L;
 
   public WorkInProgressPopup(String id, IModel<String> messageModel) {
     super(id, messageModel);

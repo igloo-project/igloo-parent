@@ -9,7 +9,7 @@ import org.iglooproject.wicket.more.markup.html.bootstrap.common.renderer.Bootst
 
 public class BatchReportItemSeverityRenderer extends BootstrapRenderer<BatchReportItemSeverity> {
 
-  private static final long serialVersionUID = 5328248286898404685L;
+  private static final long serialVersionUID = 1L;
 
   private static final BatchReportItemSeverityRenderer INSTANCE =
       new BatchReportItemSeverityRenderer();

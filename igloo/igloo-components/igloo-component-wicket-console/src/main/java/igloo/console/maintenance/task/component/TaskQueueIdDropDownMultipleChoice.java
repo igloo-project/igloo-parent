@@ -17,7 +17,7 @@ import org.iglooproject.wicket.more.markup.html.select2.GenericSelect2DropDownMu
 public class TaskQueueIdDropDownMultipleChoice
     extends GenericSelect2DropDownMultipleChoice<String> {
 
-  private static final long serialVersionUID = 3147073422245294521L;
+  private static final long serialVersionUID = 1L;
 
   private static final String DEFAULT_QUEUE_ID_VALUE = DefaultQueueId.DEFAULT.getUniqueStringId();
 

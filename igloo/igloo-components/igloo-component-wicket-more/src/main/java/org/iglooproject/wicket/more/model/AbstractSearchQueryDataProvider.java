@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory;
 public abstract class AbstractSearchQueryDataProvider<T, S extends ISort<?>>
     extends LoadableDetachableDataProvider<T> implements IErrorAwareDataProvider {
 
-  private static final long serialVersionUID = 8767962077258633492L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER =
       LoggerFactory.getLogger(AbstractSearchQueryDataProvider.class);

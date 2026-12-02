@@ -9,7 +9,7 @@ import org.apache.wicket.markup.html.navigation.paging.IPagingLabelProvider;
 import org.apache.wicket.markup.repeater.AbstractRepeater;
 
 public class HideableAjaxPagingNavigator extends HideablePagingNavigator {
-  private static final long serialVersionUID = -4406782762372796027L;
+  private static final long serialVersionUID = 1L;
 
   public HideableAjaxPagingNavigator(String id, IPageable pageable) {
     super(id, pageable, null);

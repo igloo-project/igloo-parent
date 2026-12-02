@@ -15,7 +15,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 public abstract class GenericReferenceData<E extends GenericReferenceData<?, ?>, T>
     extends GenericEntity<Long, E> implements IGenericReferenceDataBindingInterface<T> {
 
-  private static final long serialVersionUID = -4060821429592653558L;
+  private static final long serialVersionUID = 1L;
 
   public static final String POSITION = "position";
   public static final String ENABLED = "enabled";

@@ -6,7 +6,7 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 public class LinkParameterSerializedFormValidationException
     extends LinkParameterValidationException {
 
-  private static final long serialVersionUID = -4166816084702579360L;
+  private static final long serialVersionUID = 1L;
 
   public LinkParameterSerializedFormValidationException(
       PageParameters parameters, Collection<ILinkParameterValidationErrorDescription> errors) {

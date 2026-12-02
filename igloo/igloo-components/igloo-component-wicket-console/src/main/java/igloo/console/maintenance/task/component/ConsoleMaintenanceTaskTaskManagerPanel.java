@@ -23,7 +23,7 @@ import org.slf4j.LoggerFactory;
 
 public class ConsoleMaintenanceTaskTaskManagerPanel extends Panel {
 
-  private static final long serialVersionUID = 6507651164801791278L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER =
       LoggerFactory.getLogger(ConsoleMaintenanceTaskTaskManagerPanel.class);

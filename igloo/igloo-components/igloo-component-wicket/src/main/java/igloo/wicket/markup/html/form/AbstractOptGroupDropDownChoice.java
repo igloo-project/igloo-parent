@@ -12,7 +12,7 @@ import org.apache.wicket.util.string.Strings;
 
 public abstract class AbstractOptGroupDropDownChoice<E> extends DropDownChoice<E> {
 
-  private static final long serialVersionUID = -9151561337916965210L;
+  private static final long serialVersionUID = 1L;
 
   private E last;
 

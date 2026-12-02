@@ -7,7 +7,7 @@ import org.apache.wicket.markup.head.IHeaderResponse;
 
 public class BootstrapTabBehavior extends Behavior {
 
-  private static final long serialVersionUID = 1645525017124363380L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public void renderHead(Component component, IHeaderResponse response) {

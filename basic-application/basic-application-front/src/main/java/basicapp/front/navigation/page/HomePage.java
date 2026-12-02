@@ -14,7 +14,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbElement
 
 public class HomePage extends MainTemplate {
 
-  private static final long serialVersionUID = -6767518941118385548L;
+  private static final long serialVersionUID = 1L;
 
   public static final IPageLinkDescriptor linkDescriptor() {
     return LinkDescriptorBuilder.start().page(HomePage.class);

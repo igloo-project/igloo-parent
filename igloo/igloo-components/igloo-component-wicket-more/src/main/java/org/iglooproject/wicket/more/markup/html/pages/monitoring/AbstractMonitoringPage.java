@@ -15,7 +15,7 @@ import org.apache.wicket.util.string.Strings;
 
 public abstract class AbstractMonitoringPage extends Page {
 
-  private static final long serialVersionUID = -2327468306332270500L;
+  private static final long serialVersionUID = 1L;
 
   public static final String TEXT_MIME = "text/plain";
 
@@ -39,7 +39,7 @@ public abstract class AbstractMonitoringPage extends Page {
     add(
         new ListView<>("details", getDetails()) {
 
-          private static final long serialVersionUID = 1998240269123369862L;
+          private static final long serialVersionUID = 1L;
 
           @Override
           protected void populateItem(ListItem<String> item) {

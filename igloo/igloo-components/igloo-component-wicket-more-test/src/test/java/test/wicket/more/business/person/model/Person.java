@@ -9,7 +9,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 @Entity
 public class Person extends GenericEntity<Long, Person> {
 
-  private static final long serialVersionUID = -2471930493134125282L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

@@ -7,7 +7,7 @@ import org.iglooproject.wicket.more.link.descriptor.generator.ILinkGenerator;
 import org.iglooproject.wicket.more.link.descriptor.parameter.validator.LinkParameterValidationRuntimeException;
 
 public class DynamicBookmarkableLink extends AbstractDynamicBookmarkableLink {
-  private static final long serialVersionUID = 6850747758117881107L;
+  private static final long serialVersionUID = 1L;
 
   private final ILinkGenerator linkGenerator;
 

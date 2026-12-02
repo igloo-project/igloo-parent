@@ -28,7 +28,7 @@ import org.apache.wicket.util.convert.IConverter;
  */
 public class PercentageBigDecimalConverter implements IConverter<BigDecimal> {
 
-  private static final long serialVersionUID = -4527255063711426051L;
+  private static final long serialVersionUID = 1L;
 
   /**
    * Les # après la virgule sont importants car la valeur sera tronquée. Les # avant la virgule

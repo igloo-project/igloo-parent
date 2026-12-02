@@ -18,8 +18,10 @@ public class BootstrapRequestCycle {
 
   private BootstrapRequestCycle() {}
 
-  @SuppressWarnings("serial")
-  public static final MetaDataKey<BootstrapVersion> VERSION_KEY = new MetaDataKey<>() {};
+  public static final MetaDataKey<BootstrapVersion> VERSION_KEY =
+      new MetaDataKey<>() {
+        private static final long serialVersionUID = 1L;
+      };
 
   /**
    * Get bootstrap version from request cycle cache, or resolve it from currently processed page.

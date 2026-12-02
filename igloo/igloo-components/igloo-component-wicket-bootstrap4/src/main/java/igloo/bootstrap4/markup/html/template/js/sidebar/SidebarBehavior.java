@@ -7,7 +7,7 @@ import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 
 public class SidebarBehavior extends Behavior {
 
-  private static final long serialVersionUID = -2815649505603347770L;
+  private static final long serialVersionUID = 1L;
 
   public SidebarBehavior() {
     super();

@@ -10,7 +10,7 @@ import org.iglooproject.wicket.more.markup.repeater.table.CoreDataTable;
 
 public class CoreCustomizableToolbar<T, S extends ISort<?>> extends AbstractCoreToolbar {
 
-  private static final long serialVersionUID = 5382092664865344556L;
+  private static final long serialVersionUID = 1L;
 
   public CoreCustomizableToolbar(
       final CoreDataTable<T, S> dataTable,

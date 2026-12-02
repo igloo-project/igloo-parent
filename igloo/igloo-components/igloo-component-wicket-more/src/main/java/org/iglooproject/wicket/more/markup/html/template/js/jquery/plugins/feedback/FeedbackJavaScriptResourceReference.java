@@ -5,7 +5,7 @@ import igloo.jquery.util.AbstractCoreJQueryPluginResourceReference;
 public final class FeedbackJavaScriptResourceReference
     extends AbstractCoreJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = -1811004494719333505L;
+  private static final long serialVersionUID = 1L;
 
   private static final FeedbackJavaScriptResourceReference INSTANCE =
       new FeedbackJavaScriptResourceReference();

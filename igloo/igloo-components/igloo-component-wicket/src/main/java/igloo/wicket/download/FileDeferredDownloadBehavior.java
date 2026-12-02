@@ -10,7 +10,7 @@ import org.javatuples.LabelValue;
 
 public class FileDeferredDownloadBehavior extends AbstractDeferredDownloadBehavior {
 
-  private static final long serialVersionUID = -2564879404137129896L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<LabelValue<String, File>> fileInformationModel;
 

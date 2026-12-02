@@ -15,7 +15,7 @@ import org.wicketstuff.select2.Settings;
 
 public class BooleanDropDownSingleChoice extends GenericSelect2DropDownSingleChoice<Boolean> {
 
-  private static final long serialVersionUID = 6244269987751271782L;
+  private static final long serialVersionUID = 1L;
 
   public BooleanDropDownSingleChoice(String id, IModel<Boolean> model) {
     super(

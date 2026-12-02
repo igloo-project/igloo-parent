@@ -10,7 +10,7 @@ public class ChainedImageResourceLinkGeneratorImpl
     extends AbstractChainedLinkGenerator<IImageResourceLinkGenerator>
     implements IImageResourceLinkGenerator {
 
-  private static final long serialVersionUID = -2475023459193693212L;
+  private static final long serialVersionUID = 1L;
 
   public ChainedImageResourceLinkGeneratorImpl(
       Iterable<? extends IImageResourceLinkGenerator> chain) {

@@ -61,7 +61,7 @@ public abstract class SessionThreadSafeDerivedSerializableStateLoadableDetachabl
         T,
         SessionThreadSafeDerivedSerializableStateLoadableDetachableModel<T, S>.ThreadContextImpl> {
 
-  private static final long serialVersionUID = 6859907414385876596L;
+  private static final long serialVersionUID = 1L;
 
   protected class ThreadContextImpl extends LoadableDetachableModelThreadContext<T> {
     /** The last value of the shared serializable state, either when loading or when setting it. */

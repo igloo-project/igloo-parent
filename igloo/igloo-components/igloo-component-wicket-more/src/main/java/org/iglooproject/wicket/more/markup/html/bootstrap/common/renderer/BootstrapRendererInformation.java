@@ -7,7 +7,7 @@ import java.util.Objects;
 
 public final class BootstrapRendererInformation implements Serializable {
 
-  private static final long serialVersionUID = -6016103792390046731L;
+  private static final long serialVersionUID = 1L;
 
   public static Builder builder() {
     return new Builder();

@@ -7,7 +7,7 @@ import org.iglooproject.jpa.security.model.NamedPermission;
 
 public final class BasicApplicationPermission extends NamedPermission {
 
-  private static final long serialVersionUID = 8541973919257428300L;
+  private static final long serialVersionUID = 1L;
 
   public static final Collection<BasicApplicationPermission> ALL;
 

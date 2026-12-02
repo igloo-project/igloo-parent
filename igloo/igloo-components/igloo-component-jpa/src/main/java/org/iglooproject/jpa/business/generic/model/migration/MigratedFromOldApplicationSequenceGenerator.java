@@ -17,6 +17,8 @@ import org.iglooproject.jpa.hibernate.dialect.PredefinedIdSequenceGenerator;
  */
 public class MigratedFromOldApplicationSequenceGenerator extends PredefinedIdSequenceGenerator {
 
+  private static final long serialVersionUID = 1L;
+
   public static final String CLASS_NAME =
       "org.iglooproject.jpa.business.generic.model.migration.MigratedFromOldApplicationSequenceGenerator";
 

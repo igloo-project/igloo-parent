@@ -5,7 +5,7 @@ import org.apache.wicket.model.IModel;
 
 public class BooleanContainer extends WebMarkupContainer {
 
-  private static final long serialVersionUID = 7764638101080488816L;
+  private static final long serialVersionUID = 1L;
 
   private boolean positive = false;
 

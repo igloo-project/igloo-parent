@@ -39,7 +39,7 @@ import org.springframework.security.acls.model.Permission;
 
 public abstract class Condition implements IModel<Boolean>, IDetachable {
 
-  private static final long serialVersionUID = -3315852580233582804L;
+  private static final long serialVersionUID = 1L;
 
   private static final Joiner COMMA_JOINER = Joiner.on(',');
 
@@ -205,7 +205,7 @@ public abstract class Condition implements IModel<Boolean>, IDetachable {
   }
 
   private static final class ConditionalModel<T> implements IModel<T> {
-    private static final long serialVersionUID = 4696234484508240728L;
+    private static final long serialVersionUID = 1L;
 
     private final Condition condition;
 
@@ -299,11 +299,11 @@ public abstract class Condition implements IModel<Boolean>, IDetachable {
   }
 
   private static class ConstantCondition extends Condition {
-    private static final long serialVersionUID = -7678144550356610455L;
+    private static final long serialVersionUID = 1L;
 
     private static final ConstantCondition ALWAYS_TRUE =
         new ConstantCondition(true) {
-          private static final long serialVersionUID = -8786829515620843503L;
+          private static final long serialVersionUID = 1L;
 
           private Object readResolve() {
             return ALWAYS_TRUE;
@@ -311,7 +311,7 @@ public abstract class Condition implements IModel<Boolean>, IDetachable {
         };
     private static final ConstantCondition ALWAYS_FALSE =
         new ConstantCondition(false) {
-          private static final long serialVersionUID = -6055735778127387150L;
+          private static final long serialVersionUID = 1L;
 
           private Object readResolve() {
             return ALWAYS_FALSE;

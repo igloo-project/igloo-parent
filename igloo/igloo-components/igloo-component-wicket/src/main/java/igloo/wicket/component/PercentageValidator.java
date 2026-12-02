@@ -6,7 +6,7 @@ import org.apache.wicket.validation.ValidationError;
 import org.apache.wicket.validation.validator.RangeValidator;
 
 public class PercentageValidator extends RangeValidator<BigDecimal> {
-  private static final long serialVersionUID = 715451828147101142L;
+  private static final long serialVersionUID = 1L;
 
   private static final PercentageValidator DEFAULT_PERCENTAGE_AS_RATIO_VALIDATOR =
       new PercentageValidator(new BigDecimal("0"), new BigDecimal("1"), true);

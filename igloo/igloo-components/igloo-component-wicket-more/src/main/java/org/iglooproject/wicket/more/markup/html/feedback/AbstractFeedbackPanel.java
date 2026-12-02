@@ -10,7 +10,7 @@ import org.apache.wicket.markup.html.panel.Panel;
 
 public abstract class AbstractFeedbackPanel extends Panel implements IFeedbackPanel {
 
-  private static final long serialVersionUID = 8440891357292721078L;
+  private static final long serialVersionUID = 1L;
 
   private static final int[] ERROR_MESSAGE_LEVELS = {
     FeedbackMessage.FATAL,

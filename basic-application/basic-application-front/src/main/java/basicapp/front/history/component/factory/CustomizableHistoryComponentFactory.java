@@ -19,7 +19,7 @@ import org.iglooproject.commons.util.fieldpath.FieldPath;
  */
 public class CustomizableHistoryComponentFactory implements IHistoryComponentFactory {
 
-  private static final long serialVersionUID = 7490592521281331323L;
+  private static final long serialVersionUID = 1L;
 
   private final IHistoryComponentFactory defaultFactory;
 

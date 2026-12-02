@@ -17,7 +17,7 @@ import org.iglooproject.wicket.more.link.descriptor.AbstractDynamicBookmarkableL
  */
 public class DynamicBookmarkableResourceLink extends DynamicBookmarkableLink {
 
-  private static final long serialVersionUID = 7217475839311474526L;
+  private static final long serialVersionUID = 1L;
 
   public DynamicBookmarkableResourceLink(
       String wicketId, CoreResourceLinkDescriptorImpl linkGenerator) {

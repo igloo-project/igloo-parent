@@ -5,7 +5,7 @@ import org.apache.wicket.Component;
 
 public class TargetBlankBehavior extends AttributeModifier {
 
-  private static final long serialVersionUID = 9191014585354684960L;
+  private static final long serialVersionUID = 1L;
 
   public static final String TARGET_ATTRIBUTE = "target";
 

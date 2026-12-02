@@ -11,7 +11,7 @@ import org.iglooproject.commons.util.CloneUtils;
 
 public abstract class AbstractUnicityFormValidator<T> extends AbstractFormValidator {
 
-  private static final long serialVersionUID = 3673024433333068895L;
+  private static final long serialVersionUID = 1L;
 
   private final FormComponent<?>[] components;
 

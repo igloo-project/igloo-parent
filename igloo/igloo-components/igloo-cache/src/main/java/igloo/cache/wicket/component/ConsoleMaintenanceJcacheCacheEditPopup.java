@@ -23,7 +23,7 @@ import org.springframework.cache.Cache;
 public class ConsoleMaintenanceJcacheCacheEditPopup
     extends AbstractAjaxModalPopupPanel<ICacheWrapper> {
 
-  private static final long serialVersionUID = 2798613803910080178L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER =
       LoggerFactory.getLogger(ConsoleMaintenanceJcacheCacheEditPopup.class);

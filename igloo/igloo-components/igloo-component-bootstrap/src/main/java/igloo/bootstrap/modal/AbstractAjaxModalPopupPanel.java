@@ -11,7 +11,7 @@ import org.apache.wicket.util.visit.IVisitor;
 public abstract class AbstractAjaxModalPopupPanel<O> extends AbstractModalPopupPanel<O>
     implements IAjaxModalPopupPanel {
 
-  private static final long serialVersionUID = 2483564542384270295L;
+  private static final long serialVersionUID = 1L;
 
   private final boolean resetInputOnShow;
 

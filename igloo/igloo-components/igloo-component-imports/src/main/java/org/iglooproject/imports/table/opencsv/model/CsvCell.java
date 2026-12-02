@@ -7,7 +7,7 @@ import java.io.Serializable;
 
 public class CsvCell implements Serializable {
 
-  private static final long serialVersionUID = 6841374847525985451L;
+  private static final long serialVersionUID = 1L;
 
   private final CsvRow row;
 

@@ -9,7 +9,7 @@ import org.apache.wicket.resource.JQueryPluginResourceReference;
 public abstract class AbstractCoreJQueryPluginResourceReference
     extends JQueryPluginResourceReference {
 
-  private static final long serialVersionUID = -1602756285653913404L;
+  private static final long serialVersionUID = 1L;
 
   public AbstractCoreJQueryPluginResourceReference(Class<?> scope, String name) {
     super(scope, name);

@@ -10,7 +10,7 @@ import org.iglooproject.wicket.more.markup.repeater.FactoryRepeatingView;
 
 public class CoreActionColumnPanel<T> extends Panel {
 
-  private static final long serialVersionUID = -1236107673112549105L;
+  private static final long serialVersionUID = 1L;
 
   public CoreActionColumnPanel(
       String id,

@@ -7,7 +7,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbMarkupT
 
 public class SimpleBreadCrumbElementPanel extends GenericPanel<String> {
 
-  private static final long serialVersionUID = 5385792712763242343L;
+  private static final long serialVersionUID = 1L;
 
   public SimpleBreadCrumbElementPanel(
       String id,

@@ -17,7 +17,7 @@ import org.iglooproject.wicket.more.model.search.query.SearchQueryDataProvider;
 public class RoleDataProvider
     extends SearchQueryDataProvider<Role, RoleSort, RoleSearchQueryData, IRoleSearchQuery> {
 
-  private static final long serialVersionUID = -1L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private IRoleSearchQuery searchQuery;
 

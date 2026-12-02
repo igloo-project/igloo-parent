@@ -67,6 +67,8 @@ public class ConsoleMaintenanceSearchReindexPartialPanel extends Panel {
                     typeModel,
                     ReindexPartialType.class,
                     new EnumChoiceRenderer<ReindexPartialType>() {
+                      private static final long serialVersionUID = 1L;
+
                       @Override
                       protected String resourceKey(ReindexPartialType object) {
                         return "console.maintenance.search.reindex.partial.form.type.%s"
@@ -86,6 +88,8 @@ public class ConsoleMaintenanceSearchReindexPartialPanel extends Panel {
                 .setLabel(new ResourceModel("console.maintenance.search.reindex.partial.form.ids"))
                 .add(new LabelPlaceholderBehavior()),
             new AjaxButton("reindex") {
+              private static final long serialVersionUID = 1L;
+
               @Override
               public void updateAjaxAttributes(AjaxRequestAttributes attributes) {
                 super.updateAjaxAttributes(attributes);

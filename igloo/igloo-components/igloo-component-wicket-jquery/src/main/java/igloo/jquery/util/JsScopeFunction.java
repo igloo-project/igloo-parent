@@ -4,7 +4,7 @@ import org.wicketstuff.wiquery.core.javascript.JsScope;
 import org.wicketstuff.wiquery.core.javascript.JsScopeContext;
 
 public class JsScopeFunction extends JsScope {
-  private static final long serialVersionUID = 1684041623069205814L;
+  private static final long serialVersionUID = 1L;
 
   private String function;
 

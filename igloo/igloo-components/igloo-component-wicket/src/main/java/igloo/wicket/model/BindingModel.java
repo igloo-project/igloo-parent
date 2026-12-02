@@ -38,7 +38,7 @@ import org.bindgen.BindingRoot;
  */
 public class BindingModel<R, T> extends AbstractPropertyModel<T> {
 
-  private static final long serialVersionUID = -4018038300151228083L;
+  private static final long serialVersionUID = 1L;
 
   private static final String ROOT = "#root";
 

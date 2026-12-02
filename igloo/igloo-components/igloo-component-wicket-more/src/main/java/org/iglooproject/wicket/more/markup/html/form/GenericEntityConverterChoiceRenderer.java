@@ -8,7 +8,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 public class GenericEntityConverterChoiceRenderer<T extends GenericEntity<?, ?>>
     extends AbstractGenericEntityChoiceRenderer<T> {
 
-  private static final long serialVersionUID = -8949718525256769535L;
+  private static final long serialVersionUID = 1L;
 
   private final IConverter<? super T> converter;
 

@@ -5,7 +5,7 @@ import igloo.jquery.util.AbstractCoreJQueryPluginResourceReference;
 public final class DatePickerSyncResourceReference
     extends AbstractCoreJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = 3479345888453278033L;
+  private static final long serialVersionUID = 1L;
 
   private static final DatePickerSyncResourceReference INSTANCE =
       new DatePickerSyncResourceReference();

@@ -14,7 +14,7 @@ import org.springframework.core.convert.TypeDescriptor;
 /** A base class for implementing ILinkParameterMappingEntry. */
 public abstract class AbstractLinkParameterMappingEntry implements ILinkParameterMappingEntry {
 
-  private static final long serialVersionUID = 4072112754568580525L;
+  private static final long serialVersionUID = 1L;
 
   protected <T> void inject(
       PageParameters targetParameters,

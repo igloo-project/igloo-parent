@@ -13,7 +13,7 @@ import org.iglooproject.wicket.more.markup.html.select2.GenericSelect2DropDownSi
 public class ReferenceDataDropDownSingleChoice<T extends ReferenceData<? super T>>
     extends GenericSelect2DropDownSingleChoice<T> {
 
-  private static final long serialVersionUID = -1857374154341270451L;
+  private static final long serialVersionUID = 1L;
 
   public ReferenceDataDropDownSingleChoice(String id, IModel<T> model, Class<T> clazz) {
     this(

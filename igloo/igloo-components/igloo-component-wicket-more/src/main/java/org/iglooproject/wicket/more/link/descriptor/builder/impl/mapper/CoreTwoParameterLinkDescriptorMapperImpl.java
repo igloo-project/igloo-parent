@@ -9,7 +9,7 @@ import org.javatuples.Pair;
 public class CoreTwoParameterLinkDescriptorMapperImpl<TLinkDescriptor, TParam1, TParam2>
     extends AbstractTwoParameterLinkDescriptorMapper<TLinkDescriptor, TParam1, TParam2>
     implements ITwoParameterLinkDescriptorMapper<TLinkDescriptor, TParam1, TParam2> {
-  private static final long serialVersionUID = -4881770003726056213L;
+  private static final long serialVersionUID = 1L;
 
   private final IBuilderMapperLinkDescriptorFactory<TLinkDescriptor> factory;
 

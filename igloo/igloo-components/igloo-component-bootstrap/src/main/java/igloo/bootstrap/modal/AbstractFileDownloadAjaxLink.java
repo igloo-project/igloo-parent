@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
 
 public abstract class AbstractFileDownloadAjaxLink extends AjaxLink<Void> {
 
-  private static final long serialVersionUID = 3043111209219249583L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AbstractFileDownloadAjaxLink.class);
 

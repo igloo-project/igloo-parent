@@ -7,7 +7,7 @@ import org.javatuples.Sextet;
 
 public abstract class AbstractSixParameterLinkDescriptorMapper<L, T1, T2, T3, T4, T5, T6>
     implements ISixParameterLinkDescriptorMapper<L, T1, T2, T3, T4, T5, T6> {
-  private static final long serialVersionUID = 1271669480797343858L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   public void detach() {}

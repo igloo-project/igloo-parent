@@ -26,7 +26,7 @@ import org.iglooproject.functional.Suppliers2;
 public final class CollectionCopyModel<T, C extends Collection<T>, M extends IModel<T>>
     extends AbstractCollectionCopyModel<T, C, M> {
 
-  private static final long serialVersionUID = -1768835911782930879L;
+  private static final long serialVersionUID = 1L;
 
   private final SerializableSupplier2<? extends C> newCollectionSupplier;
 

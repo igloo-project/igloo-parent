@@ -14,7 +14,7 @@ import org.danekja.java.util.function.serializable.SerializableSupplier;
 public class ConcreteCollectionToCollectionWrapperModel<T, C extends Collection<T>>
     implements IModel<Collection<T>> {
 
-  private static final long serialVersionUID = -6342356257002249205L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<C> concreteCollectionModel;
 

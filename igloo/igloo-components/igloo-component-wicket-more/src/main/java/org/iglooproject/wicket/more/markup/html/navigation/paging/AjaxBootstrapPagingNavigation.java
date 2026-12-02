@@ -6,7 +6,7 @@ import org.apache.wicket.markup.html.navigation.paging.IPagingLabelProvider;
 
 public class AjaxBootstrapPagingNavigation extends BootstrapPagingNavigation {
 
-  private static final long serialVersionUID = -8839242459796577683L;
+  private static final long serialVersionUID = 1L;
 
   public AjaxBootstrapPagingNavigation(
       String id, IPageable pageable, IPagingLabelProvider labelProvider) {

@@ -14,7 +14,7 @@ public abstract class PredefinedIdGenericEntity<
         K extends Serializable & Comparable<K>, E extends GenericEntity<K, E>>
     extends GenericEntity<K, E> implements IPredefinedIdEntity<K> {
 
-  private static final long serialVersionUID = -3040517787818182582L;
+  private static final long serialVersionUID = 1L;
 
   @Transient private K predefinedId;
 

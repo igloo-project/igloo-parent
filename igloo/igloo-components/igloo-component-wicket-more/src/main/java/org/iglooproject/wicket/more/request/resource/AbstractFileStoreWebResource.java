@@ -21,7 +21,7 @@ import org.slf4j.LoggerFactory;
 
 public abstract class AbstractFileStoreWebResource extends AbstractResource {
 
-  private static final long serialVersionUID = 6019366659520380200L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AbstractFileStoreWebResource.class);
 

@@ -53,7 +53,7 @@ import org.wicketstuff.wiquery.core.javascript.JsUtils;
  */
 public class FormComponentChangeAjaxEventBehavior extends AjaxEventBehavior
     implements IFormComponentChangeObservable {
-  private static final long serialVersionUID = -2099510409333557398L;
+  private static final long serialVersionUID = 1L;
 
   public static IFormComponentChangeObservable get(FormComponent<?> component) {
     FormComponentChangeAjaxEventBehavior ajaxEventBehavior = getExisting(component);

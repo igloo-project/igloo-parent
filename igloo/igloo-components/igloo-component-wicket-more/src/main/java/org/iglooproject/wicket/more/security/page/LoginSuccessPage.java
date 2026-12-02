@@ -11,7 +11,7 @@ import org.iglooproject.wicket.more.request.cycle.RequestCycleUtils;
 
 public class LoginSuccessPage extends CoreWebPage {
 
-  private static final long serialVersionUID = -875304387617628398L;
+  private static final long serialVersionUID = 1L;
 
   public static final String WICKET_BEHAVIOR_LISTENER_URL_FRAGMENT = "IBehaviorListener";
 

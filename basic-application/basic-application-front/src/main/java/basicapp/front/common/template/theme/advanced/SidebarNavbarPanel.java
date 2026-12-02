@@ -5,7 +5,7 @@ import org.apache.wicket.markup.html.panel.Panel;
 
 public class SidebarNavbarPanel extends Panel {
 
-  private static final long serialVersionUID = -3741272240940846720L;
+  private static final long serialVersionUID = 1L;
 
   public SidebarNavbarPanel(String id) {
     super(id);

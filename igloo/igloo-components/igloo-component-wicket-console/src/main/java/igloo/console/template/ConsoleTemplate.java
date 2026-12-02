@@ -47,7 +47,7 @@ import org.iglooproject.wicket.more.util.binding.CoreWicketMoreBindings;
 
 public abstract class ConsoleTemplate extends AbstractWebPageTemplate {
 
-  private static final long serialVersionUID = -477123413708677528L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean protected IPropertyService propertyService;
 
@@ -100,7 +100,7 @@ public abstract class ConsoleTemplate extends AbstractWebPageTemplate {
 
             navbarNavSubContainer.add(
                 new ListView<>("navbarNavSubItems", subMenuItems) {
-                  private static final long serialVersionUID = -2257358650754295013L;
+                  private static final long serialVersionUID = 1L;
 
                   @Override
                   protected void populateItem(ListItem<ConsoleMenuItem> item) {

@@ -17,7 +17,7 @@ public abstract class IndexedItemListView<T>
         T> { // Does not implement IGenericComponent<C> in order to allow using IModel<? extends
   // List<T>>, not only IModel<List<T>>
 
-  private static final long serialVersionUID = 6410475416792396400L;
+  private static final long serialVersionUID = 1L;
 
   public IndexedItemListView(String id, IModel<? extends List<T>> model) {
     super(id, model);

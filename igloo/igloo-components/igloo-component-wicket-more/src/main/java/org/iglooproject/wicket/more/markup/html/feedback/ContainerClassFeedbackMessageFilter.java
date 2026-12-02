@@ -6,7 +6,7 @@ import org.apache.wicket.feedback.IFeedbackMessageFilter;
 
 public class ContainerClassFeedbackMessageFilter<T> implements IFeedbackMessageFilter {
 
-  private static final long serialVersionUID = -3527902186905319759L;
+  private static final long serialVersionUID = 1L;
 
   private final Class<T> containerClass;
 

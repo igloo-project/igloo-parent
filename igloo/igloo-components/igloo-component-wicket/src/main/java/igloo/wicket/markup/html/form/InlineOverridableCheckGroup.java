@@ -18,7 +18,7 @@ import org.danekja.java.util.function.serializable.SerializableSupplier;
 public abstract class InlineOverridableCheckGroup<T, C extends Collection<T>>
     extends CheckGroup<T> {
 
-  private static final long serialVersionUID = -4650865960701373800L;
+  private static final long serialVersionUID = 1L;
 
   public InlineOverridableCheckGroup(
       String id, IModel<C> model, SerializableSupplier<? extends C> collectionSupplier) {

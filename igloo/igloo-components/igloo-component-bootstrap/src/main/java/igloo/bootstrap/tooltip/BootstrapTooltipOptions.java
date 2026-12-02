@@ -15,7 +15,7 @@ import org.wicketstuff.wiquery.core.options.Options;
 
 public class BootstrapTooltipOptions extends Options implements IBootstrapTooltipOptions {
 
-  private static final long serialVersionUID = 8905052195698312352L;
+  private static final long serialVersionUID = 1L;
 
   public static final BootstrapTooltipOptions get() {
     return new BootstrapTooltipOptions()

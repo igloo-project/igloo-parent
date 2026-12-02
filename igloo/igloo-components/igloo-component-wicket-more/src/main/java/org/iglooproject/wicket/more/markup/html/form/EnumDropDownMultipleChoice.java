@@ -12,7 +12,7 @@ import org.iglooproject.wicket.more.markup.html.select2.GenericSelect2DropDownMu
 public class EnumDropDownMultipleChoice<E extends Enum<E>>
     extends GenericSelect2DropDownMultipleChoice<E> {
 
-  private static final long serialVersionUID = 6244269987751271782L;
+  private static final long serialVersionUID = 1L;
 
   public <C extends Collection<E>> EnumDropDownMultipleChoice(
       String id,

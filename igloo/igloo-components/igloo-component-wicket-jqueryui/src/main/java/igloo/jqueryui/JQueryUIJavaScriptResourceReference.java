@@ -8,7 +8,7 @@ import org.wicketstuff.wiquery.ui.themes.WiQueryCoreThemeResourceReference;
 
 public class JQueryUIJavaScriptResourceReference extends JQueryPluginResourceReference {
 
-  private static final long serialVersionUID = 7176658913755138657L;
+  private static final long serialVersionUID = 1L;
 
   private static final JQueryUIJavaScriptResourceReference INSTANCE =
       new JQueryUIJavaScriptResourceReference();

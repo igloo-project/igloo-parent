@@ -7,7 +7,7 @@ import java.util.Locale;
 
 public abstract class InstantRenderer extends Renderer<Instant> {
 
-  private static final long serialVersionUID = 6997048072226585653L;
+  private static final long serialVersionUID = 1L;
 
   private static final Renderer<Instant> INSTANCE =
       new InstantRenderer() {

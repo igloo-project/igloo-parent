@@ -20,7 +20,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbElement
 
 public abstract class AbstractWebPageTemplate extends CoreWebPage {
 
-  private static final long serialVersionUID = -5598937641577320345L;
+  private static final long serialVersionUID = 1L;
 
   public static final String BOOTSTRAP4_VARIATION = "bs4";
   public static final String BOOTSTRAP5_VARIATION = "bs5";

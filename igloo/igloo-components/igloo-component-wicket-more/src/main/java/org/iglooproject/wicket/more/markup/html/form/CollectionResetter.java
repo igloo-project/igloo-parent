@@ -23,7 +23,7 @@ import org.iglooproject.functional.SerializableSupplier2;
 
 public class CollectionResetter<C> implements Resetter {
 
-  private static final long serialVersionUID = 8258908044311296337L;
+  private static final long serialVersionUID = 1L;
 
   private final SerializableSupplier2<C> newCollectionSupplier;
 

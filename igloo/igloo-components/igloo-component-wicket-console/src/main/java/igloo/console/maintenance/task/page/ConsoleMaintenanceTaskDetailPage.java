@@ -55,7 +55,7 @@ import tools.jackson.databind.jsontype.PolymorphicTypeValidator;
 
 public class ConsoleMaintenanceTaskDetailPage extends ConsoleMaintenanceTaskTemplate {
 
-  private static final long serialVersionUID = 7622945973237519021L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER =
       LoggerFactory.getLogger(ConsoleMaintenanceTaskDetailPage.class);

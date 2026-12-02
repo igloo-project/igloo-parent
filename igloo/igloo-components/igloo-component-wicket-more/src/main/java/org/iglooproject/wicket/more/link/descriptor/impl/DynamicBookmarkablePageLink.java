@@ -18,7 +18,7 @@ import org.iglooproject.wicket.more.link.descriptor.generator.IPageLinkGenerator
  */
 public class DynamicBookmarkablePageLink extends DynamicBookmarkableLink {
 
-  private static final long serialVersionUID = -7297463634865525448L;
+  private static final long serialVersionUID = 1L;
 
   public DynamicBookmarkablePageLink(String wicketId, IPageLinkGenerator pageLinkGenerator) {
     super(wicketId, pageLinkGenerator);

@@ -7,7 +7,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 public class BootstrapCollapseOptions extends LinkedHashMap<String, String>
     implements IBootstrapCollapseOptions {
 
-  private static final long serialVersionUID = 2407550226099765341L;
+  private static final long serialVersionUID = 1L;
 
   public static final BootstrapCollapseOptions get() {
     return new BootstrapCollapseOptions();

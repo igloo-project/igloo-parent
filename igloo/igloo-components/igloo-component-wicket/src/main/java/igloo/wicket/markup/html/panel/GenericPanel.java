@@ -5,7 +5,7 @@ import org.apache.wicket.model.IModel;
 
 public class GenericPanel<T> extends Panel {
 
-  private static final long serialVersionUID = 7229728038574137817L;
+  private static final long serialVersionUID = 1L;
 
   public GenericPanel(String id) {
     super(id);

@@ -16,7 +16,7 @@ import org.iglooproject.wicket.more.markup.repeater.table.builder.IDataTableFact
 public class BootstrapCardCoreDataTablePanel<T, S extends ISort<?>>
     extends DecoratedCoreDataTablePanel<T, S> {
 
-  private static final long serialVersionUID = -5953180156268489658L;
+  private static final long serialVersionUID = 1L;
 
   public BootstrapCardCoreDataTablePanel(
       String id,

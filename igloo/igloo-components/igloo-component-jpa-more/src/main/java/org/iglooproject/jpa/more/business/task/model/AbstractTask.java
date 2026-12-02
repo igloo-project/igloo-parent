@@ -28,7 +28,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.databind.ObjectMapper;
 
 public abstract class AbstractTask implements Runnable, Serializable {
-  private static final long serialVersionUID = 7734300264023051135L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AbstractTask.class);
 

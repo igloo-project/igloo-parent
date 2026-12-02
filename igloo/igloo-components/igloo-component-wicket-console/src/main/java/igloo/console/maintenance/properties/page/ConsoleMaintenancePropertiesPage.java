@@ -37,7 +37,7 @@ import org.wicketstuff.wiquery.core.events.KeyboardEvent;
 
 public class ConsoleMaintenancePropertiesPage extends ConsoleMaintenanceTemplate {
 
-  private static final long serialVersionUID = -6149952103369498125L;
+  private static final long serialVersionUID = 1L;
 
   private static final String ENVIRONEMENT_PREFIX = "environment.";
 

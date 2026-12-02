@@ -10,7 +10,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 public abstract class PropertyIdTemplate<T, P extends PropertyId<T>>
     implements IPropertyRegistryKey<T> {
 
-  private static final long serialVersionUID = 6470015401685025239L;
+  private static final long serialVersionUID = 1L;
 
   private final IPropertyRegistryKeyDeclaration declaration;
 

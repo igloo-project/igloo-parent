@@ -5,7 +5,7 @@ import org.iglooproject.jpa.util.HibernateUtils;
 
 public class SafeCastModel<T> implements IModel<T> {
 
-  private static final long serialVersionUID = 4014147784926275050L;
+  private static final long serialVersionUID = 1L;
 
   private final Class<T> targetClass;
 

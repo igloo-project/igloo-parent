@@ -18,7 +18,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 public class StorageConsistencyCheck extends GenericEntity<Long, StorageConsistencyCheck>
     implements Serializable {
 
-  private static final long serialVersionUID = -9046836892299254738L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

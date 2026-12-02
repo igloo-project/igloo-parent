@@ -8,7 +8,7 @@ import org.iglooproject.wicket.more.markup.html.form.EnumDropDownMultipleChoice;
 
 public class TaskResultDropDownMultipleChoice extends EnumDropDownMultipleChoice<TaskResult> {
 
-  private static final long serialVersionUID = -6536121467575076892L;
+  private static final long serialVersionUID = 1L;
 
   public <C extends Collection<TaskResult>> TaskResultDropDownMultipleChoice(
       String id, IModel<C> model, SerializableSupplier2<? extends C> collectionSupplier) {

@@ -26,7 +26,7 @@ public final class MapCopyModel<
         K, V, M extends Map<K, V>, MK extends IModel<K>, MV extends IModel<V>>
     extends AbstractMapCopyModel<K, V, M, MK, MV> {
 
-  private static final long serialVersionUID = 5159538764516521470L;
+  private static final long serialVersionUID = 1L;
 
   private final SerializableSupplier2<? extends M> newMapSupplier;
 

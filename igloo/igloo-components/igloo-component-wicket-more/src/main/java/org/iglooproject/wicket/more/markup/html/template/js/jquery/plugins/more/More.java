@@ -5,7 +5,7 @@ import org.wicketstuff.wiquery.core.javascript.ChainableStatement;
 
 public class More implements ChainableStatement, Serializable {
 
-  private static final long serialVersionUID = -7954609723734757695L;
+  private static final long serialVersionUID = 1L;
 
   public static final String ATTRIBUTE_LABEL = "data-more-label";
 

@@ -12,7 +12,7 @@ import org.apache.wicket.model.Model;
 
 public abstract class AjaxConfirmLink<O> extends AjaxLink<O> {
 
-  private static final long serialVersionUID = -645345859108195615L;
+  private static final long serialVersionUID = 1L;
 
   public static <O> IConfirmLinkBuilderStepStart<AjaxConfirmLink<O>, O> build() {
     return new AjaxConfirmLinkBuilder<>();
@@ -84,7 +84,7 @@ public abstract class AjaxConfirmLink<O> extends AjaxLink<O> {
   protected AjaxEventBehavior newAjaxEventBehavior(String event) {
     if (form != null) {
       return new AjaxFormSubmitBehavior(form, BootstrapConfirmEvent.CONFIRM.getEventLabel()) {
-        private static final long serialVersionUID = 4405251450215656630L;
+        private static final long serialVersionUID = 1L;
 
         @Override
         protected void onSubmit(AjaxRequestTarget target) {

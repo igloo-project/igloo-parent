@@ -14,7 +14,7 @@ import org.apache.wicket.markup.repeater.RepeatingView;
 
 public class FactoryRepeatingView extends RepeatingView implements IRefreshableOnDemandRepeater {
 
-  private static final long serialVersionUID = -5285541426332338090L;
+  private static final long serialVersionUID = 1L;
 
   public FactoryRepeatingView(String id) {
     super(id);

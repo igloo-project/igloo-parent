@@ -11,7 +11,7 @@ import org.iglooproject.wicket.more.link.descriptor.parameter.validator.LinkPara
 
 abstract class AbstractChainedLinkGenerator<L extends ILinkGenerator> implements ILinkGenerator {
 
-  private static final long serialVersionUID = 4316276456091245259L;
+  private static final long serialVersionUID = 1L;
 
   private final Iterable<? extends L> chain;
 

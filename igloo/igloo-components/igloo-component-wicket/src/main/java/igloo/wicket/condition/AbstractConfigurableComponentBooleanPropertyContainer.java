@@ -12,7 +12,7 @@ public abstract class AbstractConfigurableComponentBooleanPropertyContainer<
         T extends AbstractConfigurableComponentBooleanPropertyContainer<T>>
     extends WebMarkupContainer implements IPlaceholderEnclosureBuilder<T> {
 
-  private static final long serialVersionUID = -4570949966472824133L;
+  private static final long serialVersionUID = 1L;
 
   private final AbstractConfigurableComponentBooleanPropertyBehavior<?> behavior;
 

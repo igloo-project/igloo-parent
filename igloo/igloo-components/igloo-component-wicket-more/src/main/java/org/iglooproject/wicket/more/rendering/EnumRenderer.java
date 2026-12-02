@@ -26,7 +26,7 @@ import org.iglooproject.spring.util.StringUtils;
 
 public class EnumRenderer extends Renderer<Enum<?>> {
 
-  private static final long serialVersionUID = -6934415690685574154L;
+  private static final long serialVersionUID = 1L;
 
   private static final EnumRenderer INSTANCE = new EnumRenderer();
 

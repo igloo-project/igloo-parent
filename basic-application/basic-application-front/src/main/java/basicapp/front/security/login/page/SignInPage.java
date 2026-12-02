@@ -14,7 +14,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbElement
 
 public class SignInPage extends ApplicationAccessTemplate {
 
-  private static final long serialVersionUID = 7361718534092594202L;
+  private static final long serialVersionUID = 1L;
 
   public static ILinkDescriptor linkDescriptor() {
     return LinkDescriptorBuilder.start().page(SignInPage.class);

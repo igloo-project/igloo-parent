@@ -14,7 +14,7 @@ import org.iglooproject.jpa.more.business.history.model.embeddable.HistoryValue;
 
 public abstract class AbstractHistoryRenderer<T> extends Renderer<T> {
 
-  private static final long serialVersionUID = 1447404930317013473L;
+  private static final long serialVersionUID = 1L;
 
   protected static final Joiner JOINER = Joiner.on("");
 

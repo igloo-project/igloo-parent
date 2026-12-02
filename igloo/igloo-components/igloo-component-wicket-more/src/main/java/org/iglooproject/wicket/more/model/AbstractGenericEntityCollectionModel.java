@@ -18,7 +18,7 @@ public abstract class AbstractGenericEntityCollectionModel<
         C extends Collection<E>>
     extends LoadableDetachableModel<C> {
 
-  private static final long serialVersionUID = -1768835911782930879L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private IEntityService entityService;
 

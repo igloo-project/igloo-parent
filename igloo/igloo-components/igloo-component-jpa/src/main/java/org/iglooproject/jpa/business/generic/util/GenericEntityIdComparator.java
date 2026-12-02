@@ -11,7 +11,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
  */
 public class GenericEntityIdComparator implements Comparator<GenericEntity<Long, ?>>, Serializable {
 
-  private static final long serialVersionUID = -9178542049081510289L;
+  private static final long serialVersionUID = 1L;
 
   private static final GenericEntityIdComparator INSTANCE = new GenericEntityIdComparator();
 

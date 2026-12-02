@@ -9,7 +9,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbElement
 
 public abstract class ProfileTemplate extends MainTemplate {
 
-  private static final long serialVersionUID = 1029271113953538262L;
+  private static final long serialVersionUID = 1L;
 
   protected ProfileTemplate(PageParameters parameters) {
     super(parameters);

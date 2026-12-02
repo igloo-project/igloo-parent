@@ -11,7 +11,7 @@ import org.javatuples.LabelValue;
 
 public abstract class SimpleFileDownloadAjaxLink extends AbstractFileDownloadAjaxLink {
 
-  private static final long serialVersionUID = -1855491000516928812L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<String> fileNameModel;
 

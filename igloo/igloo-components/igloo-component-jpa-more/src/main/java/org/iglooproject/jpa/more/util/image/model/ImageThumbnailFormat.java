@@ -9,7 +9,7 @@ import org.iglooproject.spring.util.StringUtils;
 
 public class ImageThumbnailFormat implements Serializable {
 
-  private static final long serialVersionUID = -2325299250310910619L;
+  private static final long serialVersionUID = 1L;
 
   private static final Pattern NAME_PATTERN =
       Pattern.compile("[a-z0-9_-]+", Pattern.CASE_INSENSITIVE);

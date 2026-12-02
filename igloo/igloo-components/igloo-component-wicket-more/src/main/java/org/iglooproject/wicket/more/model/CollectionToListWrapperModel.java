@@ -25,7 +25,7 @@ import org.apache.wicket.model.Model;
  */
 public class CollectionToListWrapperModel<T> implements IModel<List<T>> {
 
-  private static final long serialVersionUID = -6272545665317639093L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<? extends Collection<? extends T>> wrappedModel;
 

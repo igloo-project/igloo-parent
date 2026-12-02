@@ -129,7 +129,7 @@ public class JsHelpers {
   }
 
   private static class ElementComponent implements IJsLiteral {
-    private static final long serialVersionUID = 6326579662056550218L;
+    private static final long serialVersionUID = 1L;
     private final Component component;
 
     public ElementComponent(Component component) {
@@ -143,7 +143,7 @@ public class JsHelpers {
   }
 
   private static class ElementComponentFactory implements IJsLiteral, IComponentFactory<Component> {
-    private static final long serialVersionUID = 6326579662056550218L;
+    private static final long serialVersionUID = 1L;
     private transient Function<String, Component> componentFactory;
     private Component component;
 
@@ -168,7 +168,7 @@ public class JsHelpers {
 
   private static class LiteralModel<T extends JsAnyType>
       implements IJsLiteral, IWOptionDetachable, IWOptionModel {
-    private static final long serialVersionUID = -6405062352391297878L;
+    private static final long serialVersionUID = 1L;
     private IModel<String> model;
 
     public LiteralModel(IModel<String> literalModel) {
@@ -194,7 +194,7 @@ public class JsHelpers {
   }
 
   private static class StringModel implements IJsString, IWOptionDetachable, IWOptionModel {
-    private static final long serialVersionUID = 7471789246999516516L;
+    private static final long serialVersionUID = 1L;
     private IModel<String> model;
 
     public StringModel(IModel<String> valueModel) {
@@ -220,7 +220,7 @@ public class JsHelpers {
   }
 
   private static class NumberModel implements IJsNumber, IWOptionDetachable, IWOptionModel {
-    private static final long serialVersionUID = -3553314976734412526L;
+    private static final long serialVersionUID = 1L;
     private IModel<? extends Number> model;
 
     public NumberModel(IModel<? extends Number> valueModel) {

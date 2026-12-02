@@ -6,7 +6,7 @@ import java.util.HashSet;
 
 public class ScssStylesheetInformation implements Serializable {
 
-  private static final long serialVersionUID = 5751644157529838224L;
+  private static final long serialVersionUID = 1L;
 
   private final String path;
 

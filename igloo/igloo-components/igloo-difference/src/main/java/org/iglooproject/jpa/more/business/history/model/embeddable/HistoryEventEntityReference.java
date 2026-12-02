@@ -28,7 +28,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntityReference;
 public final class HistoryEventEntityReference
     extends GenericEntityReference<Long, GenericEntity<Long, ?>> {
 
-  private static final long serialVersionUID = -1385838799400769763L;
+  private static final long serialVersionUID = 1L;
 
   @Column(nullable = true)
   @JavaType(ClassJavaType.class)

@@ -12,7 +12,7 @@ import org.apache.wicket.validation.ValidationError;
 public abstract class AbstractPartialUnicityValidator<T, V> extends Behavior
     implements IValidator<V> {
 
-  private static final long serialVersionUID = -7514727402418569911L;
+  private static final long serialVersionUID = 1L;
 
   public static final String MAIN_OBJECT_VARIABLE_NAME = "main";
 

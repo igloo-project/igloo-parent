@@ -13,7 +13,7 @@ import org.apache.wicket.markup.html.navigation.paging.PagingNavigationLink;
 
 public class BootstrapPagingNavigation extends PagingNavigation {
 
-  private static final long serialVersionUID = -1227712391251278582L;
+  private static final long serialVersionUID = 1L;
 
   public BootstrapPagingNavigation(
       String id, IPageable pageable, IPagingLabelProvider labelProvider) {

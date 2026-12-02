@@ -2,7 +2,7 @@ package org.iglooproject.wicket.more.link.descriptor.impl;
 
 public class DynamicBookmarkablePageInstanceLink extends DynamicBookmarkableLink {
 
-  private static final long serialVersionUID = 3375563675399910552L;
+  private static final long serialVersionUID = 1L;
 
   public DynamicBookmarkablePageInstanceLink(
       String wicketId, CorePageInstanceLinkGenerator pageInstanceLinkGenerator) {

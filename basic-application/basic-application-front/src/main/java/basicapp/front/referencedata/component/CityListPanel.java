@@ -19,7 +19,7 @@ public class CityListPanel
     extends AbstractReferenceDataSimpleListPanel<
         City, CitySort, CitySearchQueryData, CityDataProvider> {
 
-  private static final long serialVersionUID = -2165029373966420708L;
+  private static final long serialVersionUID = 1L;
 
   public CityListPanel(String id) {
     super(id, new CityDataProvider());

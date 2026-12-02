@@ -8,7 +8,7 @@ import org.apache.wicket.markup.repeater.data.IDataProvider;
 public abstract class LoadableDetachableDataProvider<T>
     implements IDataProvider<T>, IBindableDataProvider {
 
-  private static final long serialVersionUID = -1126491236540289799L;
+  private static final long serialVersionUID = 1L;
 
   private Long lastFirst;
 

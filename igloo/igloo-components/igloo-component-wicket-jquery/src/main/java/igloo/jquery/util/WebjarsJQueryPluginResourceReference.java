@@ -10,7 +10,7 @@ import org.apache.wicket.resource.JQueryPluginResourceReference;
 public class WebjarsJQueryPluginResourceReference extends JQueryPluginResourceReference
     implements IWebjarsResourceReference {
 
-  private static final long serialVersionUID = 919512467032103146L;
+  private static final long serialVersionUID = 1L;
 
   private final String originalName;
 

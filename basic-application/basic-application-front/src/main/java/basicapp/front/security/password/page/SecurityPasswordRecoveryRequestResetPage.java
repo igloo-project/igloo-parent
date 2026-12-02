@@ -13,7 +13,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbElement
 
 public class SecurityPasswordRecoveryRequestResetPage extends SecurityPasswordTemplate {
 
-  private static final long serialVersionUID = 547223775134254240L;
+  private static final long serialVersionUID = 1L;
 
   public static final IPageLinkDescriptor linkDescriptor() {
     return LinkDescriptorBuilder.start().page(SecurityPasswordRecoveryRequestResetPage.class);

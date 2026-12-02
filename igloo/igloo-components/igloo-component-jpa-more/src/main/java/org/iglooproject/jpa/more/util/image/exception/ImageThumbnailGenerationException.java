@@ -4,7 +4,7 @@ import org.iglooproject.jpa.exception.ServiceException;
 
 public class ImageThumbnailGenerationException extends ServiceException {
 
-  private static final long serialVersionUID = -4607736032731104009L;
+  private static final long serialVersionUID = 1L;
 
   public ImageThumbnailGenerationException() {
     super();

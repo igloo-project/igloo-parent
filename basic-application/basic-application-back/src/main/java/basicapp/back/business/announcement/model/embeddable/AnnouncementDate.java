@@ -10,7 +10,7 @@ import org.bindgen.Bindable;
 @Bindable
 public class AnnouncementDate implements Serializable {
 
-  private static final long serialVersionUID = -6711976886958374843L;
+  private static final long serialVersionUID = 1L;
 
   @Basic private LocalDateTime startDateTime;
 

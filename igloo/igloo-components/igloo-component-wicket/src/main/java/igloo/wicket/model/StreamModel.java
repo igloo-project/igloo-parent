@@ -12,7 +12,7 @@ import org.iglooproject.functional.SerializableSupplier2;
 
 public abstract class StreamModel<T> implements IModel<Iterable<T>> {
 
-  private static final long serialVersionUID = -1713424773189633187L;
+  private static final long serialVersionUID = 1L;
 
   public static <T> StreamModel<T> of(final IModel<? extends Iterable<T>> model) {
     Objects.requireNonNull(model);

@@ -10,7 +10,7 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 /** Model that loads Cache */
 public class CacheManagerListModel extends LoadableDetachableModel<List<CacheManagerWrapper>> {
 
-  private static final long serialVersionUID = 2905490587596353984L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private ICacheManagerRegistry registry;
 

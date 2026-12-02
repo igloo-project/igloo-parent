@@ -17,7 +17,7 @@ import org.wicketstuff.select2.Settings;
 
 public class GenericSelect2DropDownMultipleChoice<T> extends ListMultipleChoice<T> {
 
-  private static final long serialVersionUID = -6179538711780820058L;
+  private static final long serialVersionUID = 1L;
 
   private MultipleChoicesWrapperModel<T> choicesWrapperModel;
 

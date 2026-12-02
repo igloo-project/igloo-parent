@@ -14,7 +14,7 @@ import org.apache.wicket.validation.ValidationError;
 
 public class ComparableFormModelValidator<T extends Comparable<?>> implements IFormModelValidator {
 
-  private static final long serialVersionUID = 2750525584310932237L;
+  private static final long serialVersionUID = 1L;
 
   private final Collection<FormComponent<T>> components;
 

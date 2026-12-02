@@ -125,7 +125,7 @@ class TestPage {
     SerializableSupplier<IResource> resourceSupplier =
         () ->
             new MonitoringResource() {
-              private static final long serialVersionUID = 1229871683511127023L;
+              private static final long serialVersionUID = 1L;
 
               @Override
               public HealthLookup getHealthLookup() {

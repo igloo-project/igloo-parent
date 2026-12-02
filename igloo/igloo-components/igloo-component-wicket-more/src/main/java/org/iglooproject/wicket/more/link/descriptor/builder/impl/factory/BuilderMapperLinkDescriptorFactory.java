@@ -20,7 +20,7 @@ import org.javatuples.Unit;
 public final class BuilderMapperLinkDescriptorFactory<TTarget, TLinkDescriptor>
     implements IBuilderMapperLinkDescriptorFactory<TLinkDescriptor> {
 
-  private static final long serialVersionUID = 4728523709380372544L;
+  private static final long serialVersionUID = 1L;
 
   private final IBuilderLinkDescriptorFactory<TTarget, TLinkDescriptor> linkDescriptorFactory;
   private final Pair<

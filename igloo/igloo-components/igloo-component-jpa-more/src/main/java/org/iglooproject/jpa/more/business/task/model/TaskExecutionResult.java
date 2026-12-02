@@ -10,7 +10,7 @@ import org.iglooproject.jpa.more.business.task.util.TaskResult;
 @Bindable
 public class TaskExecutionResult implements Serializable {
 
-  private static final long serialVersionUID = 3669496606035758060L;
+  private static final long serialVersionUID = 1L;
 
   /** Indique que la tâche s'est déroulée jusqu'au bout, sans rapport d'exécution. */
   public static final TaskExecutionResult completed() {

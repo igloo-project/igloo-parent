@@ -10,7 +10,7 @@ import org.iglooproject.wicket.more.util.validate.validators.AbstractUnicityVali
 
 public class EmailAddressUnicityValidator extends AbstractUnicityValidator<User, EmailAddress> {
 
-  private static final long serialVersionUID = 2113279975851524261L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private IUserControllerService userControllerService;
 

@@ -18,7 +18,7 @@ import org.iglooproject.jpa.more.business.localization.model.AbstractLocalizedTe
 @Bindable
 public class LocalizedText extends AbstractLocalizedText {
 
-  private static final long serialVersionUID = -1225434649910707113L;
+  private static final long serialVersionUID = 1L;
 
   public static final String FR = "fr";
   public static final String FR_AUTOCOMPLETE = "frAutocomplete";

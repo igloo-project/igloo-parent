@@ -10,7 +10,7 @@ import org.bindgen.Bindable;
 @Bindable
 public class UserAnnouncementInformation implements Serializable {
 
-  private static final long serialVersionUID = 635631181343124656L;
+  private static final long serialVersionUID = 1L;
 
   @Basic(optional = false)
   private boolean open = true;

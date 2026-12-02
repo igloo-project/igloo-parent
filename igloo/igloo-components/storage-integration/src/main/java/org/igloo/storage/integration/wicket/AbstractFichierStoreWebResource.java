@@ -24,7 +24,7 @@ import org.slf4j.LoggerFactory;
 /** File delivery web resource. This web resource is storage agnostic. */
 public abstract class AbstractFichierStoreWebResource extends AbstractResource {
 
-  private static final long serialVersionUID = 6019366659520380200L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER =
       LoggerFactory.getLogger(AbstractFichierStoreWebResource.class);

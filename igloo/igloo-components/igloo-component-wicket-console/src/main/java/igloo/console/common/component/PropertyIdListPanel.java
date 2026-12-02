@@ -22,7 +22,7 @@ import org.iglooproject.wicket.more.model.ReadOnlyCollectionModel;
 
 public class PropertyIdListPanel extends Panel {
 
-  private static final long serialVersionUID = -3170379589959735719L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private IPropertyService propertyService;
 

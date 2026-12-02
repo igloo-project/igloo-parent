@@ -8,7 +8,7 @@ import org.apache.wicket.util.lang.Args;
 
 public class MultipleChoicesWrapperModel<T> implements IModel<List<T>> {
 
-  private static final long serialVersionUID = -8579290778036203349L;
+  private static final long serialVersionUID = 1L;
 
   private boolean selectedObjectForcedInChoices = false;
 

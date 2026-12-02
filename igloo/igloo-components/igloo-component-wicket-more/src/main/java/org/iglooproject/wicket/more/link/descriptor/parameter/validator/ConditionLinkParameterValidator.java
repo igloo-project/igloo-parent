@@ -16,7 +16,7 @@ import org.javatuples.Unit;
 
 public class ConditionLinkParameterValidator implements ILinkParameterValidator {
 
-  private static final long serialVersionUID = -6678335084190190566L;
+  private static final long serialVersionUID = 1L;
 
   private final Condition condition;
 

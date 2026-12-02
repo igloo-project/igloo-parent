@@ -8,7 +8,7 @@ import org.apache.wicket.model.IModel;
 public abstract class ForwardingCollectionModel<T, C extends Collection<T>>
     implements ICollectionModel<T, C> {
 
-  private static final long serialVersionUID = 7663063141211550353L;
+  private static final long serialVersionUID = 1L;
 
   protected abstract ICollectionModel<T, C> delegate();
 

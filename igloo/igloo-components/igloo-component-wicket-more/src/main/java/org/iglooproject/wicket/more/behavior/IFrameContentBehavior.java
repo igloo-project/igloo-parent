@@ -10,7 +10,7 @@ import org.apache.wicket.request.handler.TextRequestHandler;
 
 public class IFrameContentBehavior extends Behavior implements IRequestListener {
 
-  private static final long serialVersionUID = 6273000150398527619L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<String> contentModel;
 

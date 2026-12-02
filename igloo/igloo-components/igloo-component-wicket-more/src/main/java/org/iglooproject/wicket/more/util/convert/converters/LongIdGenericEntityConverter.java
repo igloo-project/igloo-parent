@@ -11,7 +11,7 @@ import org.iglooproject.spring.util.StringUtils;
 public class LongIdGenericEntityConverter<E extends GenericEntity<Long, ?>>
     extends AbstractConverter<E> {
 
-  private static final long serialVersionUID = -6119059653808653326L;
+  private static final long serialVersionUID = 1L;
 
   private final Class<E> targetType;
 

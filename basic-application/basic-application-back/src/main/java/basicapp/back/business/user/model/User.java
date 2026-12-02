@@ -57,7 +57,7 @@ import org.iglooproject.spring.util.StringUtils;
 @Entity(name = "user_")
 public class User extends GenericEntity<Long, User> implements IUser, INotificationRecipient {
 
-  private static final long serialVersionUID = 1508647513049577617L;
+  private static final long serialVersionUID = 1L;
 
   public static final String ID = "id";
   public static final String TYPE = "type";

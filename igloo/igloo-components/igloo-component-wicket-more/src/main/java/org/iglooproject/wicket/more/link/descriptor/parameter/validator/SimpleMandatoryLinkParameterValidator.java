@@ -8,7 +8,7 @@ import org.apache.wicket.util.lang.Args;
 
 public class SimpleMandatoryLinkParameterValidator implements ILinkParameterValidator {
 
-  private static final long serialVersionUID = 7015800524943994171L;
+  private static final long serialVersionUID = 1L;
 
   private final Collection<String> parameterNames;
 

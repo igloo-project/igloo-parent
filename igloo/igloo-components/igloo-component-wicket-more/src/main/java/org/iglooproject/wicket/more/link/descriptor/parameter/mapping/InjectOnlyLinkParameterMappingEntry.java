@@ -17,7 +17,7 @@ import org.javatuples.Unit;
 
 public class InjectOnlyLinkParameterMappingEntry<T> extends AbstractLinkParameterMappingEntry {
 
-  private static final long serialVersionUID = -5638280709363241126L;
+  private static final long serialVersionUID = 1L;
 
   protected final String parameterName;
   protected final IModel<? extends T> mappedModel;

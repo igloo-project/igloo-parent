@@ -11,7 +11,7 @@ import org.apache.wicket.util.value.IValueMap;
 
 public class ConfirmContentBehavior extends Behavior {
 
-  private static final long serialVersionUID = -5357415707217228299L;
+  private static final long serialVersionUID = 1L;
 
   private static final String ATTRIBUTE_TITLE = "data-bs-title";
   private static final String ATTRIBUTE_TEXT = "data-bs-text";

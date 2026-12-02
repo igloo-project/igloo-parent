@@ -8,7 +8,7 @@ import org.apache.wicket.model.Model;
 
 public class ListItemModel<T> implements IModel<T> {
 
-  private static final long serialVersionUID = -7747826759295752059L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<? extends List<T>> listModel;
 

@@ -8,7 +8,7 @@ import org.apache.wicket.util.lang.Classes;
 
 public class EnumCoreLabel<E extends Enum<E>> extends AbstractGenericLabel<E, EnumCoreLabel<E>> {
 
-  private static final long serialVersionUID = 1809672380316539749L;
+  private static final long serialVersionUID = 1L;
 
   public EnumCoreLabel(String id, IModel<E> model) {
     super(id, model);

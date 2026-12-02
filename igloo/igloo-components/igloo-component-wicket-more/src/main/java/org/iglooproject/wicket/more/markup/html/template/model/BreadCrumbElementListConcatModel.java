@@ -6,7 +6,7 @@ import org.apache.wicket.model.IModel;
 
 public class BreadCrumbElementListConcatModel implements IModel<List<BreadCrumbElement>> {
 
-  private static final long serialVersionUID = -4163053491976956557L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<List<BreadCrumbElement>> prependedListModel;
   private final IModel<List<BreadCrumbElement>> appendedListModel;

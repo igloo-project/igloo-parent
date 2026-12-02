@@ -19,7 +19,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 
 public class UpdateOnChangeAjaxEventBehavior extends Behavior {
 
-  private static final long serialVersionUID = -8567235736061310960L;
+  private static final long serialVersionUID = 1L;
 
   private final Map<IListener, Condition> onChangeListeners = Maps.newLinkedHashMap();
 

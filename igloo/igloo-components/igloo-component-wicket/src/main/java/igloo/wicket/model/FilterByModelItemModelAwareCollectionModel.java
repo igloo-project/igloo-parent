@@ -14,7 +14,7 @@ import org.iglooproject.functional.SerializableSupplier2;
 class FilterByModelItemModelAwareCollectionModel<T, C extends Collection<T>, M extends IModel<T>>
     implements IItemModelAwareCollectionModel<T, C, M> {
 
-  private static final long serialVersionUID = 3675361542494678205L;
+  private static final long serialVersionUID = 1L;
 
   private final IItemModelAwareCollectionModel<T, ? extends Collection<T>, M> unfiltered;
 

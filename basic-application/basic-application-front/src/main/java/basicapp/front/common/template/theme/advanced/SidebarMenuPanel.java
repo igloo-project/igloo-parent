@@ -20,7 +20,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.NavigationMenuIte
 
 public class SidebarMenuPanel extends Panel {
 
-  private static final long serialVersionUID = -925673378107818377L;
+  private static final long serialVersionUID = 1L;
 
   public SidebarMenuPanel(
       String id,
@@ -87,7 +87,7 @@ public class SidebarMenuPanel extends Panel {
 
             sidenavSubContainer.add(
                 new ListView<>("sidenavSubItems", subMenuItems) {
-                  private static final long serialVersionUID = -2257358650754295013L;
+                  private static final long serialVersionUID = 1L;
 
                   @Override
                   protected void populateItem(ListItem<NavigationMenuItem> item) {

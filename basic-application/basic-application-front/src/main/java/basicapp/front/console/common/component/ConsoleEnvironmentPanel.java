@@ -9,7 +9,7 @@ import org.apache.wicket.model.IModel;
 
 public class ConsoleEnvironmentPanel extends GenericPanel<Environment> {
 
-  private static final long serialVersionUID = -1099199206441256170L;
+  private static final long serialVersionUID = 1L;
 
   public ConsoleEnvironmentPanel(String id) {
     this(id, BasicApplicationSession.get().getEnvironmentModel());

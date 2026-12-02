@@ -20,7 +20,7 @@ import org.springframework.core.convert.TypeDescriptor;
 
 public class SimpleLinkParameterMappingEntry<T> extends AbstractLinkParameterMappingEntry {
 
-  private static final long serialVersionUID = -8490340879965229874L;
+  private static final long serialVersionUID = 1L;
 
   public static <T> ILinkParameterMappingEntryFactory<Unit<IModel<T>>> factory(
       final String parameterName,

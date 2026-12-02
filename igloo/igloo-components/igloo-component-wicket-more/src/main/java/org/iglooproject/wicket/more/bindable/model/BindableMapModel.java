@@ -16,7 +16,7 @@ import org.iglooproject.wicket.more.model.WorkingCopyMapModel;
 
 public class BindableMapModel<K, V, M extends Map<K, V>> extends BindableModel<M>
     implements IBindableMapModel<K, V, M> {
-  private static final long serialVersionUID = 507773585338822489L;
+  private static final long serialVersionUID = 1L;
 
   private final IItemModelAwareMapModel<K, V, M, IBindableModel<K>, IBindableModel<V>> mainModel;
 

@@ -10,7 +10,7 @@ import java.util.List;
 
 public class CsvRow implements Serializable, Iterable<CsvCell> {
 
-  private static final long serialVersionUID = -6092290249182587998L;
+  private static final long serialVersionUID = 1L;
 
   private final CsvTable sheet;
 
