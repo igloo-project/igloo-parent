@@ -5,7 +5,12 @@ import static org.assertj.core.api.Assertions.atIndex;
 import static org.mockito.ArgumentCaptor.forClass;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -497,7 +502,7 @@ class TestConsistency extends AbstractTest {
     StorageUnit unit3 = new StorageUnit();
     Supplier<List<StorageUnit>> units = () -> List.of(unit1, unit2, unit3);
     Function<StorageUnit, StorageUnitCheckType> policySupplier =
-        (_) -> StorageUnitCheckType.LISTING_SIZE;
+        _ -> StorageUnitCheckType.LISTING_SIZE;
     @SuppressWarnings("unchecked")
     BiConsumer<StorageUnit, Boolean> checker =
         ((BiConsumer<StorageUnit, Boolean>) mock(BiConsumer.class));

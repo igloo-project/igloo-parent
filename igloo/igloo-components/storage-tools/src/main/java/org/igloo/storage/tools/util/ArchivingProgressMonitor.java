@@ -93,10 +93,8 @@ public class ArchivingProgressMonitor {
         }
         case MOVE_FAILED,
             UNTOUCHED -> // entity does not need an update as no operation is done either as move
-            // failed or
-            // database is already set to new location (file may be missing, but entity is
-            // switched).
-            // database not updated as move failed
+            // failed or database is already set to new location (file may be missing,
+            // but entity is switched). database not updated as move failed
             databaseConsistent.incrementAndGet();
       }
     }
