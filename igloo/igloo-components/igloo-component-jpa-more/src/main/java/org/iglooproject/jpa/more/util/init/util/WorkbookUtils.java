@@ -107,7 +107,7 @@ public final class WorkbookUtils {
         : cell.getCellType()) {
       case BLANK -> false;
       case STRING -> StringUtils.hasText(cell.getStringCellValue());
-      default ->
+      case _NONE, NUMERIC, FORMULA, BOOLEAN, ERROR ->
           // In other cases we cannot detect whether the cell is actually empty in the
           // underlying file, or at least not without relying on low-level APIs.
           // Just give up.

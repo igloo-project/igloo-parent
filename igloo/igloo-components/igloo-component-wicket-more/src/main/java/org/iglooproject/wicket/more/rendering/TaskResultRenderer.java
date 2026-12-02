@@ -31,7 +31,6 @@ public class TaskResultRenderer extends BootstrapRenderer<TaskResult> {
       case WARN -> builder.color(BootstrapColor.WARNING).icon("fa fa-fw fa-exclamation").build();
       case ERROR -> builder.color(BootstrapColor.DANGER).icon("fa fa-fw fa-times").build();
       case FATAL -> builder.color(BootstrapColor.DANGER).icon("fa fa-fw fa-times-circle").build();
-      default -> null;
     };
   }
 }

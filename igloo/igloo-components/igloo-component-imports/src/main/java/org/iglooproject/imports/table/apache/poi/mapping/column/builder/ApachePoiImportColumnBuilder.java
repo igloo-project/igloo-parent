@@ -83,7 +83,7 @@ public class ApachePoiImportColumnBuilder
 
                 return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
                   case NUMERIC -> cell.getNumericCellValue();
-                  default -> null;
+                  case _NONE, STRING, FORMULA, BLANK, BOOLEAN, ERROR -> null;
                 };
               });
     }
@@ -107,7 +107,7 @@ public class ApachePoiImportColumnBuilder
                 return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
                   case NUMERIC -> formatIfNumeric.get().format(cell.getNumericCellValue());
                   case STRING -> StringUtils.trimToNull(cell.getStringCellValue());
-                  default -> null;
+                  case _NONE, FORMULA, BLANK, BOOLEAN, ERROR -> null;
                 };
               });
     }
@@ -123,7 +123,7 @@ public class ApachePoiImportColumnBuilder
 
                 return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
                   case STRING -> null;
-                  default -> cell.getDateCellValue();
+                  case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR -> cell.getDateCellValue();
                 };
               });
     }
@@ -139,7 +139,8 @@ public class ApachePoiImportColumnBuilder
 
                 return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
                   case STRING -> null;
-                  default -> cell.getLocalDateTimeCellValue().toLocalDate();
+                  case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR ->
+                      cell.getLocalDateTimeCellValue().toLocalDate();
                 };
               });
     }
@@ -155,7 +156,8 @@ public class ApachePoiImportColumnBuilder
 
                 return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
                   case STRING -> null;
-                  default -> cell.getLocalDateTimeCellValue();
+                  case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR ->
+                      cell.getLocalDateTimeCellValue();
                 };
               });
     }

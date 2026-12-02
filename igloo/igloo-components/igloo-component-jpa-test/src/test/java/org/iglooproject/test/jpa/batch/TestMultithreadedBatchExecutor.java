@@ -155,35 +155,36 @@ class TestMultithreadedBatchExecutor extends AbstractTestHibernateBatchExecutor 
     public void executePartition(List<T> partition, int partitionIndex) {
       try {
         switch (partitionIndex) {
-          case 0: // First executePartition: succeed
-            LOGGER.warn("executePartition#{}: Succeeding", partitionIndex);
-            break;
-          case 1: // Second executePartition: wait for third task to start, then fail
+          case 0 -> // First executePartition: succeed
+              LOGGER.warn("executePartition#{}: Succeeding", partitionIndex);
+          case 1 -> { // Second executePartition: wait for third task to start, then fail
             LOGGER.warn(
                 "executePartition#{}: Waiting for next failing task to start", partitionIndex);
             beforeFailureSemaphore.acquire();
             LOGGER.warn("executePartition#{}: Failing", partitionIndex);
             afterFailureSemaphore.release();
             throw new TestBatchException1();
-          case 2: // Third executePartition: just fail
+          }
+          case 2 -> { // Third executePartition: just fail
             LOGGER.warn("executePartition#{}: Allowing previous task to fail", partitionIndex);
             beforeFailureSemaphore.release();
             LOGGER.warn("executePartition#{}: Failing", partitionIndex);
             afterFailureSemaphore.release();
             throw new TestBatchException1();
-          case 3: // Fourth executePartition: wait for failure, then last long enough for the
+          }
+          case 3 -> { // Fourth executePartition: wait for failure, then last long enough for the
             // failing thread to shut down
             LOGGER.warn(
                 "executePartition#{}: Waiting for another task's failure...", partitionIndex);
             afterFailureSemaphore.acquire();
             LOGGER.warn("executePartition#{}: Another task failed. Succeeding.", partitionIndex);
             Thread.sleep(1000);
-            break;
-          default: // Other executePartition's: just make sure there will still be tasks pending
+          }
+          default -> { // Other executePartition's: just make sure there will still be tasks pending
             // upon shutdown
             Thread.sleep(2000);
             LOGGER.warn("executePartition#{}: Succeeding (after a short wait)", partitionIndex);
-            break;
+          }
         }
       } catch (InterruptedException e) {
         Thread.currentThread().interrupt();

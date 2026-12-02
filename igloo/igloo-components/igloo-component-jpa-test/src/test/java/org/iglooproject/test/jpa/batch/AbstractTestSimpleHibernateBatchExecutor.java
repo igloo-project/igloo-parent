@@ -185,14 +185,14 @@ public abstract class AbstractTestSimpleHibernateBatchExecutor
     public void executePartition(List<T> partition, int partitionIndex) {
       super.executePartition(partition, partitionIndex);
       switch (partitionIndex) {
-        case 0: // First executePartition: succeed
-          LOGGER.info("executePartition#{}: Succeeding", partitionIndex);
-          break;
-        case 1: // Second executePartition: fail
+        case 0 -> // First executePartition: succeed
+            LOGGER.info("executePartition#{}: Succeeding", partitionIndex);
+        case 1 -> { // Second executePartition: fail
           LOGGER.info("executePartition#{}: Failing", partitionIndex);
           throw new TestBatchException1();
-        default: // Should not happen
-          fail();
+        }
+        default -> // Should not happen
+            fail();
       }
     }
   }

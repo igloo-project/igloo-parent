@@ -813,16 +813,12 @@ public class NotificationBuilder
   private String getDefaultSender(String from) {
     MailSenderBehavior behavior = propertyService.get(NOTIFICATION_MAIL_SENDER_BEHAVIOR);
     return switch (behavior) {
-      /** Do not override builder value */
+      /* Do not override builder value */
       case EXPLICIT -> null;
-      /** Use value from configuration */
+      /* Use value from configuration */
       case FALLBACK_TO_CONFIGURATION -> propertyService.get(NOTIFICATION_MAIL_SENDER);
-      /** Use value from From: */
+      /* Use value from From: */
       case FALLBACK_TO_FROM -> from;
-      default ->
-          throw new IllegalStateException(
-              String.format(
-                  "Unknown value %s for %s", behavior, MailSenderBehavior.class.getSimpleName()));
     };
   }
 

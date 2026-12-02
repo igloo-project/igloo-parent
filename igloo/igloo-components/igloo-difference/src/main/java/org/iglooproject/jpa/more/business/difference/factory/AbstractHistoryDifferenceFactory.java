@@ -39,7 +39,8 @@ public abstract class AbstractHistoryDifferenceFactory<T> implements IHistoryDif
       case CHANGED -> HistoryDifferenceEventType.UPDATED;
       case REMOVED -> HistoryDifferenceEventType.REMOVED;
       case UNTOUCHED -> HistoryDifferenceEventType.UNTOUCHED;
-      default -> throw new IllegalSwitchValueException(node.getState());
+      case CIRCULAR, IGNORED, INACCESSIBLE ->
+          throw new IllegalSwitchValueException(node.getState());
     };
   }
 

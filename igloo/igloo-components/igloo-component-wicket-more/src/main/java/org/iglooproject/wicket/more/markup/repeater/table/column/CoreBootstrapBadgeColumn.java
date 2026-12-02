@@ -115,12 +115,8 @@ public class CoreBootstrapBadgeColumn<T, S extends ISort<?>, C> extends Abstract
   private AbstractDynamicBookmarkableLink decorate(AbstractDynamicBookmarkableLink link) {
     if (linkBehaviorIfInvalid != null) {
       switch (linkBehaviorIfInvalid) {
-        case HIDE:
-          link.hideIfInvalid();
-          break;
-        case THROW_EXCEPTION:
-          link.throwExceptionIfInvalid();
-          break;
+        case HIDE -> link.hideIfInvalid();
+        case THROW_EXCEPTION -> link.throwExceptionIfInvalid();
       }
     }
     for (Behavior linkBehavior : linkBehaviors) {

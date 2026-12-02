@@ -121,7 +121,7 @@ public class ConsoleMaintenanceSearchReindexPartialPanel extends Panel {
                     case DELETE ->
                         entityIds.forEach(
                             entityId -> hibernateSearchService.deleteEntity(entityClass, entityId));
-                    default -> new IllegalSwitchValueException(type);
+                    default -> throw new IllegalSwitchValueException(type);
                   }
 
                   LOGGER.warn("Indexing - Done");

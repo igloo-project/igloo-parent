@@ -158,7 +158,6 @@ public final class Expressions2 {
           switch (range.lowerBoundType()) {
             case CLOSED -> Expressions.allOf(expression, castedValue.goe(range.lowerEndpoint()));
             case OPEN -> Expressions.allOf(expression, castedValue.gt(range.lowerEndpoint()));
-            default -> throw new IllegalStateException("Impossible switch value");
           };
     }
     if (range.hasUpperBound()) {
@@ -166,7 +165,6 @@ public final class Expressions2 {
           switch (range.upperBoundType()) {
             case CLOSED -> Expressions.allOf(expression, castedValue.loe(range.upperEndpoint()));
             case OPEN -> Expressions.allOf(expression, castedValue.lt(range.upperEndpoint()));
-            default -> throw new IllegalStateException("Impossible switch value");
           };
     }
     return expression;

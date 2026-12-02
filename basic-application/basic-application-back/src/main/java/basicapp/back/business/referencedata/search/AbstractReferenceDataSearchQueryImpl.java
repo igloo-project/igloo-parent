@@ -73,7 +73,7 @@ public abstract class AbstractReferenceDataSearchQueryImpl<
             switch (data.getEnabledFilter()) {
               case DISABLED_ONLY -> false;
               case ENABLED_ONLY -> true;
-              default -> throw new IllegalSwitchValueException(data.getEnabledFilter());
+              case ALL -> throw new IllegalSwitchValueException(data.getEnabledFilter());
             };
         root.add(f.match().field(ReferenceData.ENABLED).matching(active));
       }

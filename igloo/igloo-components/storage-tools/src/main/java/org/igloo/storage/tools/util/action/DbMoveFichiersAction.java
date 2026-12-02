@@ -45,18 +45,16 @@ public class DbMoveFichiersAction implements IDbAction<Boolean> {
             "Move result and database Fichier mismatch. Database {} not found in result", fichier);
       }
       switch (results.get(fichier.getId())) {
-        case ALREADY_MOVED, MOVED, MISSING:
+        case ALREADY_MOVED, MOVED, MISSING -> {
           fichier.setStorageUnit(freshStorageUnit);
           fichier.setRelativePath(
               freshStorageUnit.getType().getFichierPathStrategy().getPath(fichier));
           if (SwitchToUnavailable.YES.equals(switchToUnavailable)) {
             fichier.setStatus(FichierStatus.UNAVAILABLE);
           }
-          break;
-        case MOVE_FAILED, UNTOUCHED:
-          break;
-        default:
-          throw new IllegalStateException();
+        }
+        case MOVE_FAILED, UNTOUCHED -> {}
+        default -> throw new IllegalStateException();
       }
     }
     return true;

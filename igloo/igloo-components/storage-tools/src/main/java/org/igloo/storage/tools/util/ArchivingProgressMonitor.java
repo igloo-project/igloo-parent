@@ -85,18 +85,19 @@ public class ArchivingProgressMonitor {
   public void databaseFailed(Map<Long, MoveResult> results) {
     for (Map.Entry<Long, MoveResult> item : results.entrySet()) {
       switch (item.getValue()) {
-        case MOVED, ALREADY_MOVED, MISSING:
+        case MOVED, ALREADY_MOVED, MISSING -> {
           // file location is not the location from database
           // or as file is missing, we want database to be updated
           moveNotUpdatedStream.println(item.getKey());
           databaseInconsistent.incrementAndGet();
-          break;
-        case MOVE_FAILED, UNTOUCHED:
-          // entity does not need an update as no operation is done either as move failed or
-          // database is already set to new location (file may be missing, but entity is switched).
-          databaseConsistent.incrementAndGet();
-          // database not updated as move failed
-          break;
+        }
+        case MOVE_FAILED,
+            UNTOUCHED -> // entity does not need an update as no operation is done either as move
+            // failed or
+            // database is already set to new location (file may be missing, but entity is
+            // switched).
+            // database not updated as move failed
+            databaseConsistent.incrementAndGet();
       }
     }
   }

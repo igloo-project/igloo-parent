@@ -33,7 +33,6 @@ public class TaskStatusRenderer extends BootstrapRenderer<TaskStatus> {
       case FAILED -> builder.color(BootstrapColor.DANGER).icon("fa fa-fw fa-times").build();
       case INTERRUPTED -> builder.color(BootstrapColor.DANGER).icon("fa fa-fw fa-pause").build();
       case CANCELLED -> builder.color(BootstrapColor.WARNING).icon("fa fa-fw fa-ban").build();
-      default -> null;
     };
   }
 }

@@ -33,7 +33,6 @@ public class BatchReportItemSeverityRenderer extends BootstrapRenderer<BatchRepo
       case INFO -> builder.color(BootstrapColor.SUCCESS).icon("fa fa-fw fa-chevron-right").build();
       case WARN -> builder.color(BootstrapColor.WARNING).icon("fa fa-fw fa-exclamation").build();
       case ERROR -> builder.color(BootstrapColor.DANGER).icon("fa fa-fw fa-skull").build();
-      default -> builder.color(BootstrapColor.SECONDARY).icon("fa fa-fw fa-chevron-right").build();
     };
   }
 }

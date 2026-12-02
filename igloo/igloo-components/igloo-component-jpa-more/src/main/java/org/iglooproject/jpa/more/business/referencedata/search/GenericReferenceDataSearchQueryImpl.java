@@ -27,14 +27,11 @@ public class GenericReferenceDataSearchQueryImpl<
   public Q enabled(EnabledFilter enabledFilter) {
     if (enabledFilter != null && !EnabledFilter.ALL.equals(enabledFilter)) {
       switch (enabledFilter) {
-        case ENABLED_ONLY:
-          must(p -> p.match().field(GenericReferenceData.ENABLED).matching(true));
-          break;
-        case DISABLED_ONLY:
-          must(p -> p.match().field(GenericReferenceData.ENABLED).matching(false));
-          break;
-        default:
-          throw new IllegalSwitchValueException(enabledFilter);
+        case ENABLED_ONLY ->
+            must(p -> p.match().field(GenericReferenceData.ENABLED).matching(true));
+        case DISABLED_ONLY ->
+            must(p -> p.match().field(GenericReferenceData.ENABLED).matching(false));
+        default -> throw new IllegalSwitchValueException(enabledFilter);
       }
     }
     return thisAsQ();

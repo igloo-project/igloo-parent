@@ -74,16 +74,12 @@ public class TaskExecutionResult implements Serializable {
       for (List<BatchReportItem> contextItems : report.getItems().values()) {
         for (BatchReportItem item : contextItems) {
           switch (item.getSeverity()) {
-            case TRACE:
-            case DEBUG:
-            case INFO:
-              break;
-            case WARN:
-              setResult(TaskResult.WARN);
-              break;
-            case ERROR:
+            case TRACE, DEBUG, INFO -> {}
+            case WARN -> setResult(TaskResult.WARN);
+            case ERROR -> {
               setResult(TaskResult.ERROR);
               return;
+            }
           }
         }
       }
