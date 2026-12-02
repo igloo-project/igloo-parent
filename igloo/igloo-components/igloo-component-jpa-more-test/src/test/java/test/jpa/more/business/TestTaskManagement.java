@@ -89,16 +89,12 @@ class TestTaskManagement extends AbstractJpaMoreTestCase {
   }
 
   private abstract static class AbstractTestTask extends AbstractTask {
-    private static final long serialVersionUID = 1L;
-
     public AbstractTestTask() {
       super("task", "type", new Date());
     }
   }
 
   public static class SimpleTestTask<T> extends AbstractTestTask {
-    private static final long serialVersionUID = 1L;
-
     private StaticValueAccessor<T> valueAccessor;
 
     private T expectedValue;
@@ -327,8 +323,6 @@ class TestTaskManagement extends AbstractJpaMoreTestCase {
   }
 
   public static class SelfInterruptingTask<T> extends SimpleTestTask<T> {
-    private static final long serialVersionUID = 1L;
-
     @Autowired private IQueuedTaskHolderManager manager;
 
     protected SelfInterruptingTask() {
@@ -431,8 +425,6 @@ class TestTaskManagement extends AbstractJpaMoreTestCase {
   }
 
   public static class RuntimeExceptionTestTask<T> extends AbstractTestTask {
-    private static final long serialVersionUID = 1L;
-
     private StaticValueAccessor<T> valueAccessor;
 
     private T expectedValue;

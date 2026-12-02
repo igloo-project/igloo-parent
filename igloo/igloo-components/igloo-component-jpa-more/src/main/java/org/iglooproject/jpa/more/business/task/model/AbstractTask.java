@@ -1,7 +1,6 @@
 package org.iglooproject.jpa.more.business.task.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import java.io.Serializable;
 import java.time.Instant;
 import java.util.Date;
 import java.util.Objects;
@@ -27,8 +26,7 @@ import org.springframework.transaction.interceptor.DefaultTransactionAttribute;
 import org.springframework.transaction.support.TransactionTemplate;
 import tools.jackson.databind.ObjectMapper;
 
-public abstract class AbstractTask implements Runnable, Serializable {
-  private static final long serialVersionUID = 1L;
+public abstract class AbstractTask implements Runnable {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AbstractTask.class);
 

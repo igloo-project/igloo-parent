@@ -37,8 +37,6 @@ class QueuedTaskHolderJacksonTest extends AbstractJpaMoreTestCase {
 
   /** Concrete task for serialization testing. */
   public static class TestSerializationTask extends AbstractTask {
-    private static final long serialVersionUID = 1L;
-
     private String label;
     private int count;
     private TaskResult status;
