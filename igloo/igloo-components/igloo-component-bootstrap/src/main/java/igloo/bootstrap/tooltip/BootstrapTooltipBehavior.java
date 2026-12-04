@@ -11,7 +11,7 @@ import org.iglooproject.spring.util.StringUtils;
 
 public class BootstrapTooltipBehavior extends Behavior {
 
-  private static final long serialVersionUID = 7614489253481226605L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<? extends IBootstrapTooltipOptions> optionsModel;
 

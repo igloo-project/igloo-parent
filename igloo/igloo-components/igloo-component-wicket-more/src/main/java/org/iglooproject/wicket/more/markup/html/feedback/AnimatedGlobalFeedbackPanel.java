@@ -28,7 +28,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 
 public class AnimatedGlobalFeedbackPanel extends GlobalFeedbackPanel {
 
-  private static final long serialVersionUID = 2213180445046166086L;
+  private static final long serialVersionUID = 1L;
 
   private final String variation;
 
@@ -70,7 +70,7 @@ public class AnimatedGlobalFeedbackPanel extends GlobalFeedbackPanel {
     closeTrigger.add(new CloseAlertBehavior());
 
     // To retrieve main panel on close event.
-    add(new ClassAttributeAppender(new Model<String>("animated-global-feedback")));
+    add(new ClassAttributeAppender(new Model<>("animated-global-feedback")));
   }
 
   @Override
@@ -90,7 +90,7 @@ public class AnimatedGlobalFeedbackPanel extends GlobalFeedbackPanel {
   }
 
   private static class CloseAlertBehavior extends Behavior {
-    private static final long serialVersionUID = -5585291224997829649L;
+    private static final long serialVersionUID = 1L;
 
     @Override
     public void renderHead(Component component, IHeaderResponse response) {
@@ -98,7 +98,7 @@ public class AnimatedGlobalFeedbackPanel extends GlobalFeedbackPanel {
 
       Event event =
           new Event(MouseEvent.CLICK) {
-            private static final long serialVersionUID = 2160875652552472051L;
+            private static final long serialVersionUID = 1L;
 
             @Override
             public JsScope callback() {
@@ -114,7 +114,7 @@ public class AnimatedGlobalFeedbackPanel extends GlobalFeedbackPanel {
   @Override
   public FeedbackPanel getFeedbackPanel(String id, int level, MarkupContainer component) {
     return new ErrorLevelFeedbackPanel(id, level) {
-      private static final long serialVersionUID = 4843857703266180362L;
+      private static final long serialVersionUID = 1L;
 
       private boolean visible = false;
 

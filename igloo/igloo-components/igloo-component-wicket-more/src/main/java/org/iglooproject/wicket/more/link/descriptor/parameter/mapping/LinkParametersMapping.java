@@ -40,7 +40,7 @@ import org.iglooproject.wicket.more.link.service.ILinkParameterConversionService
 public class LinkParametersMapping
     implements IModel<PageParameters>, IComponentAssignedModel<PageParameters> {
 
-  private static final long serialVersionUID = -9066291686294702275L;
+  private static final long serialVersionUID = 1L;
 
   private final Collection<ILinkParameterMappingEntry> parameterMappingEntries;
 
@@ -94,7 +94,7 @@ public class LinkParametersMapping
   }
 
   private class WrapModel extends LinkParametersMapping implements IWrapModel<PageParameters> {
-    private static final long serialVersionUID = -1776808095158473219L;
+    private static final long serialVersionUID = 1L;
 
     public WrapModel(Component component) {
       super(wrapParameterModelMap(LinkParametersMapping.this.parameterMappingEntries, component));

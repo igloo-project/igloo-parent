@@ -10,7 +10,7 @@ import org.bindgen.Bindable;
 @Bindable
 public class ConsoleMenuItem implements Serializable {
 
-  private static final long serialVersionUID = -4624715918901057500L;
+  private static final long serialVersionUID = 1L;
 
   private String name;
 

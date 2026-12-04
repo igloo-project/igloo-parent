@@ -10,7 +10,7 @@ import org.apache.wicket.util.string.Strings;
 
 public abstract class AbstractCoreLabel<T extends AbstractCoreLabel<T>> extends Label {
 
-  private static final long serialVersionUID = 1697388050602143288L;
+  private static final long serialVersionUID = 1L;
 
   protected boolean showPlaceholder = false;
 

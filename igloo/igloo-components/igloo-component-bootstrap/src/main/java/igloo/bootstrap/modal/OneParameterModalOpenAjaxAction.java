@@ -10,7 +10,7 @@ import org.apache.wicket.ajax.attributes.IAjaxCallListener;
 
 public class OneParameterModalOpenAjaxAction<T> implements IOneParameterAjaxAction<T> {
 
-  private static final long serialVersionUID = 511391011732361800L;
+  private static final long serialVersionUID = 1L;
 
   private final IAjaxModalPopupPanel modal;
 

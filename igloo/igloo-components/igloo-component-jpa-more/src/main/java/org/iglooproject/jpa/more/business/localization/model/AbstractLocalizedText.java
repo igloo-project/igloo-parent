@@ -15,7 +15,7 @@ import org.springframework.util.StringUtils;
 @Bindable
 public abstract class AbstractLocalizedText implements ILocalizedText {
 
-  private static final long serialVersionUID = -4433811130100791706L;
+  private static final long serialVersionUID = 1L;
 
   @Transient
   public abstract Collection<Locale> getSupportedLocales();

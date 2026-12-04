@@ -7,7 +7,7 @@ import org.apache.wicket.Session;
 
 public abstract class LocaleRenderer extends Renderer<Locale> {
 
-  private static final long serialVersionUID = 3616234068185075603L;
+  private static final long serialVersionUID = 1L;
 
   private static final Renderer<Locale> INSTANCE =
       new LocaleRenderer() {

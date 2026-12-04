@@ -25,7 +25,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 public abstract class AbstractModalPopupPanel<O> extends GenericPanel<O>
     implements IModalPopupPanel, IMarkupResourceStreamProvider {
 
-  private static final long serialVersionUID = -6919950872346297617L;
+  private static final long serialVersionUID = 1L;
 
   private static final String HEADER_WICKET_ID = "header";
 

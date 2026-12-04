@@ -29,7 +29,7 @@ import org.hibernate.search.mapper.pojo.mapping.definition.annotation.IndexingDe
 @Bindable
 public class HistoryEventSummary implements Serializable {
 
-  private static final long serialVersionUID = 2512003373453632965L;
+  private static final long serialVersionUID = 1L;
 
   public static final String DATE = "date";
 

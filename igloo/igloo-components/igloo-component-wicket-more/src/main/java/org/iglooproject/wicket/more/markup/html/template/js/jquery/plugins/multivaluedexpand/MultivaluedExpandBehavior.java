@@ -24,7 +24,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
  */
 public class MultivaluedExpandBehavior extends Behavior {
 
-  private static final long serialVersionUID = -4702519833307463534L;
+  private static final long serialVersionUID = 1L;
 
   private final MultivaluedExpand multivaluedExpand;
 

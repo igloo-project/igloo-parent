@@ -7,7 +7,7 @@ import org.apache.wicket.model.IModel;
 /** A range model representing an interval between two values. */
 public class RangeModel<C extends Comparable<?>> implements IModel<Range<C>> {
 
-  private static final long serialVersionUID = 2798667461907515108L;
+  private static final long serialVersionUID = 1L;
 
   /**
    * Returns a point, represented by a closed range model in which the lower and the upper bounds

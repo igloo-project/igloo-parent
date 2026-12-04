@@ -17,7 +17,7 @@ import org.iglooproject.wicket.more.markup.html.link.BlankLink;
 
 public class NavigationMenuItem implements IDetachable {
 
-  private static final long serialVersionUID = -833923931725195545L;
+  private static final long serialVersionUID = 1L;
 
   private IModel<String> labelModel;
 

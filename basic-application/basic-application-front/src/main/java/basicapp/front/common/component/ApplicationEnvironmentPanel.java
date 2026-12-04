@@ -2,7 +2,7 @@ package basicapp.front.common.component;
 
 public class ApplicationEnvironmentPanel extends EnvironmentPanel {
 
-  private static final long serialVersionUID = -1099199206441256170L;
+  private static final long serialVersionUID = 1L;
 
   public ApplicationEnvironmentPanel(String id) {
     super(id);

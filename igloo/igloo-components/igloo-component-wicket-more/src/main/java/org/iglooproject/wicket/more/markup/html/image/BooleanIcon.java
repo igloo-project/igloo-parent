@@ -12,7 +12,7 @@ import org.apache.wicket.model.Model;
  */
 public class BooleanIcon extends WebMarkupContainer {
 
-  private static final long serialVersionUID = 6413843086031282399L;
+  private static final long serialVersionUID = 1L;
 
   private static final String DEFAULT_TRUE_ICON_CLASS = "fa fa-fw fa-check fa-check-square-o";
   private static final String DEFAULT_FALSE_ICON_CLASS = "fa fa-fw fa-square fa-square-o";
@@ -46,16 +46,11 @@ public class BooleanIcon extends WebMarkupContainer {
     add(new ClassAttributeAppender(BOOLEAN_ICON_BASE_CLASS));
     add(
         new ClassAttributeAppender(
-            new LoadableDetachableModel<String>() {
-              private static final long serialVersionUID = 1L;
-
-              @Override
-              protected String load() {
-                return Boolean.TRUE.equals(getBooleanModelObject())
-                    ? getTrueIconClass()
-                    : getFalseIconClass();
-              }
-            }));
+            LoadableDetachableModel.of(
+                () ->
+                    Boolean.TRUE.equals(getBooleanModelObject())
+                        ? getTrueIconClass()
+                        : getFalseIconClass())));
   }
 
   private Boolean getBooleanModelObject() {

@@ -1,5 +1,8 @@
 package igloo.bootstrap.js.statement;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.regex.Pattern;
 
 class Util {
@@ -16,7 +19,36 @@ class Util {
     }
   }
 
+  public static long epochMilli(LocalDate date) {
+    return date.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
+  }
+
+  public static long epochMilli(LocalDateTime dateTime) {
+    return dateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
+  }
+
+  /**
+   * Renders {@code value} as a JS string literal, safe inside an inline HTML script: the value may
+   * come from the user. Besides quotes, backslashes and line terminators, {@code <} and {@code >}
+   * are escaped, so that the value can neither close the script ({@code </script>}) nor change how
+   * the browser parses it ({@code <!--}, {@code ]]>}).
+   */
   public static String escape(String value) {
-    return "\"" + value.replace("\"", "\\\"") + "\"";
+    StringBuilder result = new StringBuilder(value.length() + 2).append('"');
+    value
+        .chars()
+        .forEach(
+            c -> {
+              switch (c) {
+                case '"' -> result.append("\\\"");
+                case '\\' -> result.append("\\\\");
+                case '\n' -> result.append("\\n");
+                case '\r' -> result.append("\\r");
+                case '\t' -> result.append("\\t");
+                case '<', '>', '\u2028', '\u2029' -> result.append("\\u%04X".formatted(c));
+                default -> result.append(c < 0x20 ? "\\u%04X".formatted(c) : (char) c);
+              }
+            });
+    return result.append('"').toString();
   }
 }

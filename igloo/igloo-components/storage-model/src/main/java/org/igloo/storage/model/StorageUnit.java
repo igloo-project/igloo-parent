@@ -28,7 +28,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 @Bindable
 public class StorageUnit extends GenericEntity<Long, StorageUnit> {
 
-  private static final long serialVersionUID = -4475039934044786927L;
+  private static final long serialVersionUID = 1L;
 
   @Id
   @Basic(optional = false)

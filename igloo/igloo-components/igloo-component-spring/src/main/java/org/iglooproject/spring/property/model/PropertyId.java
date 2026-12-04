@@ -7,7 +7,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 public abstract class PropertyId<T> implements IPropertyRegistryKey<T> {
 
-  private static final long serialVersionUID = 995641080772195895L;
+  private static final long serialVersionUID = 1L;
 
   private final IPropertyRegistryKeyDeclaration declaration;
 
@@ -61,10 +61,9 @@ public abstract class PropertyId<T> implements IPropertyRegistryKey<T> {
     if (obj == this) {
       return true;
     }
-    if (!(obj instanceof PropertyId)) {
+    if (!(obj instanceof PropertyId<?> other)) {
       return false;
     }
-    PropertyId<?> other = (PropertyId<?>) obj;
     return new EqualsBuilder()
         .append(getClass(), obj.getClass())
         .append(key, other.key)

@@ -37,7 +37,7 @@ import org.wicketstuff.wiquery.core.javascript.JsUtils;
  */
 public abstract class AbstractDeferredDownloadBehavior extends Behavior {
 
-  private static final long serialVersionUID = -4484163101766083913L;
+  private static final long serialVersionUID = 1L;
 
   private Component component;
 
@@ -59,7 +59,7 @@ public abstract class AbstractDeferredDownloadBehavior extends Behavior {
   }
 
   private class ResourceDownloadBehavior extends Behavior implements IRequestListener {
-    private static final long serialVersionUID = -7831306343846345227L;
+    private static final long serialVersionUID = 1L;
 
     @Override
     public void onRequest() {

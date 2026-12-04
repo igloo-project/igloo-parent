@@ -11,7 +11,7 @@ import org.iglooproject.wicket.more.webjars.WebjarUtil;
 public final class BootstrapDropDownJavaScriptResourceReference
     extends WebjarsJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = -1442288640907214154L;
+  private static final long serialVersionUID = 1L;
 
   private static final SerializableSupplier2<List<HeaderItem>> DEPENDENCIES =
       WebjarUtil.memoizeHeaderItemsforReferences(

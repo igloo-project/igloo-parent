@@ -27,7 +27,7 @@ public abstract class SessionThreadSafeSimpleLoadableDetachableModel<T>
     extends AbstractThreadSafeLoadableDetachableModel<
         T, SessionThreadSafeSimpleLoadableDetachableModel<T>.ThreadContextImpl> {
 
-  private static final long serialVersionUID = 6859907414385876596L;
+  private static final long serialVersionUID = 1L;
 
   protected class ThreadContextImpl extends LoadableDetachableModelThreadContext<T> {}
 

@@ -6,7 +6,7 @@ import org.apache.wicket.markup.html.panel.Panel;
 
 public class SidebarHeaderPanel extends Panel {
 
-  private static final long serialVersionUID = -926306336711136387L;
+  private static final long serialVersionUID = 1L;
 
   public SidebarHeaderPanel(String id) {
     super(id);

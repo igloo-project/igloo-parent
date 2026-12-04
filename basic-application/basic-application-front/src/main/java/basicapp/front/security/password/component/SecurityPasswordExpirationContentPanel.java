@@ -34,7 +34,7 @@ import org.slf4j.LoggerFactory;
 
 public class SecurityPasswordExpirationContentPanel extends GenericPanel<User> {
 
-  private static final long serialVersionUID = 547223775134254240L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER =
       LoggerFactory.getLogger(SecurityPasswordExpirationContentPanel.class);

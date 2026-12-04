@@ -6,7 +6,7 @@ import org.apache.wicket.util.lang.Args;
 
 public class PageableSearchForm<T> extends org.apache.wicket.markup.html.form.Form<T> {
 
-  private static final long serialVersionUID = 4136547733729224074L;
+  private static final long serialVersionUID = 1L;
 
   private final IPageable pageable;
 

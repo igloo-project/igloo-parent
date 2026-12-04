@@ -13,7 +13,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbMarkupT
 
 public class BodyBreadCrumbPanel extends GenericPanel<List<BreadCrumbElement>> {
 
-  private static final long serialVersionUID = -3398120588294325073L;
+  private static final long serialVersionUID = 1L;
 
   protected IModel<String> dividerModel = ReadOnlyModel.of(Model.of("/"));
 

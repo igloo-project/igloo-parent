@@ -157,7 +157,7 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
                 })
             .withClass("cell-w-fit")
             .withFactory(
-                new IDataTableFactory<Class<?>, ISort<?>>() {
+                new IDataTableFactory<>() {
                   private static final long serialVersionUID = 1L;
 
                   @Override
@@ -189,6 +189,8 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
 
     add(
         new AjaxLink<>("all") {
+          private static final long serialVersionUID = 1L;
+
           @Override
           public void onClick(AjaxRequestTarget target) {
             choicesSearchTermModel.setObject(null);
@@ -215,6 +217,8 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
                                     .add(new LabelPlaceholderBehavior())
                                     .add(
                                         new AjaxFormComponentUpdatingBehavior("input") {
+                                          private static final long serialVersionUID = 1L;
+
                                           @Override
                                           protected void onUpdate(AjaxRequestTarget target) {
                                             target.add(entitiesFormComponent);
@@ -237,6 +241,8 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
                             .add(new LabelPlaceholderBehavior())
                             .add(
                                 new AjaxFormSubmitBehavior("dblclick") {
+                                  private static final long serialVersionUID = 1L;
+
                                   @Override
                                   protected void onSubmit(AjaxRequestTarget target) {
                                     target.focusComponent(null);
@@ -344,15 +350,11 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
               .content(new ResourceModel("common.action.confirm.content"))
               .confirm()
               .onClick(
-                  new IAjaxAction() {
-                    private static final long serialVersionUID = 1L;
-
-                    @Override
-                    public void execute(AjaxRequestTarget target) {
-                      selectionModel.clear();
-                      onSelectionAction(target, choicesModel, choicesChoicesModel);
-                    }
-                  })
+                  (IAjaxAction)
+                      target -> {
+                        selectionModel.clear();
+                        onSelectionAction(target, choicesModel, choicesChoicesModel);
+                      })
               .create("removeAll")
               .add(Condition.isNotEmpty(selectionModel).thenShow()));
     }

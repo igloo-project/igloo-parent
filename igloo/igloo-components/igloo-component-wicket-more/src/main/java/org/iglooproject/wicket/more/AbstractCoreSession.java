@@ -50,7 +50,7 @@ import org.springframework.security.web.context.SecurityContextRepository;
 public abstract class AbstractCoreSession<U extends GenericEntity<Long, U> & IUser>
     extends AuthenticatedWebSession {
 
-  private static final long serialVersionUID = 2591467597835056981L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean(name = "userService")
   private ICoreUserSecurityService<U> userService;
@@ -74,8 +74,8 @@ public abstract class AbstractCoreSession<U extends GenericEntity<Long, U> & IUs
   private final IModel<U> userModel = new SessionThreadSafeGenericEntityModel<>();
 
   private final IModel<Locale> localeModel =
-      new IModel<Locale>() {
-        private static final long serialVersionUID = -4356509005738585888L;
+      new IModel<>() {
+        private static final long serialVersionUID = 1L;
 
         @Override
         public Locale getObject() {

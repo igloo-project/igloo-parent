@@ -8,7 +8,7 @@ import org.wicketstuff.wiquery.ui.themes.WiQueryCoreThemeResourceReference;
 
 public final class ConsoleScssResourceReference extends ScssResourceReference {
 
-  private static final long serialVersionUID = 7402497660522113371L;
+  private static final long serialVersionUID = 1L;
 
   private static final ConsoleScssResourceReference INSTANCE = new ConsoleScssResourceReference();
 

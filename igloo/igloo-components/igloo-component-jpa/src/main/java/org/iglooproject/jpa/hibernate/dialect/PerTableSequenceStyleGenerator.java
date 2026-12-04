@@ -18,6 +18,8 @@ import org.hibernate.internal.util.config.ConfigurationHelper;
  */
 public class PerTableSequenceStyleGenerator extends SequenceStyleGenerator {
 
+  private static final long serialVersionUID = 1L;
+
   /** Séparateur utilisé entre les différentes parties du nom d'une séquence. */
   public static final String SEQUENCE_NAME_SEPARATOR = "_";
 

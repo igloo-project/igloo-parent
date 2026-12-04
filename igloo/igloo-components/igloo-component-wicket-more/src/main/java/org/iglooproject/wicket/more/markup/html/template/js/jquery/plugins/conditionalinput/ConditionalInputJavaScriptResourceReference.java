@@ -5,7 +5,7 @@ import igloo.jquery.util.AbstractCoreJQueryPluginResourceReference;
 public final class ConditionalInputJavaScriptResourceReference
     extends AbstractCoreJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = -8227122372939304387L;
+  private static final long serialVersionUID = 1L;
 
   private static final ConditionalInputJavaScriptResourceReference INSTANCE =
       new ConditionalInputJavaScriptResourceReference();

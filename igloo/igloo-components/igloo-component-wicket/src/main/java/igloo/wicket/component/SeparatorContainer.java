@@ -6,7 +6,7 @@ import org.javatuples.Pair;
 
 public class SeparatorContainer extends WebMarkupContainer {
 
-  private static final long serialVersionUID = 7764638101080488816L;
+  private static final long serialVersionUID = 1L;
 
   private Pair<Component, Component> components;
 

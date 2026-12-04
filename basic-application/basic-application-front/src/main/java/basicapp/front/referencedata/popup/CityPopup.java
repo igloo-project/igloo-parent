@@ -16,7 +16,7 @@ import org.apache.wicket.model.ResourceModel;
 
 public abstract class CityPopup extends AbstractReferenceDataPopup<City> {
 
-  private static final long serialVersionUID = -4941198698654382836L;
+  private static final long serialVersionUID = 1L;
 
   public CityPopup(String id) {
     super(id);

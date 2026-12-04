@@ -15,7 +15,7 @@ import org.iglooproject.wicket.more.markup.html.form.ModelValidatingForm;
  */
 public class CacheWritingForm<E> extends ModelValidatingForm<E> {
 
-  private static final long serialVersionUID = 5036749558996684273L;
+  private static final long serialVersionUID = 1L;
 
   private final IBindableModel<E> mainRootModel;
 

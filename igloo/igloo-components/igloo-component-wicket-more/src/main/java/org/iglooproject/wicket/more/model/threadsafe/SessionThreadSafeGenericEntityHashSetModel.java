@@ -9,7 +9,7 @@ public class SessionThreadSafeGenericEntityHashSetModel<
         K extends Serializable & Comparable<K>, E extends GenericEntity<K, ?>>
     extends AbstractSessionThreadSafeGenericEntityCollectionModel<K, E, Set<E>> {
 
-  private static final long serialVersionUID = -3618904709308977111L;
+  private static final long serialVersionUID = 1L;
 
   public static <K extends Serializable & Comparable<K>, E extends GenericEntity<K, ?>>
       SessionThreadSafeGenericEntityHashSetModel<K, E> of(Class<E> clazz) {

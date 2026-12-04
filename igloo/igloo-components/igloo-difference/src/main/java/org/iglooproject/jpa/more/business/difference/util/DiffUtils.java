@@ -40,7 +40,7 @@ public final class DiffUtils {
   }
 
   private static class PropertyNamePredicate implements SerializablePredicate2<DiffNode> {
-    private static final long serialVersionUID = -3331762514876209810L;
+    private static final long serialVersionUID = 1L;
 
     private final String propertyName;
 
@@ -60,7 +60,7 @@ public final class DiffUtils {
   }
 
   private static class FieldPathPredicate implements SerializablePredicate2<DiffNode> {
-    private static final long serialVersionUID = -3331762514876209810L;
+    private static final long serialVersionUID = 1L;
 
     private final FieldPath fieldPath;
 
@@ -82,7 +82,7 @@ public final class DiffUtils {
   }
 
   private static class RootTypePredicate implements SerializablePredicate2<DiffNode> {
-    private static final long serialVersionUID = -3331762514876209810L;
+    private static final long serialVersionUID = 1L;
 
     private final Class<?> expectedType;
 
@@ -180,5 +180,5 @@ public final class DiffUtils {
     public String toString() {
       return "ToNodePath.INSTANCE";
     }
-  };
+  }
 }

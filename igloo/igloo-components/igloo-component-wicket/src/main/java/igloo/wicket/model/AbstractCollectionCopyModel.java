@@ -28,7 +28,7 @@ import org.slf4j.LoggerFactory;
 abstract class AbstractCollectionCopyModel<T, C extends Collection<T>, M extends IModel<T>>
     extends LoadableDetachableModel<C> implements IItemModelAwareCollectionModel<T, C, M> {
 
-  private static final long serialVersionUID = -1768835911782930879L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AbstractCollectionCopyModel.class);
 

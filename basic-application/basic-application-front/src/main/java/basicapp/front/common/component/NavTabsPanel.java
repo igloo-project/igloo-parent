@@ -15,7 +15,7 @@ import org.apache.wicket.model.ResourceModel;
 
 public class NavTabsPanel extends Panel {
 
-  private static final long serialVersionUID = -2317592648347012891L;
+  private static final long serialVersionUID = 1L;
 
   private final RepeatingView tabsRepeatingView;
   private final RepeatingView panelsRepeatingView;

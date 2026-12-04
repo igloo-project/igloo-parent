@@ -2,7 +2,7 @@ package igloo.jwt.exception;
 
 public class ExpiredTokenException extends InvalidTokenException {
 
-  private static final long serialVersionUID = -2563625430996145405L;
+  private static final long serialVersionUID = 1L;
 
   public ExpiredTokenException(String message) {
     super(message);

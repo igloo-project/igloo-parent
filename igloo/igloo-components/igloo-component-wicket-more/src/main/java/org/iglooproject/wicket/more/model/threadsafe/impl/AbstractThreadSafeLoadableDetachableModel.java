@@ -29,7 +29,7 @@ public abstract class AbstractThreadSafeLoadableDetachableModel<
         T, TThreadContext extends LoadableDetachableModelThreadContext<T>>
     implements IModel<T> {
 
-  private static final long serialVersionUID = 6859907414385876596L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER =
       LoggerFactory.getLogger(AbstractThreadSafeLoadableDetachableModel.class);

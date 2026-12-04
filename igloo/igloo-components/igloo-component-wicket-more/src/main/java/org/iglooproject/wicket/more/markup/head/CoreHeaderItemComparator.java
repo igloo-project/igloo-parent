@@ -7,7 +7,7 @@ import org.apache.wicket.markup.head.ResourceAggregator.RecordedHeaderItem;
 
 public class CoreHeaderItemComparator extends PriorityFirstComparator {
 
-  private static final long serialVersionUID = -4792334405533293330L;
+  private static final long serialVersionUID = 1L;
 
   private static final CoreHeaderItemComparator INSTANCE =
       new CoreHeaderItemComparator(CoreHeaderItemSpecificOrder.get(), true);

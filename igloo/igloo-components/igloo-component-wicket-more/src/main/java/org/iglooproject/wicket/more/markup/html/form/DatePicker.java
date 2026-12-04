@@ -14,7 +14,7 @@ import org.wicketstuff.wiquery.ui.datepicker.DateOption;
 
 public class DatePicker extends AbstractDatePicker<Date> {
 
-  private static final long serialVersionUID = 8051575483617364457L;
+  private static final long serialVersionUID = 1L;
 
   private IConverter<Date> converter;
 

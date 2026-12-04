@@ -10,7 +10,7 @@ public class GenericEntityCollectionModel<
         K extends Serializable & Comparable<K>, E extends GenericEntity<K, ?>>
     extends AbstractGenericEntityCollectionModel<K, E, Collection<E>> {
 
-  private static final long serialVersionUID = -2960630322941056821L;
+  private static final long serialVersionUID = 1L;
 
   public static <K extends Serializable & Comparable<K>, E extends GenericEntity<K, ?>>
       GenericEntityCollectionModel<K, E> of(Class<E> clazz) {

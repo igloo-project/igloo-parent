@@ -12,7 +12,7 @@ import org.iglooproject.wicket.more.markup.html.bootstrap.common.renderer.Bootst
 
 public class BooleanRenderer extends BootstrapRenderer<Boolean> {
 
-  private static final long serialVersionUID = -6934415690685574154L;
+  private static final long serialVersionUID = 1L;
 
   private static final BooleanRenderer TRUE_FALSE = BooleanRenderer.builder().trueFalse().build();
 

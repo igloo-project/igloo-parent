@@ -4,7 +4,7 @@ import org.springframework.context.ApplicationEvent;
 
 public class QueuedTaskFinishedEvent extends ApplicationEvent {
 
-  private static final long serialVersionUID = 8649861744549925604L;
+  private static final long serialVersionUID = 1L;
 
   public QueuedTaskFinishedEvent(Long queuedTaskId) {
     super(queuedTaskId);

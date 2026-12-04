@@ -10,7 +10,7 @@ import org.apache.wicket.model.LoadableDetachableModel;
  */
 public class PercentageFloatToBigDecimalModel extends LoadableDetachableModel<BigDecimal> {
 
-  private static final long serialVersionUID = 3511276823849427019L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<Float> floatModel;
 

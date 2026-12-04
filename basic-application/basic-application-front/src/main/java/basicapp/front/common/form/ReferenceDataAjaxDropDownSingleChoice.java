@@ -20,7 +20,7 @@ import org.wicketstuff.select2.Response;
 public class ReferenceDataAjaxDropDownSingleChoice<T extends ReferenceData<? super T>>
     extends GenericSelect2AjaxDropDownSingleChoice<T> {
 
-  private static final long serialVersionUID = 7076114890845943476L;
+  private static final long serialVersionUID = 1L;
 
   public ReferenceDataAjaxDropDownSingleChoice(String id, IModel<T> model, Class<T> clazz) {
     this(id, model, new ChoiceProvider<>(clazz));

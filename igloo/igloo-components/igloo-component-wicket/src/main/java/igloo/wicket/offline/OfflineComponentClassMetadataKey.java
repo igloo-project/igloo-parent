@@ -11,7 +11,7 @@ import org.apache.wicket.request.cycle.RequestCycle;
  */
 public class OfflineComponentClassMetadataKey extends MetaDataKey<Class<? extends Component>> {
 
-  private static final long serialVersionUID = 9166675647023302325L;
+  private static final long serialVersionUID = 1L;
 
   public static final OfflineComponentClassMetadataKey INSTANCE =
       new OfflineComponentClassMetadataKey();

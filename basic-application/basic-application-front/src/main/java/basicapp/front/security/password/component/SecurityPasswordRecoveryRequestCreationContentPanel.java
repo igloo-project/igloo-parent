@@ -24,7 +24,7 @@ import org.slf4j.LoggerFactory;
 
 public class SecurityPasswordRecoveryRequestCreationContentPanel extends Panel {
 
-  private static final long serialVersionUID = 5387181871353260812L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER =
       LoggerFactory.getLogger(SecurityPasswordRecoveryRequestCreationContentPanel.class);

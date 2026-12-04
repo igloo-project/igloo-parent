@@ -14,7 +14,7 @@ import org.iglooproject.jpa.more.business.history.model.embeddable.HistoryValue;
 public class HistoryLog
     extends AbstractHistoryLog<HistoryLog, HistoryLogEventType, HistoryDifference> {
 
-  private static final long serialVersionUID = -8557932643510393694L;
+  private static final long serialVersionUID = 1L;
 
   public HistoryLog() {
     // nothing to do

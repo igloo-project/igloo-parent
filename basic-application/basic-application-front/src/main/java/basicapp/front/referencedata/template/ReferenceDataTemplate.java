@@ -13,7 +13,7 @@ import org.iglooproject.wicket.more.security.authorization.AuthorizeInstantiatio
 @AuthorizeInstantiationIfPermission(permissions = GLOBAL_REFERENCE_DATA_READ)
 public abstract class ReferenceDataTemplate extends MainTemplate {
 
-  private static final long serialVersionUID = -5226976873952135450L;
+  private static final long serialVersionUID = 1L;
 
   protected ReferenceDataTemplate(PageParameters parameters) {
     super(parameters);

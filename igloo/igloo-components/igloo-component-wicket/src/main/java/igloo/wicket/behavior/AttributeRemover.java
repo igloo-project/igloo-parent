@@ -12,7 +12,7 @@ import org.apache.wicket.util.lang.Args;
 import org.apache.wicket.util.value.IValueMap;
 
 public class AttributeRemover extends Behavior {
-  private static final long serialVersionUID = -5358213150482831485L;
+  private static final long serialVersionUID = 1L;
 
   public static final String VALUELESS_ATTRIBUTE = "VA";
 

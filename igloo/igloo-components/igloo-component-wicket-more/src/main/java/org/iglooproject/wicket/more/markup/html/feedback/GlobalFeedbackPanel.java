@@ -5,7 +5,7 @@ import org.apache.wicket.markup.html.panel.FeedbackPanel;
 
 public class GlobalFeedbackPanel extends AbstractFeedbackPanel {
 
-  private static final long serialVersionUID = -6830234934956457182L;
+  private static final long serialVersionUID = 1L;
 
   public GlobalFeedbackPanel(String id) {
     super(id, null);

@@ -11,7 +11,7 @@ import org.iglooproject.wicket.more.util.convert.converters.LongIdGenericEntityC
 public abstract class AbstractLongIdGenericEntityChoiceProvider<T extends GenericEntity<Long, ?>>
     extends AbstractChoiceRendererChoiceProvider<T> {
 
-  private static final long serialVersionUID = 7880845591046909801L;
+  private static final long serialVersionUID = 1L;
 
   private final LongIdGenericEntityConverter<T> entityConverter;
 

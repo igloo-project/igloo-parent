@@ -17,7 +17,7 @@ import org.wicketstuff.select2.Settings;
 
 public class LocaleDropDownChoice extends GenericSelect2DropDownSingleChoice<Locale> {
 
-  private static final long serialVersionUID = -6782229493391720861L;
+  private static final long serialVersionUID = 1L;
 
   private static final LocaleChoiceRenderer CHOICE_RENDERER = new LocaleChoiceRenderer();
 
@@ -34,7 +34,7 @@ public class LocaleDropDownChoice extends GenericSelect2DropDownSingleChoice<Loc
 
   private static class LocaleChoiceRenderer extends ChoiceRenderer<Locale> {
 
-    private static final long serialVersionUID = 2534709458895245968L;
+    private static final long serialVersionUID = 1L;
 
     @Override
     public Object getDisplayValue(Locale object) {
@@ -49,7 +49,7 @@ public class LocaleDropDownChoice extends GenericSelect2DropDownSingleChoice<Loc
 
   private static class LocaleChoiceList extends LoadableDetachableModel<List<Locale>> {
 
-    private static final long serialVersionUID = 4991853466150310164L;
+    private static final long serialVersionUID = 1L;
 
     @SpringBean private IPropertyService propertyService;
 

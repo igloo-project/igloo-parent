@@ -4,7 +4,7 @@ import igloo.jquery.util.WebjarsJQueryPluginResourceReference;
 
 public final class MaskJavaScriptResourceReference extends WebjarsJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = -3780299775263409665L;
+  private static final long serialVersionUID = 1L;
 
   private static final MaskJavaScriptResourceReference INSTANCE =
       new MaskJavaScriptResourceReference();

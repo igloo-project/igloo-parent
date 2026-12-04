@@ -16,7 +16,7 @@ import org.iglooproject.jpa.more.business.history.hibernate.composite.AbstractHi
 public final class HistoryEntityReference
     extends GenericEntityReference<Long, GenericEntity<Long, ?>> {
 
-  private static final long serialVersionUID = -1385838799400769763L;
+  private static final long serialVersionUID = 1L;
 
   private /* final */ Class<? extends GenericEntity<Long, ?>> type;
 

@@ -5,7 +5,7 @@ import org.iglooproject.functional.SerializablePredicate2;
 
 public class PostalCodeValidator extends RegexValidator {
 
-  private static final long serialVersionUID = 5254830905190414225L;
+  private static final long serialVersionUID = 1L;
 
   private static final PostalCodeValidator INSTANCE = new PostalCodeValidator();
 

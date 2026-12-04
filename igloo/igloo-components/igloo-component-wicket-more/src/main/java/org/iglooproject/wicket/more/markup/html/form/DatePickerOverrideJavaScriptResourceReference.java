@@ -13,7 +13,7 @@ import org.wicketstuff.wiquery.ui.JQueryUIJavaScriptResourceReference;
 public final class DatePickerOverrideJavaScriptResourceReference
     extends AbstractCoreJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = -1451228678288396852L;
+  private static final long serialVersionUID = 1L;
 
   private static final DatePickerOverrideJavaScriptResourceReference INSTANCE =
       new DatePickerOverrideJavaScriptResourceReference();

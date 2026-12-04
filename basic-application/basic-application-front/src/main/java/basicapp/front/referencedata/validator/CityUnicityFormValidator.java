@@ -10,7 +10,7 @@ import org.iglooproject.wicket.more.util.validate.validators.AbstractUnicityForm
 
 public class CityUnicityFormValidator extends AbstractUnicityFormValidator<City> {
 
-  private static final long serialVersionUID = -5035428934340760607L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private ICityService cityService;
 

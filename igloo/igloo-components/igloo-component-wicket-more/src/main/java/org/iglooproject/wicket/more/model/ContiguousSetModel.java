@@ -8,7 +8,7 @@ import org.iglooproject.commons.util.collections.range.time.PartitionDiscreteDom
 
 public class ContiguousSetModel<C extends Comparable<?>> implements IModel<ContiguousSet<C>> {
 
-  private static final long serialVersionUID = 6151543937199662328L;
+  private static final long serialVersionUID = 1L;
 
   public static <C extends Comparable<C>> ContiguousSetModel<C> create(
       IModel<? extends Range<C>> rangeModel, DiscreteDomain<C> discreteDomain) {

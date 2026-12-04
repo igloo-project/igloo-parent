@@ -9,7 +9,7 @@ import org.javatuples.Unit;
 public class CoreOneParameterLinkDescriptorMapperImpl<TLinkDescriptor, TParam1>
     extends AbstractOneParameterLinkDescriptorMapper<TLinkDescriptor, TParam1>
     implements IOneParameterLinkDescriptorMapper<TLinkDescriptor, TParam1> {
-  private static final long serialVersionUID = 4229547587275320914L;
+  private static final long serialVersionUID = 1L;
 
   private final IBuilderMapperLinkDescriptorFactory<TLinkDescriptor> factory;
 

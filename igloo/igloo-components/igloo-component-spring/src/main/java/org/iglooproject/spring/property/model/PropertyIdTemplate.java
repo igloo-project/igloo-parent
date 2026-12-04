@@ -10,7 +10,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 public abstract class PropertyIdTemplate<T, P extends PropertyId<T>>
     implements IPropertyRegistryKey<T> {
 
-  private static final long serialVersionUID = 6470015401685025239L;
+  private static final long serialVersionUID = 1L;
 
   private final IPropertyRegistryKeyDeclaration declaration;
 
@@ -51,10 +51,9 @@ public abstract class PropertyIdTemplate<T, P extends PropertyId<T>>
     if (obj == this) {
       return true;
     }
-    if (!(obj instanceof PropertyIdTemplate)) {
+    if (!(obj instanceof PropertyIdTemplate<?, ?> other)) {
       return false;
     }
-    PropertyIdTemplate<?, ?> other = (PropertyIdTemplate<?, ?>) obj;
     return new EqualsBuilder().append(format, other.format).isEquals();
   }
 

@@ -15,7 +15,7 @@ import org.iglooproject.commons.util.collections.CollectionUtils;
 @Bindable
 public class UserPasswordInformation implements Serializable {
 
-  private static final long serialVersionUID = -5388035775227696038L;
+  private static final long serialVersionUID = 1L;
 
   @Column private Instant lastUpdateDate;
 

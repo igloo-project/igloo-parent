@@ -9,7 +9,7 @@ import org.apache.wicket.markup.head.IHeaderResponse;
 
 public class PopoverBehavior extends Behavior {
 
-  private static final long serialVersionUID = 7918322316697244768L;
+  private static final long serialVersionUID = 1L;
 
   private final IJsPopover popover;
 

@@ -28,7 +28,7 @@ import org.iglooproject.wicket.more.model.GenericEntityModel;
 
 public class TechnicalUserListSearchPanel extends Panel {
 
-  private static final long serialVersionUID = -4624527265796845060L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<User> quickAccessModel = new GenericEntityModel<>();
 

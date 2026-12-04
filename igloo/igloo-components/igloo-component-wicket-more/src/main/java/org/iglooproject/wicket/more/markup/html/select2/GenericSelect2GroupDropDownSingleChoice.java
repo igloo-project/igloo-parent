@@ -9,7 +9,7 @@ import org.apache.wicket.util.string.Strings;
 public abstract class GenericSelect2GroupDropDownSingleChoice<T>
     extends GenericSelect2DropDownSingleChoice<T> {
 
-  private static final long serialVersionUID = 8581582499159251418L;
+  private static final long serialVersionUID = 1L;
 
   private T last;
 

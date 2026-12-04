@@ -11,7 +11,7 @@ import org.wicketstuff.wiquery.core.options.Options;
 
 public class BootstrapDropdownOptions extends Options implements IBootstrapDropdownOptions {
 
-  private static final long serialVersionUID = 904537124671042670L;
+  private static final long serialVersionUID = 1L;
 
   public static final BootstrapDropdownOptions get() {
     return new BootstrapDropdownOptions();

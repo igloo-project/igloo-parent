@@ -40,7 +40,7 @@ import org.slf4j.LoggerFactory;
 
 public class AnnouncementSavePopup extends AbstractAjaxModalPopupPanel<Announcement> {
 
-  private static final long serialVersionUID = -757028645835449815L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(AnnouncementSavePopup.class);
 

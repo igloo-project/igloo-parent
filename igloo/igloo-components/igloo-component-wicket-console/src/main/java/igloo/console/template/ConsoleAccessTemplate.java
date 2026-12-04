@@ -25,7 +25,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbElement
 
 public abstract class ConsoleAccessTemplate extends AbstractWebPageTemplate {
 
-  private static final long serialVersionUID = 3342562716259012460L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private IPropertyService propertyService;
 

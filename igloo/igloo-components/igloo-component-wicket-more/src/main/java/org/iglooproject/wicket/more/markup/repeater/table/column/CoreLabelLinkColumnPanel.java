@@ -9,7 +9,7 @@ import org.iglooproject.jpa.more.business.sort.ISort;
 
 public abstract class CoreLabelLinkColumnPanel<T, S extends ISort<?>> extends GenericPanel<T> {
 
-  private static final long serialVersionUID = 2599140137273335611L;
+  private static final long serialVersionUID = 1L;
 
   public CoreLabelLinkColumnPanel(String id, IModel<T> rowModel) {
     super(id, rowModel);

@@ -13,7 +13,7 @@ import org.apache.wicket.util.string.Strings;
 
 public class PatternDateConverter extends AbstractConverter<Date> {
 
-  private static final long serialVersionUID = 5741008524800373419L;
+  private static final long serialVersionUID = 1L;
 
   private IDatePattern datePattern;
 

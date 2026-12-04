@@ -18,7 +18,7 @@ import org.iglooproject.wicket.more.rendering.TaskStatusRenderer;
 
 public class ConsoleMaintenanceTaskListPage extends ConsoleMaintenanceTemplate {
 
-  private static final long serialVersionUID = -4085517848301335018L;
+  private static final long serialVersionUID = 1L;
 
   public static final IPageLinkDescriptor linkDescriptor() {
     return LinkDescriptorBuilder.start().page(ConsoleMaintenanceTaskListPage.class);

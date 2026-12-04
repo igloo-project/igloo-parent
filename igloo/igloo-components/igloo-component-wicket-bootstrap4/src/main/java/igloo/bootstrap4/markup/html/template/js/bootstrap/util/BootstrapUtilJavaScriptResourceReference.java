@@ -5,7 +5,7 @@ import igloo.jquery.util.WebjarsCoreJQueryPluginResourceReference;
 public final class BootstrapUtilJavaScriptResourceReference
     extends WebjarsCoreJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = -1442288640907214154L;
+  private static final long serialVersionUID = 1L;
 
   private static final BootstrapUtilJavaScriptResourceReference INSTANCE =
       new BootstrapUtilJavaScriptResourceReference();

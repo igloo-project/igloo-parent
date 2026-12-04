@@ -10,7 +10,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.NavigationMenuIte
 
 public class SidebarPanel extends AbstractNavbarPanel {
 
-  private static final long serialVersionUID = 3187936834300791175L;
+  private static final long serialVersionUID = 1L;
 
   public SidebarPanel(
       String id,

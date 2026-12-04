@@ -15,7 +15,7 @@ import org.wicketstuff.select2.Settings;
 public class EnumDropDownSingleChoice<E extends Enum<E>>
     extends GenericSelect2DropDownSingleChoice<E> {
 
-  private static final long serialVersionUID = 6244269987751271782L;
+  private static final long serialVersionUID = 1L;
 
   public EnumDropDownSingleChoice(String id, IModel<E> model, Class<E> clazz) {
     this(id, model, Model.ofList(EnumUtils.getEnumList(clazz)));
@@ -23,7 +23,7 @@ public class EnumDropDownSingleChoice<E extends Enum<E>>
 
   public EnumDropDownSingleChoice(
       String id, IModel<E> model, IModel<? extends Collection<? extends E>> choicesModel) {
-    this(id, model, choicesModel, new ResourceKeyWithParameterEnumChoiceRenderer<E>());
+    this(id, model, choicesModel, new ResourceKeyWithParameterEnumChoiceRenderer<>());
   }
 
   public EnumDropDownSingleChoice(
@@ -47,7 +47,7 @@ public class EnumDropDownSingleChoice<E extends Enum<E>>
 
   private static class ResourceKeyWithParameterEnumChoiceRenderer<E extends Enum<E>>
       extends EnumChoiceRenderer<E> {
-    private static final long serialVersionUID = -5914319140045008140L;
+    private static final long serialVersionUID = 1L;
 
     @Override
     public Object getDisplayValue(E object) {

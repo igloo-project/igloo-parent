@@ -7,7 +7,7 @@ import org.apache.wicket.util.convert.IConverter;
 
 public class CascadingConverter<T> implements IConverter<T> {
 
-  private static final long serialVersionUID = 4943347630093315725L;
+  private static final long serialVersionUID = 1L;
 
   private final Iterable<? extends IConverter<? extends T>> preemptiveConverters;
 
@@ -31,7 +31,7 @@ public class CascadingConverter<T> implements IConverter<T> {
     for (IConverter<? extends T> preemptiveConverter : preemptiveConverters) {
       try {
         return preemptiveConverter.convertToObject(value, locale);
-      } catch (ConversionException ignored) {
+      } catch (ConversionException _) {
       }
     }
 

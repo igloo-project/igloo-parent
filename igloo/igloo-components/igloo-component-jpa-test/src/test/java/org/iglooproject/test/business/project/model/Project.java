@@ -15,7 +15,7 @@ import org.iglooproject.test.business.person.model.Person;
 @Entity
 public class Project extends GenericEntity<Long, Project> {
 
-  private static final long serialVersionUID = -5735420033376178883L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 
@@ -24,7 +24,7 @@ public class Project extends GenericEntity<Long, Project> {
   @ManyToOne private Company company;
 
   @ManyToMany(mappedBy = "workedProjects")
-  private List<Person> team = new LinkedList<Person>();
+  private List<Person> team = new LinkedList<>();
 
   public Project() {}
 

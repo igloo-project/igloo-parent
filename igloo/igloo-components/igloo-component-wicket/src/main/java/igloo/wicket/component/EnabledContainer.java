@@ -10,7 +10,7 @@ import org.apache.wicket.model.IModel;
 
 public class EnabledContainer extends WebMarkupContainer {
 
-  private static final long serialVersionUID = 3955461375453681131L;
+  private static final long serialVersionUID = 1L;
 
   private boolean enabledIfEmpty;
 

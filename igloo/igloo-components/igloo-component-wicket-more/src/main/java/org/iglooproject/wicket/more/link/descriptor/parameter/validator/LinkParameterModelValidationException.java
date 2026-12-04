@@ -4,7 +4,7 @@ import java.util.Collection;
 
 public class LinkParameterModelValidationException extends LinkParameterValidationException {
 
-  private static final long serialVersionUID = -4166816084702579360L;
+  private static final long serialVersionUID = 1L;
 
   public LinkParameterModelValidationException(
       Collection<ILinkParameterValidationErrorDescription> errors) {

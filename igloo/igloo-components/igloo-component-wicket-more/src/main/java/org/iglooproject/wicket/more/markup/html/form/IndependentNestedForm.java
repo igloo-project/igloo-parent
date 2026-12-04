@@ -9,7 +9,7 @@ import org.apache.wicket.model.IModel;
  */
 public class IndependentNestedForm<T> extends Form<T> {
 
-  private static final long serialVersionUID = 5851982240353651488L;
+  private static final long serialVersionUID = 1L;
 
   public IndependentNestedForm(String id, IModel<T> model) {
     super(id, model);

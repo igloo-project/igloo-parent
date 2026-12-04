@@ -1,10 +1,10 @@
 package org.iglooproject.jpa.more.business.history.service;
 
 import com.google.common.annotations.VisibleForTesting;
-import com.google.common.base.Optional;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.util.Locale;
+import java.util.Optional;
 import org.iglooproject.commons.util.rendering.IRenderer;
 import org.iglooproject.jpa.business.generic.model.GenericEntity;
 import org.iglooproject.jpa.business.generic.model.GenericEntityReference;
@@ -71,8 +71,7 @@ public abstract class AbstractHistoryValueServiceImpl implements IHistoryValueSe
       T value, IRenderer<? super T> renderer, IHistoryValueProvider<H> supplier) {
     String label = renderer.render(value, propertyService.get(SpringPropertyIds.DEFAULT_LOCALE));
 
-    if (value instanceof GenericEntity) {
-      GenericEntity<?, ?> entity = (GenericEntity<?, ?>) value;
+    if (value instanceof GenericEntity<?, ?> entity) {
       if (entity.getId() instanceof Long) {
         @SuppressWarnings("unchecked")
         GenericEntityReference<Long, ?> reference =
@@ -166,6 +165,6 @@ public abstract class AbstractHistoryValueServiceImpl implements IHistoryValueSe
     }
 
     // Don't know
-    return Optional.absent();
+    return Optional.empty();
   }
 }

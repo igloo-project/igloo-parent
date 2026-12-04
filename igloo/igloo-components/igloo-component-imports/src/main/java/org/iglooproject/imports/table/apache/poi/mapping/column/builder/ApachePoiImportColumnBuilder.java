@@ -81,12 +81,10 @@ public class ApachePoiImportColumnBuilder
                   return null;
                 }
 
-                switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
-                  case NUMERIC:
-                    return cell.getNumericCellValue();
-                  default:
-                    return null;
-                }
+                return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
+                  case NUMERIC -> cell.getNumericCellValue();
+                  case _NONE, STRING, FORMULA, BLANK, BOOLEAN, ERROR -> null;
+                };
               });
     }
 
@@ -106,14 +104,11 @@ public class ApachePoiImportColumnBuilder
                   return null;
                 }
 
-                switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
-                  case NUMERIC:
-                    return formatIfNumeric.get().format(cell.getNumericCellValue());
-                  case STRING:
-                    return StringUtils.trimToNull(cell.getStringCellValue());
-                  default:
-                    return null;
-                }
+                return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
+                  case NUMERIC -> formatIfNumeric.get().format(cell.getNumericCellValue());
+                  case STRING -> StringUtils.trimToNull(cell.getStringCellValue());
+                  case _NONE, FORMULA, BLANK, BOOLEAN, ERROR -> null;
+                };
               });
     }
 
@@ -126,12 +121,10 @@ public class ApachePoiImportColumnBuilder
                   return null;
                 }
 
-                switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
-                  case STRING:
-                    return null;
-                  default:
-                    return cell.getDateCellValue();
-                }
+                return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
+                  case STRING -> null;
+                  case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR -> cell.getDateCellValue();
+                };
               });
     }
 
@@ -144,12 +137,11 @@ public class ApachePoiImportColumnBuilder
                   return null;
                 }
 
-                switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
-                  case STRING:
-                    return null;
-                  default:
-                    return cell.getLocalDateTimeCellValue().toLocalDate();
-                }
+                return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
+                  case STRING -> null;
+                  case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR ->
+                      cell.getLocalDateTimeCellValue().toLocalDate();
+                };
               });
     }
 
@@ -162,12 +154,11 @@ public class ApachePoiImportColumnBuilder
                   return null;
                 }
 
-                switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
-                  case STRING:
-                    return null;
-                  default:
-                    return cell.getLocalDateTimeCellValue();
-                }
+                return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
+                  case STRING -> null;
+                  case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR ->
+                      cell.getLocalDateTimeCellValue();
+                };
               });
     }
   }

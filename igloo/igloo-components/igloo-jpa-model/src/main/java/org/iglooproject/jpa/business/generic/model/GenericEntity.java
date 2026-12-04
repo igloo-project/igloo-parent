@@ -43,7 +43,7 @@ public abstract class GenericEntity<
         K extends Comparable<K> & Serializable, E extends GenericEntity<K, ?>>
     implements Serializable, Comparable<E>, IReferenceable<E>, IGenericEntityBindingInterface {
 
-  private static final long serialVersionUID = -3988499137919577054L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(GenericEntity.class);
 

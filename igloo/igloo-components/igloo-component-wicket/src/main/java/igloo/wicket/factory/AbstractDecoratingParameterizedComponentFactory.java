@@ -5,7 +5,7 @@ import org.apache.wicket.Component;
 public abstract class AbstractDecoratingParameterizedComponentFactory<C extends Component, P>
     implements IOneParameterComponentFactory<C, P> {
 
-  private static final long serialVersionUID = -6411443989774223672L;
+  private static final long serialVersionUID = 1L;
 
   private final IOneParameterComponentFactory<? extends C, ? super P> delegate;
 

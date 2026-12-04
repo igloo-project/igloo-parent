@@ -15,7 +15,7 @@ import org.iglooproject.spring.util.StringUtils;
 
 public class NotificationTarget implements Serializable {
 
-  private static final long serialVersionUID = -1021739893358432630L;
+  private static final long serialVersionUID = 1L;
 
   private final InternetAddress address;
 
@@ -74,10 +74,10 @@ public class NotificationTarget implements Serializable {
             new InternetAddress(idnEmail, fullName, charset != null ? charset.name() : null);
         internetAddress.validate();
         return internetAddress;
-      } catch (UnsupportedEncodingException e) {
+      } catch (UnsupportedEncodingException _) {
         throw new AddressException(
             String.format(
-                "Unable to parse the address %1$s <$2$s>: invalid encoding", fullName, idnEmail));
+                "Unable to parse the address %1$s <%2$s>: invalid encoding", fullName, idnEmail));
       }
     } catch (AddressException e) {
       throw new InvalidNotificationTargetException(

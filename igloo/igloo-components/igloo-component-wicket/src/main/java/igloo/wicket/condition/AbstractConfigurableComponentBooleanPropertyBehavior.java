@@ -9,7 +9,7 @@ public abstract class AbstractConfigurableComponentBooleanPropertyBehavior<
         T extends AbstractConfigurableComponentBooleanPropertyBehavior<T>>
     extends AbstractComponentBooleanPropertyBehavior implements IPlaceholderEnclosureBuilder<T> {
 
-  private static final long serialVersionUID = 5054905572454226562L;
+  private static final long serialVersionUID = 1L;
 
   public static enum Operator {
     WHEN_ALL_TRUE(BooleanOperator.AND),

@@ -7,7 +7,7 @@ import org.apache.wicket.model.IModel;
 
 public abstract class OddEvenListView<T> extends ListView<T> {
 
-  private static final long serialVersionUID = -7408299272975588957L;
+  private static final long serialVersionUID = 1L;
 
   public OddEvenListView(final String id, final IModel<? extends List<T>> model) {
     super(id, model);

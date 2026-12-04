@@ -18,7 +18,7 @@ import org.springframework.transaction.support.TransactionTemplate;
  */
 public class OpenEntityManagerWithNoTransactionTransactionTemplate extends TransactionTemplate {
 
-  private static final long serialVersionUID = 753594542926029239L;
+  private static final long serialVersionUID = 1L;
 
   private EntityManagerUtils entityManagerUtils;
 

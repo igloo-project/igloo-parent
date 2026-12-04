@@ -20,7 +20,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.NavigationMenuIte
 public class ChainedPageLinkGeneratorImpl extends AbstractChainedLinkGenerator<IPageLinkGenerator>
     implements IPageLinkGenerator {
 
-  private static final long serialVersionUID = -2475023459193693212L;
+  private static final long serialVersionUID = 1L;
 
   public ChainedPageLinkGeneratorImpl(Iterable<? extends IPageLinkGenerator> chain) {
     super(chain);

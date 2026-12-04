@@ -17,14 +17,14 @@ import org.iglooproject.jpa.hibernate.dialect.PredefinedIdSequenceGenerator;
  */
 public class MigratedFromOldApplicationSequenceGenerator extends PredefinedIdSequenceGenerator {
 
+  private static final long serialVersionUID = 1L;
+
   public static final String CLASS_NAME =
       "org.iglooproject.jpa.business.generic.model.migration.MigratedFromOldApplicationSequenceGenerator";
 
   @Override
   public Object generate(SharedSessionContractImplementor session, Object obj) {
-    if (obj instanceof IMigratedFromOldApplicationEntity) {
-      IMigratedFromOldApplicationEntity<?> migratedEntity =
-          (IMigratedFromOldApplicationEntity<?>) obj;
+    if (obj instanceof IMigratedFromOldApplicationEntity<?> migratedEntity) {
       Serializable oldApplicationId = migratedEntity.getPredefinedId();
       if (oldApplicationId != null) {
         migratedEntity.setMigrated(true);

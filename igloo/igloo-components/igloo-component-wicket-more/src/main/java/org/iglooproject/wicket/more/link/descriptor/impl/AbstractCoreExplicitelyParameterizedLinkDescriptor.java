@@ -17,7 +17,7 @@ import org.iglooproject.wicket.more.link.descriptor.parameter.validator.LinkPara
 public abstract class AbstractCoreExplicitelyParameterizedLinkDescriptor
     implements ILinkDescriptor {
 
-  private static final long serialVersionUID = 2474433766347554582L;
+  private static final long serialVersionUID = 1L;
 
   protected final LinkParametersMapping parametersMapping;
   protected final ILinkParameterValidator parametersValidator;

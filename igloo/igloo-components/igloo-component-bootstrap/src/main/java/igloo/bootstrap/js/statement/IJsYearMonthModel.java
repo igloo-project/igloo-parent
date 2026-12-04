@@ -4,7 +4,7 @@ import igloo.bootstrap.js.util.ImmutableStyle;
 import jakarta.annotation.Nullable;
 import java.io.Serializable;
 import java.time.YearMonth;
-import java.time.ZoneId;
+import java.util.Optional;
 import org.apache.wicket.model.IModel;
 import org.immutables.value.Value;
 
@@ -18,10 +18,9 @@ public interface IJsYearMonthModel extends IJsStatement, Serializable {
 
   @Override
   default String render() {
-    YearMonth value = value() != null ? value().getObject() : null;
-    return value != null
-        ? String.valueOf(
-            value.atDay(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli())
-        : "null";
+    return Optional.ofNullable(value())
+        .map(IModel::getObject)
+        .map(value -> String.valueOf(Util.epochMilli(value.atDay(1))))
+        .orElse("null");
   }
 }

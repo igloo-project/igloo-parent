@@ -11,7 +11,7 @@ import org.wicketstuff.wiquery.core.javascript.JsUtils;
 
 public class MaskBehavior extends JQueryAbstractBehavior {
 
-  private static final long serialVersionUID = 942354041972092047L;
+  private static final long serialVersionUID = 1L;
 
   private static final String MASK = "mask";
 

@@ -14,7 +14,7 @@ import org.iglooproject.wicket.more.markup.html.select2.GenericSelect2DropDownMu
 public class ReferenceDataDropDownMultipleChoice<T extends ReferenceData<? super T>>
     extends GenericSelect2DropDownMultipleChoice<T> {
 
-  private static final long serialVersionUID = -4170507171595192143L;
+  private static final long serialVersionUID = 1L;
 
   public <C extends Collection<T>> ReferenceDataDropDownMultipleChoice(
       String id,

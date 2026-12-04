@@ -18,7 +18,7 @@ import org.iglooproject.wicket.more.markup.html.sort.TableSortLink.CycleMode;
 public abstract class AbstractCoreColumn<T, S extends ISort<?>>
     implements IStyledColumn<T, S>, ICoreColumn<T, S> {
 
-  private static final long serialVersionUID = -8616599378805216510L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<?> headerLabelModel;
 

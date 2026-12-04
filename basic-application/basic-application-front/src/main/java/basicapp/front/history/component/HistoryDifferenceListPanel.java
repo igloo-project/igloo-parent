@@ -14,7 +14,7 @@ import org.iglooproject.wicket.more.model.GenericEntityModel;
 
 public class HistoryDifferenceListPanel extends GenericPanel<List<HistoryDifference>> {
 
-  private static final long serialVersionUID = 1188689543635870482L;
+  private static final long serialVersionUID = 1L;
 
   private final IHistoryComponentFactory historyComponentFactory;
 

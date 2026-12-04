@@ -8,7 +8,7 @@ import org.apache.wicket.model.IModel;
 
 public class AnnouncementMessagePanel extends GenericPanel<Announcement> {
 
-  private static final long serialVersionUID = 7392973418033689115L;
+  private static final long serialVersionUID = 1L;
 
   public AnnouncementMessagePanel(String id, IModel<Announcement> announcementModel) {
     super(id, announcementModel);

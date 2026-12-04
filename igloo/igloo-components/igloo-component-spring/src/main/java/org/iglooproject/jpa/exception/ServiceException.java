@@ -24,7 +24,7 @@ package org.iglooproject.jpa.exception;
  */
 public class ServiceException extends Exception {
 
-  private static final long serialVersionUID = -6854945379036729034L;
+  private static final long serialVersionUID = 1L;
 
   public ServiceException() {
     super();

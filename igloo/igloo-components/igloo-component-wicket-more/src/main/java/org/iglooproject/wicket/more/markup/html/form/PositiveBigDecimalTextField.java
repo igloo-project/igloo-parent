@@ -12,7 +12,7 @@ import org.apache.wicket.validation.IValidator;
 import org.apache.wicket.validation.validator.RangeValidator;
 
 public class PositiveBigDecimalTextField extends TextField<BigDecimal> {
-  private static final long serialVersionUID = 183668115931774497L;
+  private static final long serialVersionUID = 1L;
 
   private static final PositiveBigDecimalConverter DEFAULT_CONVERTER =
       new PositiveBigDecimalConverter();
@@ -55,7 +55,7 @@ public class PositiveBigDecimalTextField extends TextField<BigDecimal> {
   /** custom converter to disable grouping (thousand separator) in text fields */
   private static class PositiveBigDecimalConverter implements IConverter<BigDecimal> {
 
-    private static final long serialVersionUID = 5045582390770004920L;
+    private static final long serialVersionUID = 1L;
 
     private static final BigDecimalConverter WICKET_CONVERTER = new BigDecimalConverter();
 

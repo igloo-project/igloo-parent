@@ -4,7 +4,7 @@ import org.iglooproject.wicket.more.link.descriptor.LinkException;
 
 public class LinkParameterValidationException extends LinkException {
 
-  private static final long serialVersionUID = -3047552351766396232L;
+  private static final long serialVersionUID = 1L;
 
   public LinkParameterValidationException(String message) {
     super(message);

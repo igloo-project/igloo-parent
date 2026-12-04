@@ -11,7 +11,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbMarkupT
 
 public class HeadPageTitleBreadCrumbPanel extends GenericPanel<List<BreadCrumbElement>> {
 
-  private static final long serialVersionUID = 3662301038397441921L;
+  private static final long serialVersionUID = 1L;
 
   public HeadPageTitleBreadCrumbPanel(
       String id,
@@ -41,7 +41,7 @@ public class HeadPageTitleBreadCrumbPanel extends GenericPanel<List<BreadCrumbEl
 
   private static class DividerReversedIfNecessaryModel implements IModel<String> {
 
-    private static final long serialVersionUID = 4497702163006031509L;
+    private static final long serialVersionUID = 1L;
 
     private final IModel<String> dividerModel;
     private final IModel<String> dividerReversedModel;
@@ -72,7 +72,7 @@ public class HeadPageTitleBreadCrumbPanel extends GenericPanel<List<BreadCrumbEl
 
   private static class HtmlHeadPageTitleElementsModel implements IModel<List<BreadCrumbElement>> {
 
-    private static final long serialVersionUID = -1809848796763995233L;
+    private static final long serialVersionUID = 1L;
 
     private final IModel<List<BreadCrumbElement>> prependedElementsModel;
     private final IModel<List<BreadCrumbElement>> headPageTitleElementsModel;

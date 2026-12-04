@@ -18,7 +18,7 @@ public abstract class MigratedFromOldApplicationGenericEntity<
         K extends Serializable & Comparable<K>, E extends PredefinedIdGenericEntity<K, E>>
     extends PredefinedIdGenericEntity<K, E> implements IMigratedFromOldApplicationEntity<K> {
 
-  private static final long serialVersionUID = 2034570162020079499L;
+  private static final long serialVersionUID = 1L;
 
   @Column(nullable = false)
   private boolean migrated = false;

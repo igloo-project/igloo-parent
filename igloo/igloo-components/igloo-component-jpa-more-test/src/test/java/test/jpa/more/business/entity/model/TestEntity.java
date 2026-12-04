@@ -15,7 +15,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 @Entity
 @Indexed
 public class TestEntity extends GenericEntity<Long, TestEntity> {
-  private static final long serialVersionUID = 3827488123984866455L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

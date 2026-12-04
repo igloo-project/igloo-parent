@@ -11,7 +11,7 @@ import org.apache.wicket.validation.ValidationError;
 
 public class ConditionalRequiredFormModelValidator implements IFormModelValidator {
 
-  private static final long serialVersionUID = 8629253911243139638L;
+  private static final long serialVersionUID = 1L;
 
   private final Condition condition;
 

@@ -25,7 +25,7 @@ import org.apache.wicket.model.Model;
  */
 public class SessionThreadSafeModel<T extends Serializable> implements IModel<T> {
 
-  private static final long serialVersionUID = 4954375223101982404L;
+  private static final long serialVersionUID = 1L;
 
   private final AtomicReference<T> objectReference = new AtomicReference<>();
 

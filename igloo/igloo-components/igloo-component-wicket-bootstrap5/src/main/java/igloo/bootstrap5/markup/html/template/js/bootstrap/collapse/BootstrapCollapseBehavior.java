@@ -13,7 +13,7 @@ import org.iglooproject.spring.util.StringUtils;
 
 public class BootstrapCollapseBehavior extends Behavior {
 
-  private static final long serialVersionUID = -3585588282665433689L;
+  private static final long serialVersionUID = 1L;
 
   private final Component target;
 

@@ -9,7 +9,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 
 public class BootstrapDropdownBehavior extends Behavior {
 
-  private static final long serialVersionUID = 468977788703981632L;
+  private static final long serialVersionUID = 1L;
 
   private static final String BOOTSTRAP_DROPDOWN = "dropdown";
 

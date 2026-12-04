@@ -2,14 +2,12 @@ package igloo.vuedatepicker.component;
 
 import igloo.bootstrap.jsmodel.JsHelpers;
 import igloo.vuedatepicker.behavior.JsVueDatePicker.Builder;
-import igloo.wicket.model.Detachables;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Stream;
 import org.apache.commons.lang3.function.Failable;
 import org.apache.wicket.model.IModel;
-import org.apache.wicket.model.Model;
 import org.apache.wicket.util.convert.ConversionException;
 import org.danekja.java.util.function.serializable.SerializableConsumer;
 import org.iglooproject.spring.util.StringUtils;
@@ -22,7 +20,7 @@ public class LocalDateRangePickerVueField
 
   public LocalDateRangePickerVueField(
       String id, IModel<LocalDate> dateMinModel, IModel<LocalDate> dateMaxModel) {
-    this(id, dateMinModel, dateMaxModel, builder -> {});
+    this(id, dateMinModel, dateMaxModel, _ -> {});
   }
 
   public LocalDateRangePickerVueField(
@@ -30,34 +28,7 @@ public class LocalDateRangePickerVueField
       IModel<LocalDate> dateMinModel,
       IModel<LocalDate> dateMaxModel,
       SerializableConsumer<Builder> jsVueDatePickerConsumer) {
-    super(
-        id,
-        new Model<>() {
-          private static final long serialVersionUID = 1L;
-
-          @Override
-          public Pair<LocalDate, LocalDate> getObject() {
-            LocalDate dateMin = dateMinModel.getObject();
-            LocalDate dateMax = dateMaxModel.getObject();
-            return (dateMin != null && dateMax != null) ? Pair.with(dateMin, dateMax) : null;
-          }
-
-          @Override
-          public void setObject(Pair<LocalDate, LocalDate> object) {
-            if (object == null) {
-              return;
-            }
-            dateMinModel.setObject(object.getValue0());
-            dateMaxModel.setObject(object.getValue1());
-          }
-
-          @Override
-          public void detach() {
-            super.detach();
-            Detachables.detach(dateMinModel, dateMaxModel);
-          }
-        },
-        jsVueDatePickerConsumer);
+    super(id, new RangeModel<>(dateMinModel, dateMaxModel), jsVueDatePickerConsumer);
   }
 
   @Override
@@ -79,11 +50,8 @@ public class LocalDateRangePickerVueField
       }
 
       return Pair.fromCollection(dates);
-    } catch (DateTimeException e) {
-      throw new ConversionException("Cannot parse '" + value)
-          .setResourceKey("conversion.error.localDate.range")
-          .setSourceValue(value)
-          .setLocale(getLocale());
+    } catch (DateTimeException _) {
+      throw newConversionException(value[0], "conversion.error.localDate.range");
     }
   }
 

@@ -22,7 +22,7 @@ import org.wicketstuff.select2.Response;
 public class UserAjaxDropDownMultipleChoice<C extends Collection<User>>
     extends GenericSelect2AjaxDropDownMultipleChoice<User> {
 
-  private static final long serialVersionUID = 7076114890845943476L;
+  private static final long serialVersionUID = 1L;
 
   public UserAjaxDropDownMultipleChoice(
       String id, IModel<C> model, SerializableSupplier2<? extends C> collectionSupplier) {

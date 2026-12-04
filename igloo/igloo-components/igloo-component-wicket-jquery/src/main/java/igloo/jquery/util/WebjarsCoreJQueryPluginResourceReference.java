@@ -9,7 +9,7 @@ import java.util.Locale;
 public class WebjarsCoreJQueryPluginResourceReference
     extends AbstractCoreJQueryPluginResourceReference implements IWebjarsResourceReference {
 
-  private static final long serialVersionUID = 919512467032103146L;
+  private static final long serialVersionUID = 1L;
 
   private final String originalName;
 

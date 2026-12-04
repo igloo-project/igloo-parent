@@ -6,7 +6,7 @@ import org.apache.wicket.model.StringResourceModel;
 
 public class JavascriptEventConfirmationBehavior extends AttributeModifier {
 
-  private static final long serialVersionUID = 3850346788108610792L;
+  private static final long serialVersionUID = 1L;
 
   public JavascriptEventConfirmationBehavior(ResourceModel detailedMessage) {
     super(

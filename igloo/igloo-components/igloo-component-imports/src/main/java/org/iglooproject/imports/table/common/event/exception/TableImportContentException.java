@@ -4,7 +4,7 @@ import org.iglooproject.imports.table.common.location.TableImportLocation;
 
 public class TableImportContentException extends TableImportException {
 
-  private static final long serialVersionUID = 2545352534086805755L;
+  private static final long serialVersionUID = 1L;
 
   public TableImportContentException(String message, TableImportLocation location) {
     super(message, location);

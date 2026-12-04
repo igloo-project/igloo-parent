@@ -20,7 +20,7 @@ package org.iglooproject.wicket.more.markup.html.link;
 import org.apache.wicket.markup.html.link.Link;
 
 public class InvisibleLink<T> extends Link<T> {
-  private static final long serialVersionUID = -231285069794920337L;
+  private static final long serialVersionUID = 1L;
 
   public InvisibleLink(String id) {
     super(id);

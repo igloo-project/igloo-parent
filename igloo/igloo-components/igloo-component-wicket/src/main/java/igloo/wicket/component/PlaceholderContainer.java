@@ -8,7 +8,7 @@ import igloo.wicket.condition.ComponentBooleanPropertyBehavior;
 public class PlaceholderContainer
     extends AbstractConfigurableComponentBooleanPropertyContainer<PlaceholderContainer> {
 
-  private static final long serialVersionUID = 1664956501257659431L;
+  private static final long serialVersionUID = 1L;
 
   public PlaceholderContainer(String id) {
     this(id, ComponentBooleanProperty.VISIBLE);

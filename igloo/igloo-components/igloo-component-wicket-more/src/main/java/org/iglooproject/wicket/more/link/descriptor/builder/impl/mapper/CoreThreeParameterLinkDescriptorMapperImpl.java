@@ -9,7 +9,7 @@ import org.javatuples.Triplet;
 public class CoreThreeParameterLinkDescriptorMapperImpl<TLinkDescriptor, TParam1, TParam2, TParam3>
     extends AbstractThreeParameterLinkDescriptorMapper<TLinkDescriptor, TParam1, TParam2, TParam3>
     implements IThreeParameterLinkDescriptorMapper<TLinkDescriptor, TParam1, TParam2, TParam3> {
-  private static final long serialVersionUID = -4881770003726056213L;
+  private static final long serialVersionUID = 1L;
 
   private final IBuilderMapperLinkDescriptorFactory<TLinkDescriptor> factory;
 

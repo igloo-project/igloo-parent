@@ -13,7 +13,7 @@ import org.iglooproject.wicket.more.model.WorkingCopyCollectionModel;
 
 public class BindableCollectionModel<T, C extends Collection<T>> extends BindableModel<C>
     implements IBindableCollectionModel<T, C> {
-  private static final long serialVersionUID = 507773585338822489L;
+  private static final long serialVersionUID = 1L;
 
   private final IItemModelAwareCollectionModel<T, C, IBindableModel<T>> mainModel;
 

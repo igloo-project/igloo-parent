@@ -23,7 +23,7 @@ import org.hibernate.search.mapper.pojo.mapping.definition.annotation.Indexed;
 @Table(uniqueConstraints = {@UniqueConstraint(columnNames = {"label_fr", "postalcode"})})
 public class City extends ReferenceData<City> {
 
-  private static final long serialVersionUID = -5714475132350205234L;
+  private static final long serialVersionUID = 1L;
 
   public static final String POSTAL_CODE = "postalCode";
 

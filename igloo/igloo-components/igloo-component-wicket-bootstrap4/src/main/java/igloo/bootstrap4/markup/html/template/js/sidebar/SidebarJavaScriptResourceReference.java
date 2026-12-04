@@ -5,7 +5,7 @@ import igloo.jquery.util.AbstractCoreJQueryPluginResourceReference;
 public final class SidebarJavaScriptResourceReference
     extends AbstractCoreJQueryPluginResourceReference {
 
-  private static final long serialVersionUID = 4245186847401300556L;
+  private static final long serialVersionUID = 1L;
 
   private static final SidebarJavaScriptResourceReference INSTANCE =
       new SidebarJavaScriptResourceReference();

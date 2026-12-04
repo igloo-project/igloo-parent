@@ -6,11 +6,11 @@ import org.apache.wicket.behavior.Behavior;
 /** Type-safe enum pattern. */
 public class BreadCrumbMarkupTagRenderingBehavior extends Behavior {
 
-  private static final long serialVersionUID = 3956060849411223519L;
+  private static final long serialVersionUID = 1L;
 
   public static final BreadCrumbMarkupTagRenderingBehavior HTML_HEAD =
       new BreadCrumbMarkupTagRenderingBehavior() {
-        private static final long serialVersionUID = -4178004922336641567L;
+        private static final long serialVersionUID = 1L;
 
         @Override
         public void beforeRender(Component component) {
@@ -20,7 +20,7 @@ public class BreadCrumbMarkupTagRenderingBehavior extends Behavior {
 
   public static final BreadCrumbMarkupTagRenderingBehavior HTML_BODY =
       new BreadCrumbMarkupTagRenderingBehavior() {
-        private static final long serialVersionUID = 7310978949663064632L;
+        private static final long serialVersionUID = 1L;
 
         // No specific behavior
       };

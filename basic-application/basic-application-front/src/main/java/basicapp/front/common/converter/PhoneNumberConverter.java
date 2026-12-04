@@ -11,7 +11,7 @@ import org.springframework.util.StringUtils;
 
 public final class PhoneNumberConverter extends AbstractConverter<PhoneNumber> {
 
-  private static final long serialVersionUID = 7575610087030468757L;
+  private static final long serialVersionUID = 1L;
 
   private static final PhoneNumberConverter INSTANCE = new PhoneNumberConverter();
 

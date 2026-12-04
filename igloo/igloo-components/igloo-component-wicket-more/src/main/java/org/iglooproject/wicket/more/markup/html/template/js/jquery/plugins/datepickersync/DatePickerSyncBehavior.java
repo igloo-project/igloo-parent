@@ -11,7 +11,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 
 public class DatePickerSyncBehavior extends Behavior {
 
-  private static final long serialVersionUID = 1692504341556931151L;
+  private static final long serialVersionUID = 1L;
 
   private String selector;
 

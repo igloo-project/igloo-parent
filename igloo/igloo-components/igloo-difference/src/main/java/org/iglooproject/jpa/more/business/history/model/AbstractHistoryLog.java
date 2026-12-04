@@ -35,7 +35,7 @@ public abstract class AbstractHistoryLog<
         HD extends AbstractHistoryDifference<HD, HL>>
     extends AbstractHistoryElement<HL, HL> {
 
-  private static final long serialVersionUID = -1146280203615151992L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

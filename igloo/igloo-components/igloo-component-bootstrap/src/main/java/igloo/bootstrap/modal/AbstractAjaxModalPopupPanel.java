@@ -11,7 +11,7 @@ import org.apache.wicket.util.visit.IVisitor;
 public abstract class AbstractAjaxModalPopupPanel<O> extends AbstractModalPopupPanel<O>
     implements IAjaxModalPopupPanel {
 
-  private static final long serialVersionUID = 2483564542384270295L;
+  private static final long serialVersionUID = 1L;
 
   private final boolean resetInputOnShow;
 
@@ -57,14 +57,7 @@ public abstract class AbstractAjaxModalPopupPanel<O> extends AbstractModalPopupP
     target.add(getContainer());
     onShow(target);
     if (resetInputOnShow) {
-      visitChildren(
-          Form.class,
-          new IVisitor<Form<?>, Void>() {
-            @Override
-            public void component(Form<?> component, IVisit<Void> visit) {
-              component.clearInput();
-            }
-          });
+      visitChildren(Form.class, (IVisitor<Form<?>, Void>) (component, _) -> component.clearInput());
     }
     visitChildren(IAjaxModalShowListener.class, new OnShowVisitor<>(target));
     FeedbackUtils.refreshFeedback(target, getPage());

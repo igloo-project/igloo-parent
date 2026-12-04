@@ -6,7 +6,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 public class TableImportLocation implements Serializable {
-  private static final long serialVersionUID = 6866449558201453287L;
+  private static final long serialVersionUID = 1L;
 
   private final String fileName;
   private final String tableName;
@@ -50,10 +50,9 @@ public class TableImportLocation implements Serializable {
     if (obj == this) {
       return true;
     }
-    if (!(obj instanceof TableImportLocation)) {
+    if (!(obj instanceof TableImportLocation other)) {
       return false;
     }
-    TableImportLocation other = (TableImportLocation) obj;
     return new EqualsBuilder()
         .append(fileName, other.fileName)
         .append(tableName, other.tableName)

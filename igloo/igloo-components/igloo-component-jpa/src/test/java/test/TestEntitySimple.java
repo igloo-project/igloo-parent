@@ -4,7 +4,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 
 public class TestEntitySimple extends GenericEntity<Long, TestEntitySimple> {
 
-  private static final long serialVersionUID = 5968050124765460930L;
+  private static final long serialVersionUID = 1L;
 
   public TestEntitySimple() {}
 

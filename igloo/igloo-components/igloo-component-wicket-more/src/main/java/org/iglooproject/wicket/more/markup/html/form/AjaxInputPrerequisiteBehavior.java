@@ -15,7 +15,7 @@ import org.apache.wicket.util.lang.Args;
  */
 public class AjaxInputPrerequisiteBehavior<T> extends AbstractAjaxInputPrerequisiteBehavior<T> {
 
-  private static final long serialVersionUID = 3907107358503401628L;
+  private static final long serialVersionUID = 1L;
 
   private final ComponentBooleanProperty property;
 

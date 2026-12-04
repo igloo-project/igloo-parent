@@ -8,7 +8,7 @@ import org.apache.wicket.model.LoadableDetachableModel;
 
 public class InstantToDateModel extends LoadableDetachableModel<Date> {
 
-  private static final long serialVersionUID = 8339399181360049837L;
+  private static final long serialVersionUID = 1L;
 
   @Nonnull private final IModel<Instant> fromModel;
 

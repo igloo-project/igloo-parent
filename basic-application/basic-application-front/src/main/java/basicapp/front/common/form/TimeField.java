@@ -14,7 +14,7 @@ import org.iglooproject.wicket.more.util.convert.converters.PatternDateConverter
 
 public class TimeField extends TextField<LocalTime> {
 
-  private static final long serialVersionUID = 6545624080685881341L;
+  private static final long serialVersionUID = 1L;
 
   private final IDatePattern datePattern;
 

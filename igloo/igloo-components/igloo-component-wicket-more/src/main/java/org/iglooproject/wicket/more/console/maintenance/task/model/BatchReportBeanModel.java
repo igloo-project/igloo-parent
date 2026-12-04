@@ -15,7 +15,7 @@ import tools.jackson.databind.ObjectMapper;
 
 public class BatchReportBeanModel<B extends BatchReportBean> extends LoadableDetachableModel<B> {
 
-  private static final long serialVersionUID = 1226667856014694255L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(BatchReportBeanModel.class);
 

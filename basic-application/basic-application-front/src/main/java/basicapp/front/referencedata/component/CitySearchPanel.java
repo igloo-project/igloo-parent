@@ -21,7 +21,7 @@ import org.wicketstuff.wiquery.core.events.StateEvent;
 
 public class CitySearchPanel extends Panel {
 
-  private static final long serialVersionUID = -2395663840251286432L;
+  private static final long serialVersionUID = 1L;
 
   public CitySearchPanel(
       String id, CityDataProvider dataProvider, DecoratedCoreDataTablePanel<City, CitySort> table) {

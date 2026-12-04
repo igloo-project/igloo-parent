@@ -27,7 +27,7 @@ import org.apache.wicket.validation.ValidationError;
  */
 public class FileUploadSizeValidator implements IValidator<List<FileUpload>> {
 
-  private static final long serialVersionUID = 3922765020138195477L;
+  private static final long serialVersionUID = 1L;
 
   protected final Bytes maximum;
 

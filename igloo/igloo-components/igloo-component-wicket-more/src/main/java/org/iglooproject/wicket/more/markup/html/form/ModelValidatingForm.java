@@ -11,7 +11,7 @@ import org.iglooproject.wicket.more.markup.html.form.validation.IFormModelValida
 
 public class ModelValidatingForm<E> extends Form<E> {
 
-  private static final long serialVersionUID = 214102105248521648L;
+  private static final long serialVersionUID = 1L;
 
   private final List<IFormModelValidator> formModelValidators = Lists.newArrayList();
 

@@ -36,7 +36,7 @@ import org.slf4j.LoggerFactory;
 public class CorePageLinkDescriptorImpl extends AbstractCoreExplicitelyParameterizedLinkDescriptor
     implements IPageLinkDescriptor {
 
-  private static final long serialVersionUID = -9139677593653180236L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger EXTRACTOR_INTERFACE_LOGGER =
       LoggerFactory.getLogger(IPageLinkParametersExtractor.class);

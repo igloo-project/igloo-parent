@@ -23,7 +23,7 @@ public class ReferenceDataAjaxDropDownMultipleChoice<
         T extends ReferenceData<? super T>, C extends Collection<T>>
     extends GenericSelect2AjaxDropDownMultipleChoice<T> {
 
-  private static final long serialVersionUID = 8228499285903000586L;
+  private static final long serialVersionUID = 1L;
 
   public ReferenceDataAjaxDropDownMultipleChoice(
       String id,

@@ -15,7 +15,7 @@ import org.javatuples.Tuple;
 public class LinkParameterMappingEntryBuilder<TTuple extends Tuple>
     implements IDetachableFactory<
         TTuple, Pair<ILinkParameterMappingEntry, Collection<ILinkParameterValidator>>> {
-  private static final long serialVersionUID = -2030460237589017596L;
+  private static final long serialVersionUID = 1L;
 
   private final ILinkParameterMappingEntryFactory<TTuple> factory;
 

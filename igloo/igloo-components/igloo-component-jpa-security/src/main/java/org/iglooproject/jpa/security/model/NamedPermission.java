@@ -6,7 +6,7 @@ import org.springframework.security.acls.model.Permission;
 
 public class NamedPermission implements Permission {
 
-  private static final long serialVersionUID = 4702776652617722298L;
+  private static final long serialVersionUID = 1L;
 
   public static final NamedPermission READ = new NamedPermission(CorePermissionConstants.READ);
   public static final NamedPermission WRITE = new NamedPermission(CorePermissionConstants.WRITE);
@@ -48,8 +48,7 @@ public class NamedPermission implements Permission {
     if (object == this) {
       return true;
     }
-    if (object instanceof NamedPermission) {
-      NamedPermission permission = (NamedPermission) object;
+    if (object instanceof NamedPermission permission) {
       return new EqualsBuilder().append(name, permission.getName()).build();
     }
     return false;

@@ -34,7 +34,7 @@ import org.apache.wicket.model.IModel;
  * @since 2.0
  */
 public class CountLabel extends Label {
-  private static final long serialVersionUID = -889821092752173878L;
+  private static final long serialVersionUID = 1L;
 
   private boolean hideIfZeroOrNull = false;
 

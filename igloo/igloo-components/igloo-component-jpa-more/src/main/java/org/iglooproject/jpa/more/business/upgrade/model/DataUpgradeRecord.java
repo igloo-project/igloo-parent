@@ -14,7 +14,7 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 @Bindable
 public class DataUpgradeRecord extends GenericEntity<Long, DataUpgradeRecord> {
 
-  private static final long serialVersionUID = 6430150414026715207L;
+  private static final long serialVersionUID = 1L;
 
   @Id @GeneratedValue private Long id;
 

@@ -14,7 +14,7 @@ import org.iglooproject.functional.Predicates2;
 
 public class CacheDataProvider<T> implements IDataProvider<T>, IBindableDataProvider {
 
-  private static final long serialVersionUID = 6701302381473177093L;
+  private static final long serialVersionUID = 1L;
 
   private boolean cached = false;
   private boolean cachedSize = false;

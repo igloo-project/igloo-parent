@@ -30,7 +30,7 @@ import org.javatuples.Triplet;
 abstract class GTable<R, C, V, T extends Table<R, C, V>>
     extends AbstractGroupExpression<Triplet<R, C, V>, T> {
 
-  private static final long serialVersionUID = 7106389414200843920L;
+  private static final long serialVersionUID = 1L;
 
   public GTable(QTriplet<R, C, V> qtriplet) {
     super(Table.class, qtriplet);
@@ -39,7 +39,7 @@ abstract class GTable<R, C, V, T extends Table<R, C, V>>
   protected abstract T createTable();
 
   public static <R, C, V> GTable<R, C, V, Table<R, C, V>> createLinked(QTriplet<R, C, V> expr) {
-    return new GTable<R, C, V, Table<R, C, V>>(expr) {
+    return new GTable<>(expr) {
       private static final long serialVersionUID = 1L;
 
       @Override
@@ -52,7 +52,7 @@ abstract class GTable<R, C, V, T extends Table<R, C, V>>
   @SuppressWarnings("rawtypes")
   public static <R extends Comparable, C extends Comparable, V>
       GTable<R, C, V, RowSortedTable<R, C, V>> createSorted(QTriplet<R, C, V> expr) {
-    return new GTable<R, C, V, RowSortedTable<R, C, V>>(expr) {
+    return new GTable<>(expr) {
       private static final long serialVersionUID = 1L;
 
       @Override
@@ -66,7 +66,7 @@ abstract class GTable<R, C, V, T extends Table<R, C, V>>
       QTriplet<R, C, V> expr,
       final Comparator<? super R> rowComparator,
       final Comparator<? super C> columnComparator) {
-    return new GTable<R, C, V, RowSortedTable<R, C, V>>(expr) {
+    return new GTable<>(expr) {
       private static final long serialVersionUID = 1L;
 
       @Override
@@ -78,7 +78,7 @@ abstract class GTable<R, C, V, T extends Table<R, C, V>>
 
   @Override
   public GroupCollector<Triplet<R, C, V>, T> createGroupCollector() {
-    return new GroupCollector<Triplet<R, C, V>, T>() {
+    return new GroupCollector<>() {
 
       private final T table = createTable();
 
@@ -97,7 +97,7 @@ abstract class GTable<R, C, V, T extends Table<R, C, V>>
   static class Mixin<R, C, V, R2, C2, V2, T extends Table<? super R2, ? super C2, ? super V2>>
       extends AbstractGroupExpression<Triplet<R, C, V>, T> {
 
-    private static final long serialVersionUID = 1939989270493531116L;
+    private static final long serialVersionUID = 1L;
 
     private class GroupCollectorImpl implements GroupCollector<Triplet<R, C, V>, T> {
 

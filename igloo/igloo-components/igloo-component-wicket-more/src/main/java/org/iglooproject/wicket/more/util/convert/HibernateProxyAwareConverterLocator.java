@@ -7,7 +7,7 @@ import org.hibernate.proxy.HibernateProxy;
 /** Allows to get converters even for hibernate-proxyfied objects. */
 public class HibernateProxyAwareConverterLocator implements IConverterLocator {
 
-  private static final long serialVersionUID = -8086786353007241785L;
+  private static final long serialVersionUID = 1L;
 
   private final IConverterLocator delegate;
 

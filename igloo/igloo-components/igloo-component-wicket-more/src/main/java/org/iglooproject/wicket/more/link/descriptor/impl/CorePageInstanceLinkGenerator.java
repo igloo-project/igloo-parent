@@ -28,7 +28,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.NavigationMenuIte
 
 public class CorePageInstanceLinkGenerator implements IPageLinkGenerator {
 
-  private static final long serialVersionUID = -1568375367568280290L;
+  private static final long serialVersionUID = 1L;
 
   private static final String ANCHOR_ROOT = "#";
 

@@ -13,7 +13,7 @@ import org.wicketstuff.wiquery.core.javascript.JsUtils;
 
 public class ConditionalInputBehavior extends JQueryAbstractBehavior {
 
-  private static final long serialVersionUID = 4865316523856192642L;
+  private static final long serialVersionUID = 1L;
 
   private static final String CONDITIONAL_INPUT = "conditionalInput";
 

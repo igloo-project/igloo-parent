@@ -6,11 +6,11 @@ import org.iglooproject.jpa.business.generic.model.GenericEntity;
 
 public final class GenericEntityIdStringRenderer extends Renderer<GenericEntity<?, ?>> {
 
-  private static final long serialVersionUID = 7873816954526901214L;
+  private static final long serialVersionUID = 1L;
 
   private static final GenericEntityIdStringRenderer INSTANCE = new GenericEntityIdStringRenderer();
 
-  public static final GenericEntityIdStringRenderer get() {
+  public static GenericEntityIdStringRenderer get() {
     return INSTANCE;
   }
 

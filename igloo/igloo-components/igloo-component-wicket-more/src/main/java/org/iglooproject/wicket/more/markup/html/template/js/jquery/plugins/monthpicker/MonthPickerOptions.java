@@ -6,7 +6,7 @@ import org.wicketstuff.wiquery.ui.datepicker.DateOption;
 
 public class MonthPickerOptions extends Options {
 
-  private static final long serialVersionUID = -4014430609919317916L;
+  private static final long serialVersionUID = 1L;
 
   public MonthPickerOptions(Component owner) {
     super(owner);

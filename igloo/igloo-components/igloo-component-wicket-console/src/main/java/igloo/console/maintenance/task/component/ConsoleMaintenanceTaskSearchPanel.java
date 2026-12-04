@@ -14,7 +14,7 @@ import org.iglooproject.wicket.more.markup.html.form.LabelPlaceholderBehavior;
 
 public class ConsoleMaintenanceTaskSearchPanel extends Panel {
 
-  private static final long serialVersionUID = -3803340118726908397L;
+  private static final long serialVersionUID = 1L;
 
   public ConsoleMaintenanceTaskSearchPanel(
       String id, IPageable pageable, IModel<QueuedTaskHolderSearchQueryData> dataModel) {
@@ -23,7 +23,7 @@ public class ConsoleMaintenanceTaskSearchPanel extends Panel {
     add(
         new PageableSearchForm<>("form", pageable)
             .add(
-                new TextField<String>(
+                new TextField<>(
                         "name",
                         BindingModel.of(
                             dataModel,

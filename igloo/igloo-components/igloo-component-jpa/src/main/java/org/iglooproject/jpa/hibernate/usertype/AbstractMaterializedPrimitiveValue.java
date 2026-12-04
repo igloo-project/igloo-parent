@@ -15,7 +15,7 @@ public abstract class AbstractMaterializedPrimitiveValue<
         P extends Comparable<P>, T extends AbstractMaterializedPrimitiveValue<P, T>>
     implements Serializable, Comparable<T> {
 
-  private static final long serialVersionUID = 1388663091843463782L;
+  private static final long serialVersionUID = 1L;
 
   public static <P extends Comparable<P>>
       SerializableFunction2<AbstractMaterializedPrimitiveValue<P, ?>, P> materializedToPrimitive() {

@@ -30,7 +30,7 @@ public abstract class AbstractReferenceDataSimpleListPanel<
         P extends SearchQueryDataProvider<T, S, D, ? extends IHibernateSearchSearchQuery<T, S, D>>>
     extends Panel {
 
-  private static final long serialVersionUID = 1627338075517085315L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean protected IPropertyService propertyService;
 

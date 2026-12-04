@@ -7,7 +7,7 @@ import org.wicketstuff.select2.Response;
 
 public abstract class ChoiceProvider<T> extends org.wicketstuff.select2.ChoiceProvider<T> {
 
-  private static final long serialVersionUID = 269566747046800197L;
+  private static final long serialVersionUID = 1L;
 
   private static final int PAGE_SIZE = 10;
 

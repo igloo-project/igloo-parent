@@ -4,7 +4,7 @@ import org.iglooproject.imports.table.common.location.TableImportLocation;
 
 public class TableImportHeaderLabelMappingException extends TableImportMappingException {
 
-  private static final long serialVersionUID = -9130255186999010404L;
+  private static final long serialVersionUID = 1L;
 
   private final String expectedHeaderLabel;
 

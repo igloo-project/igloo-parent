@@ -12,7 +12,7 @@ import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbMarkupT
 
 public class BreadCrumbListView extends ListView<BreadCrumbElement> {
 
-  private static final long serialVersionUID = -6354654324654295238L;
+  private static final long serialVersionUID = 1L;
 
   private final BreadCrumbMarkupTagRenderingBehavior renderingBehavior;
 

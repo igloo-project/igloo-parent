@@ -9,7 +9,7 @@ import org.iglooproject.commons.util.time.IDateTimePattern;
 public class LocalTimeConverter
     extends org.apache.wicket.util.convert.converter.LocalTimeConverter {
 
-  private static final long serialVersionUID = -7041118942951785903L;
+  private static final long serialVersionUID = 1L;
 
   private static final LocalTimeConverter INSTANCE = new LocalTimeConverter(DateTimePattern.TIME);
 

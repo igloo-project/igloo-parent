@@ -18,7 +18,7 @@ import org.iglooproject.functional.SerializableFunction2;
 public class ReadOnlyMapModel<K, V, M extends Map<K, V>>
     implements IMapModel<K, V, M>, IComponentAssignedModel<M> {
 
-  private static final long serialVersionUID = -6272545665317639093L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<? extends M> readModel;
 
@@ -115,7 +115,7 @@ public class ReadOnlyMapModel<K, V, M extends Map<K, V>>
       if (map == null) {
         return ImmutableSet.<IModel<V>>of();
       } else {
-        return Streams.stream(keyModelIterable()).map(input -> valueModel(input))::iterator;
+        return Streams.stream(keyModelIterable()).map(ReadOnlyMapModel.this::valueModel)::iterator;
       }
     }
   }
@@ -166,7 +166,7 @@ public class ReadOnlyMapModel<K, V, M extends Map<K, V>>
   }
 
   private class WrapModel extends ReadOnlyMapModel<K, V, M> implements IWrapModel<M> {
-    private static final long serialVersionUID = 7996314523359141428L;
+    private static final long serialVersionUID = 1L;
 
     protected WrapModel(Component component) {
       super(Models.wrap(readModel, component), keyModelFactory);

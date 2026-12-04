@@ -11,7 +11,7 @@ import org.apache.wicket.model.IModel;
 
 public class EnvironmentPanel extends GenericPanel<Environment> {
 
-  private static final long serialVersionUID = -916735857360352450L;
+  private static final long serialVersionUID = 1L;
 
   private static final List<Environment> VISIBLE_ALERTS =
       List.of(

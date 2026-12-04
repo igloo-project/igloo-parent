@@ -10,7 +10,7 @@ import org.wicketstuff.select2.Select2Behavior;
 
 public class LabelPlaceholderBehavior extends Behavior {
 
-  private static final long serialVersionUID = 7392345869664046823L;
+  private static final long serialVersionUID = 1L;
 
   private static final String PLACEHOLDER_ATTRIBUTE = "placeholder";
   private static final String DATA_PLACEHOLDER_ATTRIBUTE = "data-placeholder";
@@ -31,17 +31,16 @@ public class LabelPlaceholderBehavior extends Behavior {
   }
 
   private static class LabelPlaceholderModel extends ComponentModel<String> {
-    private static final long serialVersionUID = 8627941143273996086L;
+    private static final long serialVersionUID = 1L;
 
     @Override
     protected String getObject(Component component) {
-      if (!(component instanceof FormComponent)) {
+      if (!(component instanceof FormComponent<?> formComponent)) {
         throw new IllegalStateException(
             "Behavior "
                 + getClass().getName()
                 + " can only be added to an instance of a FormComponent");
       }
-      FormComponent<?> formComponent = (FormComponent<?>) component;
       IModel<String> labelModel = formComponent.getLabel();
       return labelModel == null ? null : labelModel.getObject();
     }

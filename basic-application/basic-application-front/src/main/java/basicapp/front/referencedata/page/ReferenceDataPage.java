@@ -15,7 +15,7 @@ import org.iglooproject.wicket.more.link.descriptor.builder.LinkDescriptorBuilde
 
 public class ReferenceDataPage extends ReferenceDataTemplate {
 
-  private static final long serialVersionUID = -4381694964311714573L;
+  private static final long serialVersionUID = 1L;
 
   public static final IPageLinkDescriptor linkDescriptor() {
     return LinkDescriptorBuilder.start()

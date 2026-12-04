@@ -6,7 +6,7 @@ import org.apache.wicket.model.ResourceModel;
 
 public class DefaultPlaceholderPanel extends PlaceholderContainer {
 
-  private static final long serialVersionUID = 4513913046135693892L;
+  private static final long serialVersionUID = 1L;
 
   public DefaultPlaceholderPanel(String id) {
     super(id);

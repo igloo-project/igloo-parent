@@ -27,7 +27,7 @@ import org.slf4j.LoggerFactory;
 
 public abstract class AbstractExcelExportAjaxSubmitLink extends AjaxSubmitLink {
 
-  private static final long serialVersionUID = -3122955700569654875L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER =
       LoggerFactory.getLogger(AbstractExcelExportAjaxSubmitLink.class);

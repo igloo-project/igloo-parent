@@ -37,7 +37,7 @@ public class QueuedTaskHolder extends GenericEntity<Long, QueuedTaskHolder> {
   private static final DateTimeFormatter FORMATTER =
       new DateTimeFormatterBuilder().appendPattern("yyyy.MM.dd HH:mm:ss z").toFormatter();
 
-  private static final long serialVersionUID = 3926959721176678607L;
+  private static final long serialVersionUID = 1L;
 
   public static final String NAME = "name";
   public static final String NAME_SORT = "nameSort";

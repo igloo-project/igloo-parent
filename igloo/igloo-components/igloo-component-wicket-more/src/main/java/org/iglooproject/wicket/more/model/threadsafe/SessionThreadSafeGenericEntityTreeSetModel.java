@@ -12,7 +12,7 @@ public class SessionThreadSafeGenericEntityTreeSetModel<
         K extends Serializable & Comparable<K>, E extends GenericEntity<K, ?>>
     extends AbstractSessionThreadSafeGenericEntityCollectionModel<K, E, SortedSet<E>> {
 
-  private static final long serialVersionUID = -3618904709308977111L;
+  private static final long serialVersionUID = 1L;
 
   public static <K extends Serializable & Comparable<K>, E extends GenericEntity<K, ?>>
       SessionThreadSafeGenericEntityTreeSetModel<K, E> of(Class<E> clazz) {

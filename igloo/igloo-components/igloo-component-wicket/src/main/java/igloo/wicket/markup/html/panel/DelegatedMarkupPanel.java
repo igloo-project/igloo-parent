@@ -13,7 +13,7 @@ import org.apache.wicket.markup.html.panel.Panel;
 
 public class DelegatedMarkupPanel extends Panel {
 
-  private static final long serialVersionUID = -5918955824552499431L;
+  private static final long serialVersionUID = 1L;
 
   /** The wicket:id of the associated markup fragment */
   private final String associatedMarkupId;

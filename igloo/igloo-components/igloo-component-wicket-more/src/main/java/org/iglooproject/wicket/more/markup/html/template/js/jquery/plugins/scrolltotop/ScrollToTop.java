@@ -7,7 +7,7 @@ import org.wicketstuff.wiquery.core.options.Options;
 
 public class ScrollToTop implements ChainableStatement, Serializable {
 
-  private static final long serialVersionUID = 7606503484797745560L;
+  private static final long serialVersionUID = 1L;
 
   private static final String SCROLL_TO_TOP = "scrollToTop";
 

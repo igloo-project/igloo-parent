@@ -13,7 +13,7 @@ import org.iglooproject.jpa.more.business.referencedata.model.GenericReferenceDa
 public class ReferenceData<E extends ReferenceData<?>>
     extends GenericReferenceData<E, LocalizedText> implements IReferenceDataBindingInterface {
 
-  private static final long serialVersionUID = -1779439527249543663L;
+  private static final long serialVersionUID = 1L;
 
   public static final String LABEL = "label";
   public static final String LABEL_PREFIX = LABEL + ".";

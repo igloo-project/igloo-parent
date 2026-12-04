@@ -35,7 +35,7 @@ public class DifferenceConfigurer {
   public Map<FieldPath, DifferenceField> getPaths() {
     return fields.getFieldList().stream()
         .filter(f -> !DifferenceMode.IGNORED.equals(f.getMode()))
-        .collect(Collectors.toMap(i -> i.getPath(), Function.identity()));
+        .collect(Collectors.toMap(DifferenceField::getPath, Function.identity()));
   }
 
   public void configureDiffer(final ObjectDifferBuilder builder) {
@@ -148,7 +148,7 @@ public class DifferenceConfigurer {
   }
 
   private static class FieldPredicate implements SerializablePredicate2<DiffNode> {
-    private static final long serialVersionUID = -3331762514876209810L;
+    private static final long serialVersionUID = 1L;
 
     private final FieldPath expectedPath;
 

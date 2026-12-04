@@ -17,7 +17,7 @@ import org.iglooproject.wicket.more.markup.html.internal.InternalInlineEnclosure
 public final class InlineEnclosureComponentHandler extends AbstractMarkupFilter
     implements IComponentResolver {
 
-  private static final long serialVersionUID = 7296604782230893979L;
+  private static final long serialVersionUID = 1L;
 
   public static final String INLINE_ENCLOSURE_COMPONENT_ID_PREFIX = "InlineEnclosureComponent-";
 
@@ -66,12 +66,8 @@ public final class InlineEnclosureComponentHandler extends AbstractMarkupFilter
 
         tag.setAutoComponentTag(true);
         tag.setAutoComponentFactory(
-            new ComponentTag.IAutoComponentFactory() {
-              @Override
-              public Component newComponent(MarkupContainer container, ComponentTag tag) {
-                return new InternalInlineEnclosureComponent(tag.getId(), getAttribute(tag, null));
-              }
-            });
+            (_, tag1) ->
+                new InternalInlineEnclosureComponent(tag1.getId(), getAttribute(tag1, null)));
         tag.setModified(true);
       }
     }

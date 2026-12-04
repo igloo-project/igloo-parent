@@ -13,7 +13,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 
 public class AjaxModalOpenBehavior extends AjaxEventBehavior {
 
-  private static final long serialVersionUID = 3299212684157849227L;
+  private static final long serialVersionUID = 1L;
 
   private final IAjaxModalPopupPanel modal;
 

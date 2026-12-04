@@ -7,7 +7,7 @@ import org.springframework.util.Assert;
 
 public class ComponentPageModel implements IModel<Page> {
 
-  private static final long serialVersionUID = 6402816198383449645L;
+  private static final long serialVersionUID = 1L;
 
   private final Component component;
 

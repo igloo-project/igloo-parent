@@ -4,7 +4,7 @@ import org.apache.commons.validator.routines.RegexValidator;
 
 public class TimeValidator extends RegexValidator {
 
-  private static final long serialVersionUID = 1303632566302541081L;
+  private static final long serialVersionUID = 1L;
 
   private static final TimeValidator INSTANCE = new TimeValidator();
 

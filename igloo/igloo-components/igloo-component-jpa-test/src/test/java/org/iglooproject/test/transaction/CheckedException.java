@@ -23,5 +23,5 @@ public class CheckedException extends Exception {
     super(cause);
   }
 
-  private static final long serialVersionUID = 4358596520168160793L;
+  private static final long serialVersionUID = 1L;
 }

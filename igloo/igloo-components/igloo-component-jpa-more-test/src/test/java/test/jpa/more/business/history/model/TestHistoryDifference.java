@@ -24,7 +24,7 @@ import org.iglooproject.jpa.more.business.history.model.embeddable.HistoryValue;
 public class TestHistoryDifference
     extends AbstractHistoryDifference<TestHistoryDifference, TestHistoryLog> {
 
-  private static final long serialVersionUID = -8437788725042615126L;
+  private static final long serialVersionUID = 1L;
 
   public TestHistoryDifference() {
     super();

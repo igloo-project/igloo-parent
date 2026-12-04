@@ -7,7 +7,7 @@ import org.bindgen.BindingRoot;
 public class BindingOneParameterLinkDescriptorMapper<L, R, T>
     extends AbstractOneParameterLinkDescriptorMapper<L, R> {
 
-  private static final long serialVersionUID = -1677511112381705789L;
+  private static final long serialVersionUID = 1L;
 
   private final BindingRoot<? super R, T> binding;
 

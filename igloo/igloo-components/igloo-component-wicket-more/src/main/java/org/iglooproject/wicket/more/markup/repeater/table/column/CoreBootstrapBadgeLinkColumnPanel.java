@@ -10,7 +10,7 @@ import org.iglooproject.jpa.more.business.sort.ISort;
 public abstract class CoreBootstrapBadgeLinkColumnPanel<T, S extends ISort<?>, C>
     extends GenericPanel<T> {
 
-  private static final long serialVersionUID = -7049907356373179441L;
+  private static final long serialVersionUID = 1L;
 
   public CoreBootstrapBadgeLinkColumnPanel(String id, IModel<T> rowModel) {
     super(id, rowModel);

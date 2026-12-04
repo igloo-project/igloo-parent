@@ -12,7 +12,7 @@ import org.wicketstuff.select2.Settings;
 
 public class GenericSelect2AjaxDropDownMultipleChoice<T> extends Select2MultiChoice<T> {
 
-  private static final long serialVersionUID = 6355575209286187233L;
+  private static final long serialVersionUID = 1L;
 
   protected <C extends Collection<T>> GenericSelect2AjaxDropDownMultipleChoice(
       String id,
@@ -21,7 +21,7 @@ public class GenericSelect2AjaxDropDownMultipleChoice<T> extends Select2MultiCho
       ChoiceProvider<T> choiceProvider) {
     super(
         id,
-        new ConcreteCollectionToCollectionWrapperModel<T, C>(model, collectionSupplier),
+        new ConcreteCollectionToCollectionWrapperModel<>(model, collectionSupplier),
         choiceProvider);
 
     fillSelect2Settings(getSettings());

@@ -15,7 +15,7 @@ import org.iglooproject.functional.SerializablePredicate2;
 
 public class HistoryLogDetailColumnPanel extends GenericPanel<HistoryLog> {
 
-  private static final long serialVersionUID = 1188689543635870482L;
+  private static final long serialVersionUID = 1L;
 
   public HistoryLogDetailColumnPanel(
       String id,
@@ -25,18 +25,13 @@ public class HistoryLogDetailColumnPanel extends GenericPanel<HistoryLog> {
     super(id, model);
 
     IModel<List<HistoryDifference>> historyDifferenceListModel =
-        new IModel<>() {
-          private static final long serialVersionUID = 1L;
-
-          @Override
-          public List<HistoryDifference> getObject() {
-            List<HistoryDifference> original = getModelObject().getDifferences();
-            Objects.requireNonNull(original);
-            if (filter == null) {
-              return original;
-            } else {
-              return original.stream().filter(filter).collect(ImmutableList.toImmutableList());
-            }
+        () -> {
+          List<HistoryDifference> original = getModelObject().getDifferences();
+          Objects.requireNonNull(original);
+          if (filter == null) {
+            return original;
+          } else {
+            return original.stream().filter(filter).collect(ImmutableList.toImmutableList());
           }
         };
 

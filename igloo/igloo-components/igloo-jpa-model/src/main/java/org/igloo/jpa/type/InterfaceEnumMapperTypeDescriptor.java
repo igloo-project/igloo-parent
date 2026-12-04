@@ -11,7 +11,7 @@ import org.iglooproject.jpa.business.generic.model.IMappableInterface;
 public class InterfaceEnumMapperTypeDescriptor<T extends IMappableInterface>
     extends AbstractJavaType<T> {
 
-  private static final long serialVersionUID = 3446155631478715197L;
+  private static final long serialVersionUID = 1L;
 
   private final Map<String, T> mapping;
 

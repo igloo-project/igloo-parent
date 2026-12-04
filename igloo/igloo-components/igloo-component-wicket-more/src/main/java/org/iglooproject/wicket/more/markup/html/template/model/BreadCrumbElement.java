@@ -9,7 +9,7 @@ import org.iglooproject.wicket.more.markup.html.template.component.SimpleBreadCr
 
 public class BreadCrumbElement implements Serializable {
 
-  private static final long serialVersionUID = -44367801976105581L;
+  private static final long serialVersionUID = 1L;
 
   private IModel<String> labelModel;
 

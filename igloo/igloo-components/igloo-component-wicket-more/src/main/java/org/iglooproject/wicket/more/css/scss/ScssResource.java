@@ -17,7 +17,7 @@ import org.iglooproject.wicket.more.css.scss.service.ICachedScssService;
 /** Exclusive usage by {@link ScssResourceReference}. */
 class ScssResource extends PackageResource {
 
-  private static final long serialVersionUID = 9067443522105165705L;
+  private static final long serialVersionUID = 1L;
 
   private Locale locale;
 
@@ -48,7 +48,7 @@ class ScssResource extends PackageResource {
 
   @Override
   public IResourceStream getResourceStream() {
-    try (IResourceStream resourceStream = super.getResourceStream()) {
+    try (IResourceStream _ = super.getResourceStream()) {
       ScssStylesheetInformation cssInformation =
           scssService.getCachedCompiledStylesheet(
               getScope(), getName(), Application.get().usesDevelopmentConfig());

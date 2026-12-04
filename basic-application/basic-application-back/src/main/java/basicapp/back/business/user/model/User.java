@@ -1,7 +1,5 @@
 package basicapp.back.business.user.model;
 
-import static org.iglooproject.jpa.security.service.CoreJpaUserDetailsServiceImpl.EMPTY_PASSWORD_HASH;
-
 import basicapp.back.business.common.model.EmailAddress;
 import basicapp.back.business.role.model.Role;
 import basicapp.back.business.role.model.comparator.RoleComparator;
@@ -59,7 +57,7 @@ import org.iglooproject.spring.util.StringUtils;
 @Entity(name = "user_")
 public class User extends GenericEntity<Long, User> implements IUser, INotificationRecipient {
 
-  private static final long serialVersionUID = 1508647513049577617L;
+  private static final long serialVersionUID = 1L;
 
   public static final String ID = "id";
   public static final String TYPE = "type";
@@ -90,7 +88,7 @@ public class User extends GenericEntity<Long, User> implements IUser, INotificat
   @FullTextField(name = USERNAME_AUTOCOMPLETE, analyzer = HibernateSearchAnalyzer.TEXT)
   private String username;
 
-  @Basic @JsonIgnore private String passwordHash = EMPTY_PASSWORD_HASH;
+  @Basic @JsonIgnore private String passwordHash;
 
   @Embedded private UserPasswordInformation passwordInformation;
 

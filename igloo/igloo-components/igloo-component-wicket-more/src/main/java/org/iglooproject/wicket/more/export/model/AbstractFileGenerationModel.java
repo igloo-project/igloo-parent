@@ -6,7 +6,7 @@ import org.javatuples.LabelValue;
 
 public abstract class AbstractFileGenerationModel implements IModel<LabelValue<String, File>> {
 
-  private static final long serialVersionUID = -2527766488833656503L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<String> fileNameModel;
 

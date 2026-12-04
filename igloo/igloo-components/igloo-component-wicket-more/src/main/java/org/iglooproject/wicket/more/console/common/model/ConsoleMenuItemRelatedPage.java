@@ -6,7 +6,7 @@ import org.apache.wicket.request.UrlUtils;
 
 public class ConsoleMenuItemRelatedPage implements Serializable {
 
-  private static final long serialVersionUID = -4624715918901057500L;
+  private static final long serialVersionUID = 1L;
 
   private String urlFragment;
 

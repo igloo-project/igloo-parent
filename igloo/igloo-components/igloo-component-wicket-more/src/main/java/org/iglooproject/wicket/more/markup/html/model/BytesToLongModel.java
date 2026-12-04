@@ -6,7 +6,7 @@ import org.apache.wicket.util.lang.Bytes;
 
 public class BytesToLongModel extends LoadableDetachableModel<Long> {
 
-  private static final long serialVersionUID = 3511276823849427019L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<Bytes> bytesModel;
 

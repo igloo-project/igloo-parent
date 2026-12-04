@@ -10,7 +10,7 @@ import org.apache.wicket.model.IModel;
 public class ListMultipleChoice<T>
     extends org.apache.wicket.markup.html.form.ListMultipleChoice<T> {
 
-  private static final long serialVersionUID = 8054894237478953799L;
+  private static final long serialVersionUID = 1L;
 
   public ListMultipleChoice(String id) {
     super(id);

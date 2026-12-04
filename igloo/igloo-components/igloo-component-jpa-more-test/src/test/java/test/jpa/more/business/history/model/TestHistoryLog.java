@@ -16,7 +16,7 @@ import test.jpa.more.business.history.model.atomic.TestHistoryLogEventType;
 public class TestHistoryLog
     extends AbstractHistoryLog<TestHistoryLog, TestHistoryLogEventType, TestHistoryDifference> {
 
-  private static final long serialVersionUID = -8557932643510393694L;
+  private static final long serialVersionUID = 1L;
 
   public TestHistoryLog() {
     // nothing to do

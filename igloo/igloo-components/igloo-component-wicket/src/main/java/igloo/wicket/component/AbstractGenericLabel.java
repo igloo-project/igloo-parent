@@ -5,7 +5,7 @@ import org.apache.wicket.model.IModel;
 public abstract class AbstractGenericLabel<E, T extends AbstractGenericLabel<E, T>>
     extends AbstractCoreLabel<T> {
 
-  private static final long serialVersionUID = 1512490126457208708L;
+  private static final long serialVersionUID = 1L;
 
   private IModel<E> mainModel;
 

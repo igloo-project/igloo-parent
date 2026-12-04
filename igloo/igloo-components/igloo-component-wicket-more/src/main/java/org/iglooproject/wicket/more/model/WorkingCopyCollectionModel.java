@@ -9,7 +9,7 @@ import org.apache.wicket.model.IModel;
 public class WorkingCopyCollectionModel<T, C extends Collection<T>, M extends IModel<T>>
     extends WorkingCopyModel<C> implements IItemModelAwareCollectionModel<T, C, M> {
 
-  private static final long serialVersionUID = -4049247716740595168L;
+  private static final long serialVersionUID = 1L;
 
   private final IItemModelAwareCollectionModel<T, C, M> collectionWorkingCopy;
 

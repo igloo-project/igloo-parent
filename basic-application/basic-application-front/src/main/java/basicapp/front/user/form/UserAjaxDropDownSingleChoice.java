@@ -19,7 +19,7 @@ import org.wicketstuff.select2.Response;
 
 public class UserAjaxDropDownSingleChoice extends GenericSelect2AjaxDropDownSingleChoice<User> {
 
-  private static final long serialVersionUID = 7076114890845943476L;
+  private static final long serialVersionUID = 1L;
 
   public UserAjaxDropDownSingleChoice(String id, IModel<User> model) {
     this(id, model, new ChoiceProvider(null));

@@ -19,7 +19,7 @@ import org.wicketstuff.wiquery.ui.datepicker.DateOption;
 
 public class DatePickerSync implements ChainableStatement, IDetachable, Serializable {
 
-  private static final long serialVersionUID = 5661268666461455313L;
+  private static final long serialVersionUID = 1L;
 
   private static final String DATE_PICKER_SYNC = "datePickerSync";
 

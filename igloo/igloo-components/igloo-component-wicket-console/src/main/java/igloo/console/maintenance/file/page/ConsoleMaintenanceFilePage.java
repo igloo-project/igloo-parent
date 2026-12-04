@@ -19,7 +19,7 @@ import org.slf4j.LoggerFactory;
 
 public class ConsoleMaintenanceFilePage extends ConsoleMaintenanceTemplate {
 
-  private static final long serialVersionUID = -4594419424463767339L;
+  private static final long serialVersionUID = 1L;
 
   private static final Logger LOGGER = LoggerFactory.getLogger(ConsoleMaintenanceFilePage.class);
 
@@ -47,7 +47,7 @@ public class ConsoleMaintenanceFilePage extends ConsoleMaintenanceTemplate {
               pathModel.setObject(
                   pathGenerator.getFilePath(fileKeyModel.getObject(), extensionModel.getObject()));
               pathModel.detach();
-            } catch (Exception e) {
+            } catch (Exception _) {
               LOGGER.error("Unexpected error while generating file path through hashtable.");
               pathModel.setObject(null);
               Session.get().error(getString("common.error.unexpected"));

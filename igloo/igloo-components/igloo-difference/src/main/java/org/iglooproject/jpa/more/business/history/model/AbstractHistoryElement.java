@@ -10,7 +10,7 @@ public abstract class AbstractHistoryElement<
         HE extends AbstractHistoryElement<HE, HL>, HL extends AbstractHistoryLog<HL, ?, ?>>
     extends GenericEntity<Long, HE> implements IHistoryElement<HL> {
 
-  private static final long serialVersionUID = -4168127417871120993L;
+  private static final long serialVersionUID = 1L;
 
   @Override
   @Transient

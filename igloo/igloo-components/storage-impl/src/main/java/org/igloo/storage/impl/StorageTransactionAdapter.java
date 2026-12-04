@@ -46,15 +46,11 @@ public class StorageTransactionAdapter implements TransactionSynchronization {
     }
     try {
       switch (status) {
-        case TransactionSynchronization.STATUS_COMMITTED:
-          handler.onCommit(resourceManager.getEvents());
-          break;
-        case TransactionSynchronization.STATUS_ROLLED_BACK:
-          handler.onRollback(resourceManager.getEvents());
-          break;
-        case TransactionSynchronization.STATUS_UNKNOWN:
-        default:
-          throw new IllegalSwitchValueException(status);
+        case TransactionSynchronization.STATUS_COMMITTED ->
+            handler.onCommit(resourceManager.getEvents());
+        case TransactionSynchronization.STATUS_ROLLED_BACK ->
+            handler.onRollback(resourceManager.getEvents());
+        default -> throw new IllegalSwitchValueException(status);
       }
     } finally {
       resourceManager.unbind();

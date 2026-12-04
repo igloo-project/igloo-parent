@@ -11,7 +11,7 @@ import org.iglooproject.jpa.more.business.localization.model.AbstractLocalizedTe
 public abstract class AbstractLocalizedTextComparator<T extends AbstractLocalizedText>
     extends AbstractNullSafeComparator<T> implements Serializable {
 
-  private static final long serialVersionUID = -6565287329417568609L;
+  private static final long serialVersionUID = 1L;
 
   private final Locale locale;
   private final Comparator<String> comparator;

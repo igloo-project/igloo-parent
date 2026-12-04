@@ -4,7 +4,7 @@ import org.apache.wicket.request.resource.JavaScriptResourceReference;
 
 public final class IglooUtilsJavaScriptResourceReference extends JavaScriptResourceReference {
 
-  private static final long serialVersionUID = 1762476460042247594L;
+  private static final long serialVersionUID = 1L;
 
   private static final IglooUtilsJavaScriptResourceReference INSTANCE =
       new IglooUtilsJavaScriptResourceReference();

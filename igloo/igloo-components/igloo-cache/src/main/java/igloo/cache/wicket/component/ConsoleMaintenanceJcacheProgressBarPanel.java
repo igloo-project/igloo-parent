@@ -8,7 +8,7 @@ import org.apache.wicket.model.IModel;
 
 public class ConsoleMaintenanceJcacheProgressBarPanel extends GenericPanel<Float> {
 
-  private static final long serialVersionUID = 3992803188589160149L;
+  private static final long serialVersionUID = 1L;
 
   private static final String CLASS_PROGRESS_SUCCESS = "bg-success";
   private static final String CLASS_PROGRESS_WARNING = "bg-warning";

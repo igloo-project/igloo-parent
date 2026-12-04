@@ -21,7 +21,7 @@ import org.iglooproject.wicket.more.model.GenericEntityModel;
 
 public class SecurityPasswordCreationPage extends SecurityPasswordTemplate {
 
-  private static final long serialVersionUID = 3082299089180143270L;
+  private static final long serialVersionUID = 1L;
 
   public static final ITwoParameterLinkDescriptorMapper<IPageLinkDescriptor, User, String> MAPPER =
       LinkDescriptorBuilder.start()

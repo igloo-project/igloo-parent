@@ -38,7 +38,7 @@ import org.bindgen.BindingRoot;
  */
 public class BindingModel<R, T> extends AbstractPropertyModel<T> {
 
-  private static final long serialVersionUID = -4018038300151228083L;
+  private static final long serialVersionUID = 1L;
 
   private static final String ROOT = "#root";
 
@@ -47,7 +47,7 @@ public class BindingModel<R, T> extends AbstractPropertyModel<T> {
   public static final <T, U> IDetachableFactory<IModel<T>, BindingModel<T, U>> factory(
       BindingRoot<? super T, ? extends U> binding) {
     final String propertyExpression = binding.getPath();
-    return new IDetachableFactory<IModel<T>, BindingModel<T, U>>() {
+    return new IDetachableFactory<>() {
       private static final long serialVersionUID = 1L;
 
       @Override

@@ -18,7 +18,7 @@ import org.iglooproject.functional.Predicates2;
 
 public class PopoverPanel extends Panel {
 
-  private static final long serialVersionUID = -8520209335567737130L;
+  private static final long serialVersionUID = 1L;
 
   private final Popover popover;
 

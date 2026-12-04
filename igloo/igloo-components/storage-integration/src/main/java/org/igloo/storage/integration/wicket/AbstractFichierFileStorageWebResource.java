@@ -30,7 +30,7 @@ public abstract class AbstractFichierFileStorageWebResource
 
   @SpringBean private IStorageService storageService;
 
-  private static final long serialVersionUID = 4055986406247245615L;
+  private static final long serialVersionUID = 1L;
 
   protected AbstractFichierFileStorageWebResource() {
     super();

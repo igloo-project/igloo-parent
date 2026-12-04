@@ -33,7 +33,7 @@ public abstract class AbstractReferenceDataListPanel<
         P extends SearchQueryDataProvider<T, S, D, ? extends IHibernateSearchSearchQuery<T, S, D>>>
     extends AbstractReferenceDataSimpleListPanel<T, S, D, P> {
 
-  private static final long serialVersionUID = -8240552205613934114L;
+  private static final long serialVersionUID = 1L;
 
   protected final SerializableSupplier2<T> supplier;
 

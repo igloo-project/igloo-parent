@@ -12,7 +12,7 @@ public class CoreFourParameterLinkDescriptorMapperImpl<
         TLinkDescriptor, TParam1, TParam2, TParam3, TParam4>
     implements IFourParameterLinkDescriptorMapper<
         TLinkDescriptor, TParam1, TParam2, TParam3, TParam4> {
-  private static final long serialVersionUID = -4881770003726056213L;
+  private static final long serialVersionUID = 1L;
 
   private final IBuilderMapperLinkDescriptorFactory<TLinkDescriptor> factory;
 

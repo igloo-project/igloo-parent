@@ -8,7 +8,7 @@ import org.apache.wicket.model.Model;
 
 public class BootstrapBreakpointPanel extends EnclosureContainer {
 
-  private static final long serialVersionUID = 5271828582493462504L;
+  private static final long serialVersionUID = 1L;
 
   public BootstrapBreakpointPanel(String id) {
     super(id);

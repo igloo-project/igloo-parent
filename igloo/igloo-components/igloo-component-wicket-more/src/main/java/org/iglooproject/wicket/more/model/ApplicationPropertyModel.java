@@ -9,7 +9,7 @@ import org.iglooproject.spring.property.service.IPropertyService;
 
 public class ApplicationPropertyModel<T> extends LoadableDetachableModel<T> {
 
-  private static final long serialVersionUID = 7221634823252925011L;
+  private static final long serialVersionUID = 1L;
 
   @SpringBean private IPropertyService propertyService;
 

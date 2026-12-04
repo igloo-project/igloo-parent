@@ -1,7 +1,7 @@
 package org.iglooproject.sass.exceptions;
 
 public class UnknownScssScope extends RuntimeException {
-  private static final long serialVersionUID = 4498355316803208541L;
+  private static final long serialVersionUID = 1L;
 
   public UnknownScssScope() {
     super();

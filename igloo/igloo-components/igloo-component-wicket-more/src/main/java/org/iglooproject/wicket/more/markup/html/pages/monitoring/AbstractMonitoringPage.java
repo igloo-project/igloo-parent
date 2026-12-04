@@ -15,7 +15,7 @@ import org.apache.wicket.util.string.Strings;
 
 public abstract class AbstractMonitoringPage extends Page {
 
-  private static final long serialVersionUID = -2327468306332270500L;
+  private static final long serialVersionUID = 1L;
 
   public static final String TEXT_MIME = "text/plain";
 
@@ -37,9 +37,9 @@ public abstract class AbstractMonitoringPage extends Page {
     add(new CoreLabel("status", isSuccess() ? "OK" : "KO").setEscapeModelStrings(false));
 
     add(
-        new ListView<String>("details", getDetails()) {
+        new ListView<>("details", getDetails()) {
 
-          private static final long serialVersionUID = 1998240269123369862L;
+          private static final long serialVersionUID = 1L;
 
           @Override
           protected void populateItem(ListItem<String> item) {
@@ -73,7 +73,7 @@ public abstract class AbstractMonitoringPage extends Page {
   @Override
   protected void onRender() {
     final String encoding = getApplication().getRequestCycleSettings().getResponseRequestEncoding();
-    final boolean validEncoding = (Strings.isEmpty(encoding) == false);
+    final boolean validEncoding = (!Strings.isEmpty(encoding));
     final String contentType;
     if (validEncoding) {
       contentType = getMarkupType().getMimeType() + "; charset=" + encoding;

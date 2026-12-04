@@ -51,7 +51,7 @@ import org.apache.wicket.util.lang.Args;
  * @since 2.0
  */
 public class CountMessageModel implements IComponentAssignedModel<String> {
-  private static final long serialVersionUID = 3717960938783720989L;
+  private static final long serialVersionUID = 1L;
 
   private String messageKey;
   private IModel<? extends Number> countModel;
@@ -128,7 +128,7 @@ public class CountMessageModel implements IComponentAssignedModel<String> {
   }
 
   private static class PropertySubstitutionBean implements Serializable {
-    private static final long serialVersionUID = 5422751133639920585L;
+    private static final long serialVersionUID = 1L;
 
     private int count;
 

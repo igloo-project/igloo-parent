@@ -13,7 +13,7 @@ import org.apache.wicket.util.string.Strings;
 
 public class OneRequiredFormValidator extends AbstractFormValidator {
 
-  private static final long serialVersionUID = -7019352590059451557L;
+  private static final long serialVersionUID = 1L;
 
   protected Collection<FormComponent<?>> requiredFormComponents;
   protected OneRequiredMode mode = OneRequiredMode.ONE_OR_MORE;
@@ -49,7 +49,7 @@ public class OneRequiredFormValidator extends AbstractFormValidator {
   public void validate(Form<?> form) {
     if (isEnabled(form)) {
       switch (mode) {
-        case ONE_ONLY:
+        case ONE_ONLY -> {
           boolean oneFilled = false;
           for (FormComponent<?> formComponent : requiredFormComponents) {
             if (checkRequired(formComponent)) {
@@ -64,15 +64,15 @@ public class OneRequiredFormValidator extends AbstractFormValidator {
           if (!oneFilled) {
             onError(form);
           }
-          break;
-        case ONE_OR_MORE:
+        }
+        case ONE_OR_MORE -> {
           for (FormComponent<?> formComponent : requiredFormComponents) {
             if (checkRequired(formComponent)) {
               return;
             }
           }
           onError(form);
-          break;
+        }
       }
     }
   }

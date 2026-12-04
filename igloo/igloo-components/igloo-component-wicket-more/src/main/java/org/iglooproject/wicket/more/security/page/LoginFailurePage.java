@@ -7,7 +7,7 @@ import org.iglooproject.wicket.more.markup.html.CoreWebPage;
 
 public class LoginFailurePage extends CoreWebPage {
 
-  private static final long serialVersionUID = 7256074713578695000L;
+  private static final long serialVersionUID = 1L;
 
   public LoginFailurePage() {
     this(CoreWicketAuthenticatedApplication.get().getSignInPageLinkDescriptor());

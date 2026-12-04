@@ -8,7 +8,7 @@ package org.iglooproject.wicket.more.link.descriptor;
  */
 public class LinkInvalidTargetRuntimeException extends LinkRuntimeException {
 
-  private static final long serialVersionUID = 3688021845631362806L;
+  private static final long serialVersionUID = 1L;
 
   public LinkInvalidTargetRuntimeException(String message) {
     super(message);

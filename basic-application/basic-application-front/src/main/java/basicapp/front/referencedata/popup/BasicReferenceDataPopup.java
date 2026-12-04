@@ -15,7 +15,7 @@ import org.apache.wicket.model.ResourceModel;
 public class BasicReferenceDataPopup<T extends ReferenceData<? super T>>
     extends AbstractReferenceDataPopup<T> {
 
-  private static final long serialVersionUID = -729754666642757497L;
+  private static final long serialVersionUID = 1L;
 
   private TextField<String> labelFr;
   private TextField<String> labelEn;

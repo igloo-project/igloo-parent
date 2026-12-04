@@ -34,7 +34,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 public class UserPasswordValidator implements IFormModelValidator {
 
-  private static final long serialVersionUID = 5619802188558408589L;
+  private static final long serialVersionUID = 1L;
 
   private static final List<String> RULES_CUSTOM_ERROR =
       List.of(LengthRule.ERROR_CODE_MIN, LengthRule.ERROR_CODE_MAX);

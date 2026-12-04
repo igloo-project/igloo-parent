@@ -12,7 +12,7 @@ public class TestUseEntityBeforeCommitOrClearTask extends TestAbstractTransactio
     implements ITransactionSynchronizationBeforeCommitTask,
         ITransactionSynchronizationTaskRollbackAware {
 
-  private static final long serialVersionUID = 20642307623916853L;
+  private static final long serialVersionUID = 1L;
 
   @Autowired private EntityManagerUtils entityManagerUtils;
 

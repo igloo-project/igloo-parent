@@ -1,6 +1,8 @@
 package igloo.wicket.util;
 
-public interface IDatePattern {
+import java.io.Serializable;
+
+public interface IDatePattern extends Serializable {
 
   String getJavaPatternKey();
 

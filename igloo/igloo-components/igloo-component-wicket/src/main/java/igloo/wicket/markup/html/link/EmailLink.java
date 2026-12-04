@@ -6,7 +6,7 @@ import org.apache.wicket.model.IModel;
 
 public class EmailLink extends AbstractLink {
 
-  private static final long serialVersionUID = 6275214385143438381L;
+  private static final long serialVersionUID = 1L;
 
   private static final String MAILTO_PREFIX = "mailto:";
 
@@ -23,7 +23,7 @@ public class EmailLink extends AbstractLink {
   protected void onComponentTag(ComponentTag tag) {
     super.onComponentTag(tag);
 
-    if (isEnabledInHierarchy() == false) {
+    if (!isEnabledInHierarchy()) {
       disableLink(tag);
     } else if (getDefaultModel() != null) {
       Object hrefValue = getDefaultModelObject();

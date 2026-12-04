@@ -22,7 +22,7 @@ import org.apache.wicket.util.lang.Bytes;
  */
 public class FileUploadForm<T> extends Form<T> {
 
-  private static final long serialVersionUID = 4537543017863239331L;
+  private static final long serialVersionUID = 1L;
 
   private static final String UPLOAD_TOO_LARGE_RESOURCE_KEY = "uploadTooLarge";
 

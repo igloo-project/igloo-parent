@@ -12,7 +12,7 @@ import org.apache.wicket.model.LoadableDetachableModel;
 
 public class BootstrapDropdownBehavior extends Behavior {
 
-  private static final long serialVersionUID = -264765317701324800L;
+  private static final long serialVersionUID = 1L;
 
   private final Component dropdownMenu;
 

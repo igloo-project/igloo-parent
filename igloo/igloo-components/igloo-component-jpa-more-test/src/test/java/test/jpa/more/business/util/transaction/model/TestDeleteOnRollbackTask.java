@@ -7,7 +7,7 @@ public class TestDeleteOnRollbackTask extends TestAbstractTransactionSynchroniza
     implements ITransactionSynchronizationAfterCommitTask,
         ITransactionSynchronizationTaskRollbackAware {
 
-  private static final long serialVersionUID = 20642307623916853L;
+  private static final long serialVersionUID = 1L;
 
   private Long testEntityId;
 

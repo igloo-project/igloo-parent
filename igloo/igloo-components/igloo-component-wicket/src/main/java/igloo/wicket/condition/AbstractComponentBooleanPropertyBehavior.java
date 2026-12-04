@@ -6,7 +6,7 @@ import org.apache.wicket.util.lang.Args;
 
 public abstract class AbstractComponentBooleanPropertyBehavior extends Behavior {
 
-  private static final long serialVersionUID = -4569686564756782933L;
+  private static final long serialVersionUID = 1L;
 
   private final ComponentBooleanProperty property;
 

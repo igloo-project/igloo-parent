@@ -45,7 +45,7 @@ import org.iglooproject.wicket.more.link.descriptor.parameter.validator.LinkPara
  */
 public class DynamicImage extends Image {
 
-  private static final long serialVersionUID = 9089339534901852292L;
+  private static final long serialVersionUID = 1L;
 
   private final IModel<PageParameters> parametersMapping;
   private final ILinkParameterValidator parametersValidator;

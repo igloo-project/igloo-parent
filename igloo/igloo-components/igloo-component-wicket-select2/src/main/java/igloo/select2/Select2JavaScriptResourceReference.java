@@ -4,7 +4,7 @@ import org.apache.wicket.request.resource.JavaScriptResourceReference;
 
 public class Select2JavaScriptResourceReference extends JavaScriptResourceReference {
 
-  private static final long serialVersionUID = -4407129204421497333L;
+  private static final long serialVersionUID = 1L;
 
   private static final Select2JavaScriptResourceReference INSTANCE =
       new Select2JavaScriptResourceReference();

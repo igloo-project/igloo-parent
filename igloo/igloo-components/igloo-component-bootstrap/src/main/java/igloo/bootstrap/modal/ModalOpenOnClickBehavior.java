@@ -8,7 +8,7 @@ import org.wicketstuff.wiquery.core.javascript.JsStatement;
 
 public class ModalOpenOnClickBehavior extends JQueryAbstractBehavior {
 
-  private static final long serialVersionUID = 8188257386595829052L;
+  private static final long serialVersionUID = 1L;
 
   private final IModalPopupPanel modal;
 

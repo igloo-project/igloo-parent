@@ -5,7 +5,7 @@ import org.apache.wicket.model.IModel;
 
 public class ComponentChainingModel<T> implements IModel<T> {
 
-  private static final long serialVersionUID = -2756357374251245085L;
+  private static final long serialVersionUID = 1L;
 
   private final IGenericComponent<T, ? extends IGenericComponent<? super T, ?>> component;
 

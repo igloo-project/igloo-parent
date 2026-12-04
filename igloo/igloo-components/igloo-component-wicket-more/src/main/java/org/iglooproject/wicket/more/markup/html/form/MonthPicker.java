@@ -17,7 +17,7 @@ import org.wicketstuff.wiquery.ui.datepicker.DateOption;
 
 public class MonthPicker extends TextField<Date> {
 
-  private static final long serialVersionUID = -573676335913472856L;
+  private static final long serialVersionUID = 1L;
 
   private final DatePattern monthPattern;
 

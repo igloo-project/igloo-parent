@@ -8,7 +8,7 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 
 public abstract class CoreWebPage extends WebPage {
 
-  private static final long serialVersionUID = 607411189304353902L;
+  private static final long serialVersionUID = 1L;
 
   public CoreWebPage() {}
 

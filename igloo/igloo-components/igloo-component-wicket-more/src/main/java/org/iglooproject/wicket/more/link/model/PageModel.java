@@ -6,7 +6,7 @@ import org.apache.wicket.model.LoadableDetachableModel;
 
 public class PageModel<P extends Page> extends LoadableDetachableModel<P> {
 
-  private static final long serialVersionUID = -8810298985673150374L;
+  private static final long serialVersionUID = 1L;
 
   private PageReference pageReference;
 
