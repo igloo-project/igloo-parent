@@ -107,42 +107,41 @@ class TestMultithreadedBatchExecutor extends AbstractTestHibernateBatchExecutor 
   @Test
   void postExecute() {
     final MutableBoolean postExecuteWasRun = new MutableBoolean(false);
-    writeRequiredTransactionTemplate.executeWithoutResult(
-        _ -> {
-          MultithreadedBatchExecutor executor = executorCreator.newMultithreadedBatchExecutor();
-          executor.batchSize(10).threads(4);
-          executor.run(
-              Person.class.getSimpleName(),
-              personIds,
-              new ReadWriteBatchRunnable<>() {
-                @Override
-                public void preExecutePartition(List<Long> partition) {
-                  LOGGER.warn("Executing partition: {}", Joiners.onComma().join(partition));
-                }
+    writeRequiredTransactionTemplate.executeWithoutResult(_ -> {
+      MultithreadedBatchExecutor executor = executorCreator.newMultithreadedBatchExecutor();
+      executor.batchSize(10).threads(4);
+      executor.run(
+          Person.class.getSimpleName(),
+          personIds,
+          new ReadWriteBatchRunnable<>() {
+            @Override
+            public void preExecutePartition(List<Long> partition) {
+              LOGGER.warn("Executing partition: {}", Joiners.onComma().join(partition));
+            }
 
-                @Override
-                public void executeUnit(Long unit) {
-                  Person person = personService.getById(unit);
-                  person.setLastName(NEW_LASTNAME_VALUE);
-                  try {
-                    personService.update(person);
-                    LOGGER.info("Updated: {}", person);
-                  } catch (ServiceException | SecurityServiceException e) {
-                    throw new IllegalStateException(e);
-                  }
-                }
+            @Override
+            public void executeUnit(Long unit) {
+              Person person = personService.getById(unit);
+              person.setLastName(NEW_LASTNAME_VALUE);
+              try {
+                personService.update(person);
+                LOGGER.info("Updated: {}", person);
+              } catch (ServiceException | SecurityServiceException e) {
+                throw new IllegalStateException(e);
+              }
+            }
 
-                @Override
-                public void postExecute() {
-                  postExecuteWasRun.setTrue();
-                  Person person = personService.getById(personIds.getFirst());
-                  assertEquals(
-                      NEW_LASTNAME_VALUE,
-                      person.getLastName(),
-                      "An entity had not been updated from the postExecute() perspective.");
-                }
-              });
-        });
+            @Override
+            public void postExecute() {
+              postExecuteWasRun.setTrue();
+              Person person = personService.getById(personIds.getFirst());
+              assertEquals(
+                  NEW_LASTNAME_VALUE,
+                  person.getLastName(),
+                  "An entity had not been updated from the postExecute() perspective.");
+            }
+          });
+    });
 
     assertTrue(postExecuteWasRun.booleanValue(), "postExecute was not run.");
   }

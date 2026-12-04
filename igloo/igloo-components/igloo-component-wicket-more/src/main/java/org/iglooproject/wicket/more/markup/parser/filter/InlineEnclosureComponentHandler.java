@@ -65,9 +65,8 @@ public final class InlineEnclosureComponentHandler extends AbstractMarkupFilter
         }
 
         tag.setAutoComponentTag(true);
-        tag.setAutoComponentFactory(
-            (_, tag1) ->
-                new InternalInlineEnclosureComponent(tag1.getId(), getAttribute(tag1, null)));
+        tag.setAutoComponentFactory((_, tag1) ->
+            new InternalInlineEnclosureComponent(tag1.getId(), getAttribute(tag1, null)));
         tag.setModified(true);
       }
     }

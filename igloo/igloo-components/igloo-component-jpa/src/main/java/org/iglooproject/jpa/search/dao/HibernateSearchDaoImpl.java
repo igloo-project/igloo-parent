@@ -86,17 +86,14 @@ public class HibernateSearchDaoImpl implements IHibernateSearchDao {
   public Set<Class<?>> getIndexedRootEntities(Class<?>... selection) {
     return Search.mapping(entityManager.getEntityManagerFactory()).allIndexedEntities().stream()
         .map(SearchIndexedEntity::javaClass)
-        .filter(
-            indexedClass ->
-                Set.of(selection).stream()
-                    .anyMatch(selectionClass -> selectionClass.isAssignableFrom(indexedClass)))
+        .filter(indexedClass ->
+            Set.of(selection).stream()
+                .anyMatch(selectionClass -> selectionClass.isAssignableFrom(indexedClass)))
         .collect(
-            Collectors.toCollection(
-                () ->
-                    Sets.newTreeSet(
-                        (o1, o2) ->
-                            GenericEntity.STRING_COLLATOR_FRENCH.compare(
-                                o1.getSimpleName(), o2.getSimpleName()))));
+            Collectors.toCollection(() ->
+                Sets.newTreeSet((o1, o2) ->
+                    GenericEntity.STRING_COLLATOR_FRENCH.compare(
+                        o1.getSimpleName(), o2.getSimpleName()))));
   }
 
   // TODO: igloo-boot : migration vers api HS 6 OK

@@ -134,11 +134,10 @@ public class BasicUserSavePopup extends AbstractAjaxModalPopupPanel<User> {
             .add(
                 new EnclosureContainer("passwordContainer")
                     .condition(
-                        Condition.isTrue(
-                            () ->
-                                securityManagementControllerService
-                                    .getSecurityOptions(UserType.BASIC)
-                                    .isPasswordAdminUpdateEnabled()))
+                        Condition.isTrue(() ->
+                            securityManagementControllerService
+                                .getSecurityOptions(UserType.BASIC)
+                                .isPasswordAdminUpdateEnabled()))
                     .add(
                         password
                             .setLabel(new ResourceModel("business.user.password"))

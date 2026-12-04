@@ -26,15 +26,14 @@ public class CoreToolbarsContainer extends WebMarkupContainer {
     toolbars.configure();
 
     Boolean visible =
-        toolbars.visitChildren(
-            (object, visit) -> {
-              object.configure();
-              if (object.isVisible()) {
-                visit.stop(Boolean.TRUE);
-              } else {
-                visit.dontGoDeeper();
-              }
-            });
+        toolbars.visitChildren((object, visit) -> {
+          object.configure();
+          if (object.isVisible()) {
+            visit.stop(Boolean.TRUE);
+          } else {
+            visit.dontGoDeeper();
+          }
+        });
     if (visible == null) {
       visible = false;
     }

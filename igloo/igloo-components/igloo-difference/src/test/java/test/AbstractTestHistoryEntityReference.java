@@ -92,85 +92,77 @@ abstract class AbstractTestHistoryEntityReference {
     assertThat(historyLog).isNotSameAs(historyLogReload); // test sans entityManager global
     assertThat(historyLog.getDate()).isCloseTo(now, within(ofMillis(1)));
     assertThat(historyLog.getDifferences())
-        .filteredOnAssertions(
-            i -> {
-              assertThat(i.getPath().getPath()).isEqualTo(FieldPath.fromString("property1"));
-            })
-        .anySatisfy(
-            i -> {
-              assertThat(i.getPath().getKey()).isNull();
-              assertThat(i.getDifferences()).isEmpty();
-              assertThat(i.getBefore().getSerialized()).isNull();
-              assertThat(i.getBefore().getReference())
-                  .isEqualTo(GenericEntityReference.of(TestData.class, 6l));
-              assertThat(i.getAfter().getSerialized()).isNull();
-              assertThat(i.getAfter().getReference())
-                  .isEqualTo(GenericEntityReference.of(TestData.class, 7l));
-              assertThat(i.getBefore().getLabel()).isEqualTo("myLabel1");
-              assertThat(i.getAfter().getLabel()).isEqualTo("myLabel2");
-              assertThat(i.getParentLog()).isEqualTo(historyLogReload);
-              assertThat(i.getParentDifference()).isNull();
-            })
+        .filteredOnAssertions(i -> {
+          assertThat(i.getPath().getPath()).isEqualTo(FieldPath.fromString("property1"));
+        })
+        .anySatisfy(i -> {
+          assertThat(i.getPath().getKey()).isNull();
+          assertThat(i.getDifferences()).isEmpty();
+          assertThat(i.getBefore().getSerialized()).isNull();
+          assertThat(i.getBefore().getReference())
+              .isEqualTo(GenericEntityReference.of(TestData.class, 6l));
+          assertThat(i.getAfter().getSerialized()).isNull();
+          assertThat(i.getAfter().getReference())
+              .isEqualTo(GenericEntityReference.of(TestData.class, 7l));
+          assertThat(i.getBefore().getLabel()).isEqualTo("myLabel1");
+          assertThat(i.getAfter().getLabel()).isEqualTo("myLabel2");
+          assertThat(i.getParentLog()).isEqualTo(historyLogReload);
+          assertThat(i.getParentDifference()).isNull();
+        })
         .isNotEmpty();
     assertThat(historyLog.getDifferences())
-        .filteredOnAssertions(
-            i -> {
-              assertThat(i.getPath().getPath()).isEqualTo(FieldPath.fromString("property2"));
-            })
-        .anySatisfy(
-            i -> {
-              assertThat(i.getPath().getKey()).isNull();
-              assertThat(i.getDifferences()).isEmpty();
-              assertThat(i.getBefore().getSerialized()).isEqualTo("\"value1\"");
-              assertThat(i.getBefore().getReference()).isNull();
-              assertThat(i.getAfter().getSerialized()).isEqualTo("\"value2\"");
-              assertThat(i.getAfter().getReference()).isNull();
-              assertThat(i.getBefore().getLabel()).isEqualTo("myLabel1");
-              assertThat(i.getAfter().getLabel()).isEqualTo("myLabel2");
-              assertThat(i.getParentLog()).isEqualTo(historyLogReload);
-              assertThat(i.getParentDifference()).isNull();
-            });
+        .filteredOnAssertions(i -> {
+          assertThat(i.getPath().getPath()).isEqualTo(FieldPath.fromString("property2"));
+        })
+        .anySatisfy(i -> {
+          assertThat(i.getPath().getKey()).isNull();
+          assertThat(i.getDifferences()).isEmpty();
+          assertThat(i.getBefore().getSerialized()).isEqualTo("\"value1\"");
+          assertThat(i.getBefore().getReference()).isNull();
+          assertThat(i.getAfter().getSerialized()).isEqualTo("\"value2\"");
+          assertThat(i.getAfter().getReference()).isNull();
+          assertThat(i.getBefore().getLabel()).isEqualTo("myLabel1");
+          assertThat(i.getAfter().getLabel()).isEqualTo("myLabel2");
+          assertThat(i.getParentLog()).isEqualTo(historyLogReload);
+          assertThat(i.getParentDifference()).isNull();
+        });
     assertThat(historyLog.getDifferences())
-        .filteredOnAssertions(
-            i -> {
-              assertThat(i.getPath().getPath()).isEqualTo(FieldPath.fromString("properties[]"));
-            })
-        .anySatisfy(
-            i -> {
-              assertThat(i.getPath().getKey().getLabel()).isEqualTo("myKey");
-              assertThat(i.getPath().getKey().getSerialized()).isNull();
-              assertThat(i.getPath().getKey().getReference())
-                  .isEqualTo(GenericEntityReference.of(TestData.class, 11l));
-              assertThat(i.getBefore().getSerialized()).isEqualTo("\"value1\"");
-              assertThat(i.getBefore().getReference()).isNull();
-              assertThat(i.getAfter().getSerialized()).isEqualTo("\"value2\"");
-              assertThat(i.getAfter().getReference()).isNull();
-              assertThat(i.getBefore().getLabel()).isEqualTo("myLabel1");
-              assertThat(i.getAfter().getLabel()).isEqualTo("myLabel2");
-              assertThat(i.getParentLog()).isEqualTo(historyLogReload);
-              assertThat(i.getParentDifference()).isNull();
+        .filteredOnAssertions(i -> {
+          assertThat(i.getPath().getPath()).isEqualTo(FieldPath.fromString("properties[]"));
+        })
+        .anySatisfy(i -> {
+          assertThat(i.getPath().getKey().getLabel()).isEqualTo("myKey");
+          assertThat(i.getPath().getKey().getSerialized()).isNull();
+          assertThat(i.getPath().getKey().getReference())
+              .isEqualTo(GenericEntityReference.of(TestData.class, 11l));
+          assertThat(i.getBefore().getSerialized()).isEqualTo("\"value1\"");
+          assertThat(i.getBefore().getReference()).isNull();
+          assertThat(i.getAfter().getSerialized()).isEqualTo("\"value2\"");
+          assertThat(i.getAfter().getReference()).isNull();
+          assertThat(i.getBefore().getLabel()).isEqualTo("myLabel1");
+          assertThat(i.getAfter().getLabel()).isEqualTo("myLabel2");
+          assertThat(i.getParentLog()).isEqualTo(historyLogReload);
+          assertThat(i.getParentDifference()).isNull();
 
-              assertThat(i.getDifferences())
-                  .first()
-                  .satisfies(
-                      sub -> {
-                        assertThat(sub.getPath().getPath())
-                            .isEqualTo(FieldPath.fromString("subProperty"));
-                        assertThat(sub.getPath().getKey()).isNull();
-                        assertThat(sub.getDifferences()).isEmpty();
-                        assertThat(sub.getBefore().getSerialized()).isNull();
-                        assertThat(sub.getBefore().getReference())
-                            .isEqualTo(GenericEntityReference.of(TestData.class, 163l));
-                        assertThat(sub.getAfter()).isNotNull();
-                        assertThat(sub.getAfter().getLabel()).isNull();
-                        assertThat(sub.getAfter().getReference()).isNull();
-                        assertThat(sub.getAfter().getSerialized()).isNull();
-                        assertThat(sub.getBefore().getLabel()).isEqualTo("myLabel1");
-                        // only first-level references historylog
-                        assertThat(sub.getParentLog()).isNull();
-                        assertThat(sub.getParentDifference()).isEqualTo(historyDifference3);
-                      });
-            });
+          assertThat(i.getDifferences())
+              .first()
+              .satisfies(sub -> {
+                assertThat(sub.getPath().getPath()).isEqualTo(FieldPath.fromString("subProperty"));
+                assertThat(sub.getPath().getKey()).isNull();
+                assertThat(sub.getDifferences()).isEmpty();
+                assertThat(sub.getBefore().getSerialized()).isNull();
+                assertThat(sub.getBefore().getReference())
+                    .isEqualTo(GenericEntityReference.of(TestData.class, 163l));
+                assertThat(sub.getAfter()).isNotNull();
+                assertThat(sub.getAfter().getLabel()).isNull();
+                assertThat(sub.getAfter().getReference()).isNull();
+                assertThat(sub.getAfter().getSerialized()).isNull();
+                assertThat(sub.getBefore().getLabel()).isEqualTo("myLabel1");
+                // only first-level references historylog
+                assertThat(sub.getParentLog()).isNull();
+                assertThat(sub.getParentDifference()).isEqualTo(historyDifference3);
+              });
+        });
     assertThat(historyLog.getEventType()).isEqualTo(TestHistoryLogEventType.EVENT1);
     assertThat(historyLog.getMainObject().getReference())
         .isEqualTo(GenericEntityReference.of(TestData.class, 1l));

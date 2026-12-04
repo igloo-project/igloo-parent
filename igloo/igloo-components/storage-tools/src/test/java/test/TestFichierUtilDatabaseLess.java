@@ -112,7 +112,6 @@ class TestFichierUtilDatabaseLess {
             () -> fichierUtil.checkOrCreateStorageUnit(Path.of("relativePath"), null))
         .isInstanceOf(ConfigurationException.class)
         .hasMessage("Path relativePath must be an absolute path.");
-    ;
   }
 
   @Test

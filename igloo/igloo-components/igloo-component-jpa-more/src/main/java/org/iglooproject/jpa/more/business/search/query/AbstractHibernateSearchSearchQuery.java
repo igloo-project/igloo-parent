@@ -58,13 +58,12 @@ public abstract class AbstractHibernateSearchSearchQuery<
   protected SearchPredicate topLevelPredicate() {
     addFilterBeforeCreateQuery();
     return pf.bool()
-        .with(
-            b -> {
-              b.must(SearchPredicateFactory::matchAll);
-              for (SearchPredicate predicate : predicates) {
-                b.must(predicate);
-              }
-            })
+        .with(b -> {
+          b.must(SearchPredicateFactory::matchAll);
+          for (SearchPredicate predicate : predicates) {
+            b.must(predicate);
+          }
+        })
         .toPredicate();
   }
 
@@ -99,10 +98,8 @@ public abstract class AbstractHibernateSearchSearchQuery<
     return CollectionUtils.isEmpty(sortMap)
         ? SearchSortFactory::composite
         : f ->
-            f.composite(
-                c ->
-                    sortMap.forEach(
-                        (sort, order) ->
-                            sort.getSortFields(order).forEach(s -> c.add(s.apply(f)))));
+            f.composite(c ->
+                sortMap.forEach(
+                    (sort, order) -> sort.getSortFields(order).forEach(s -> c.add(s.apply(f)))));
   }
 }

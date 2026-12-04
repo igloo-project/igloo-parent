@@ -36,17 +36,15 @@ public class LocalTimePickerVueField extends AbstractDatePickerVueField<LocalTim
   @Override
   protected SerializableConsumer<Builder> initDefaultJsVueDatePickerBuilder() {
     return super.initDefaultJsVueDatePickerBuilder()
-        .andThen(
-            builder ->
-                builder
-                    .model(JsHelpers.ofLocalTimeModel(getModel()))
-                    // Modes
-                    .timePicker(JsHelpers.of(true))
-                    // General configuration
-                    .placeholder(JsHelpers.of(getString("datetime.pattern.time.placeholder")))
-                    // Formatting
-                    .format(JsHelpers.of(getString("datetime.pattern.time")))
-                    .formatPlaceholder(
-                        JsHelpers.of(getString("datetime.pattern.time.placeholder"))));
+        .andThen(builder ->
+            builder
+                .model(JsHelpers.ofLocalTimeModel(getModel()))
+                // Modes
+                .timePicker(JsHelpers.of(true))
+                // General configuration
+                .placeholder(JsHelpers.of(getString("datetime.pattern.time.placeholder")))
+                // Formatting
+                .format(JsHelpers.of(getString("datetime.pattern.time")))
+                .formatPlaceholder(JsHelpers.of(getString("datetime.pattern.time.placeholder"))));
   }
 }

@@ -71,9 +71,8 @@ class TestTransactionSynchronization extends AbstractJpaMoreTestCase {
   @Test
   void testTaskNoTransaction() {
     // Cannot push tasks if there's no transaction
-    assertThatCode(
-            () ->
-                transactionSynchronizationTaskManagerService.push(new TestCreateAfterCommitTask()))
+    assertThatCode(() ->
+            transactionSynchronizationTaskManagerService.push(new TestCreateAfterCommitTask()))
         .isInstanceOf(IllegalStateException.class)
         .hasMessage(
             TransactionSynchronizationTaskManagerServiceImpl
@@ -102,12 +101,10 @@ class TestTransactionSynchronization extends AbstractJpaMoreTestCase {
 
     final Long testEntityId = entity.getId();
 
-    writeTransactionTemplate.executeWithoutResult(
-        status -> {
-          transactionSynchronizationTaskManagerService.push(
-              new TestDeleteOnRollbackTask(testEntityId));
-          status.setRollbackOnly();
-        });
+    writeTransactionTemplate.executeWithoutResult(status -> {
+      transactionSynchronizationTaskManagerService.push(new TestDeleteOnRollbackTask(testEntityId));
+      status.setRollbackOnly();
+    });
 
     entityManagerClear();
 
@@ -124,23 +121,21 @@ class TestTransactionSynchronization extends AbstractJpaMoreTestCase {
     testEntityService.create(entityNOTExpectedToBeDeleted);
     final Long entityNOTExpectedToBeDeletedId = entityNOTExpectedToBeDeleted.getId();
 
-    writeTransactionTemplate.executeWithoutResult(
-        status -> {
-          // Create a new transaction
-          writeRequiresNewTransactionTemplate.executeWithoutResult(
-              _ -> {
-                // Should not be executed since this transaction will execute just fine
-                transactionSynchronizationTaskManagerService.push(
-                    new TestDeleteOnRollbackTask(entityNOTExpectedToBeDeletedId));
-              });
+    writeTransactionTemplate.executeWithoutResult(status -> {
+      // Create a new transaction
+      writeRequiresNewTransactionTemplate.executeWithoutResult(_ -> {
+        // Should not be executed since this transaction will execute just fine
+        transactionSynchronizationTaskManagerService.push(
+            new TestDeleteOnRollbackTask(entityNOTExpectedToBeDeletedId));
+      });
 
-          // Should not trigger the execution of the rollback task declared above, but only the
-          // one below
-          status.setRollbackOnly();
+      // Should not trigger the execution of the rollback task declared above, but only the
+      // one below
+      status.setRollbackOnly();
 
-          transactionSynchronizationTaskManagerService.push(
-              new TestDeleteOnRollbackTask(entityExpectedToBeDeletedId));
-        });
+      transactionSynchronizationTaskManagerService.push(
+          new TestDeleteOnRollbackTask(entityExpectedToBeDeletedId));
+    });
 
     entityManagerClear();
 
@@ -156,22 +151,21 @@ class TestTransactionSynchronization extends AbstractJpaMoreTestCase {
 
     final MutableObject<TestUseEntityBeforeCommitOrClearTask> taskReference = new MutableObject<>();
 
-    writeTransactionTemplate.executeWithoutResult(
-        _ -> {
-          TestEntity reloadedEntity = testEntityService.getById(entityId);
+    writeTransactionTemplate.executeWithoutResult(_ -> {
+      TestEntity reloadedEntity = testEntityService.getById(entityId);
 
-          // This task will fail if executed when the entity is not in the session anymore
-          TestUseEntityBeforeCommitOrClearTask task =
-              new TestUseEntityBeforeCommitOrClearTask(reloadedEntity);
-          taskReference.setValue(task);
+      // This task will fail if executed when the entity is not in the session anymore
+      TestUseEntityBeforeCommitOrClearTask task =
+          new TestUseEntityBeforeCommitOrClearTask(reloadedEntity);
+      taskReference.setValue(task);
 
-          transactionSynchronizationTaskManagerService.push(task);
+      transactionSynchronizationTaskManagerService.push(task);
 
-          // Should trigger the task's execution
-          transactionSynchronizationTaskManagerService.beforeClear();
+      // Should trigger the task's execution
+      transactionSynchronizationTaskManagerService.beforeClear();
 
-          entityManagerClear();
-        });
+      entityManagerClear();
+    });
 
     entityManagerClear();
 
@@ -186,24 +180,23 @@ class TestTransactionSynchronization extends AbstractJpaMoreTestCase {
 
     final MutableObject<TestUseEntityBeforeCommitOrClearTask> taskReference = new MutableObject<>();
 
-    writeTransactionTemplate.executeWithoutResult(
-        status -> {
-          TestEntity reloadedEntity = testEntityService.getById(entityId);
+    writeTransactionTemplate.executeWithoutResult(status -> {
+      TestEntity reloadedEntity = testEntityService.getById(entityId);
 
-          // This task will fail if executed when the entity is not in the session anymore
-          TestUseEntityBeforeCommitOrClearTask task =
-              new TestUseEntityBeforeCommitOrClearTask(reloadedEntity);
-          taskReference.setValue(task);
+      // This task will fail if executed when the entity is not in the session anymore
+      TestUseEntityBeforeCommitOrClearTask task =
+          new TestUseEntityBeforeCommitOrClearTask(reloadedEntity);
+      taskReference.setValue(task);
 
-          transactionSynchronizationTaskManagerService.push(task);
+      transactionSynchronizationTaskManagerService.push(task);
 
-          // Should trigger the task's execution
-          transactionSynchronizationTaskManagerService.beforeClear();
+      // Should trigger the task's execution
+      transactionSynchronizationTaskManagerService.beforeClear();
 
-          entityManagerClear();
+      entityManagerClear();
 
-          status.setRollbackOnly();
-        });
+      status.setRollbackOnly();
+    });
 
     entityManagerClear();
 

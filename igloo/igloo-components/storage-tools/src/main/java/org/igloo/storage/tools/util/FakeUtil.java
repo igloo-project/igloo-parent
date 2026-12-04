@@ -83,13 +83,12 @@ public class FakeUtil {
     int fichierCount = 0;
     try {
       List<Fichier> fichiers =
-          entityManagerHelper.doWithReadOnlyTransaction(
-              e -> {
-                TypedQuery<Fichier> query =
-                    e.createQuery("SELECT f FROM Fichier f WHERE f.id IN (:ids)", Fichier.class);
-                query.setParameter("ids", fichierIds);
-                return query.getResultList();
-              });
+          entityManagerHelper.doWithReadOnlyTransaction(e -> {
+            TypedQuery<Fichier> query =
+                e.createQuery("SELECT f FROM Fichier f WHERE f.id IN (:ids)", Fichier.class);
+            query.setParameter("ids", fichierIds);
+            return query.getResultList();
+          });
       for (Fichier fichier : fichiers) {
         try {
           generate(root, fichier, useRelativePath);

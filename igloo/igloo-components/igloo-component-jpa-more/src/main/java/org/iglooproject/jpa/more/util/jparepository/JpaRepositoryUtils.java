@@ -27,11 +27,10 @@ public class JpaRepositoryUtils {
       Map<? extends ISort<Order>, SortOrder> sorts, CriteriaBuilder cb, Root<?> root) {
     return sorts.entrySet().stream()
         .flatMap(entry -> entry.getKey().getSortFields(entry.getValue()).stream())
-        .map(
-            o ->
-                o.getDirection().isAscending()
-                    ? cb.asc(root.get(o.getProperty()))
-                    : cb.desc(root.get(o.getProperty())))
+        .map(o ->
+            o.getDirection().isAscending()
+                ? cb.asc(root.get(o.getProperty()))
+                : cb.desc(root.get(o.getProperty())))
         .toList();
   }
 }

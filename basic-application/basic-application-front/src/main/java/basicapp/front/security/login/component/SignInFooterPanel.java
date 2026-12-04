@@ -23,20 +23,18 @@ public class SignInFooterPanel extends Panel {
         SecurityPasswordRecoveryRequestCreationPage.linkDescriptor()
             .link("passwordRecoveryRequestCreation")
             .add(
-                Condition.isTrue(
-                        () ->
-                            securityManagementController
-                                .getSecurityOptions(UserType.BASIC)
-                                .isPasswordUserRecoveryEnabled())
+                Condition.isTrue(() ->
+                        securityManagementController
+                            .getSecurityOptions(UserType.BASIC)
+                            .isPasswordUserRecoveryEnabled())
                     .thenShow()),
         SecurityPasswordRecoveryRequestResetPage.linkDescriptor()
             .link("passwordRecoveryRequestReset")
             .add(
-                Condition.isTrue(
-                        () ->
-                            securityManagementController
-                                .getSecurityOptions(UserType.BASIC)
-                                .isPasswordUserRecoveryEnabled())
+                Condition.isTrue(() ->
+                        securityManagementController
+                            .getSecurityOptions(UserType.BASIC)
+                            .isPasswordUserRecoveryEnabled())
                     .thenShow()));
   }
 }

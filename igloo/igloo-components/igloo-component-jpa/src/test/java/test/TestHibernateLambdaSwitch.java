@@ -158,21 +158,20 @@ class TestHibernateLambdaSwitch {
 
       // build objects
       IntStream.range(0, nbObjects)
-          .forEach(
-              _ -> {
-                try {
-                  Object entity;
-                  entity = clazz.getConstructor().newInstance();
-                  method1.invoke(entity, r.nextLong());
-                  myEntities.add(entity);
-                } catch (NoSuchMethodException
-                    | InstantiationException
-                    | IllegalAccessException
-                    | IllegalArgumentException
-                    | InvocationTargetException e) {
-                  throw new IllegalStateException(e);
-                }
-              });
+          .forEach(_ -> {
+            try {
+              Object entity;
+              entity = clazz.getConstructor().newInstance();
+              method1.invoke(entity, r.nextLong());
+              myEntities.add(entity);
+            } catch (NoSuchMethodException
+                | InstantiationException
+                | IllegalAccessException
+                | IllegalArgumentException
+                | InvocationTargetException e) {
+              throw new IllegalStateException(e);
+            }
+          });
 
       List<Long> results = new ArrayList<>(nLoop);
       // compare objects for n loops

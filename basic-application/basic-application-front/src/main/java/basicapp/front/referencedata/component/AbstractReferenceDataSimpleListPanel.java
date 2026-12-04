@@ -55,11 +55,10 @@ public abstract class AbstractReferenceDataSimpleListPanel<
                         addColumns(
                             DataTableBuilder.start(dataProvider, dataProvider.getSortModel())))
                     .rows()
-                    .withClass(
-                        itemModel ->
-                            (itemModel != null && !itemModel.getObject().isEnabled())
-                                ? Model.of(TABLE_ROW_DISABLED)
-                                : Model.of(""))
+                    .withClass(itemModel ->
+                        (itemModel != null && !itemModel.getObject().isEnabled())
+                            ? Model.of(TABLE_ROW_DISABLED)
+                            : Model.of(""))
                     .end()
                     .bootstrapCard()
                     .count("referenceData.common.count")

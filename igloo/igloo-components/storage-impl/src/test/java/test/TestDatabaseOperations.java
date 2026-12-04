@@ -161,18 +161,16 @@ class TestDatabaseOperations extends AbstractTest {
         .isEqualTo(FichierType2.CONTENT3);
 
     Session session = entityManager.unwrap(Session.class);
-    session.doWork(
-        c -> {
-          try (PreparedStatement s =
-              c.prepareStatement("select id, type from fichier order by id")) {
-            ResultSet rs = s.executeQuery();
-            assertThat(rs.next()).isTrue();
-            assertThat(rs.getString(2)).isEqualTo("CONTENT1");
-            assertThat(rs.next()).isTrue();
-            assertThat(rs.getString(2)).isEqualTo("CONTENT3");
-            assertThat(rs.next()).isFalse();
-          }
-        });
+    session.doWork(c -> {
+      try (PreparedStatement s = c.prepareStatement("select id, type from fichier order by id")) {
+        ResultSet rs = s.executeQuery();
+        assertThat(rs.next()).isTrue();
+        assertThat(rs.getString(2)).isEqualTo("CONTENT1");
+        assertThat(rs.next()).isTrue();
+        assertThat(rs.getString(2)).isEqualTo("CONTENT3");
+        assertThat(rs.next()).isFalse();
+      }
+    });
   }
 
   /** Persist {@link Fichier} with minimal attribute initialized */
@@ -288,39 +286,37 @@ class TestDatabaseOperations extends AbstractTest {
     CountDownLatch latch2 = new CountDownLatch(1);
     ExecutorService executor = Executors.newFixedThreadPool(2);
     Future<Long> id3 =
-        executor.submit(
-            () ->
-                doInWriteTransaction(
-                    entityManagerFactory,
-                    () -> {
-                      // wait for id4 generation
-                      try {
-                        latch1.await();
-                      } catch (InterruptedException _) {
-                        throw new IllegalStateException();
-                      }
-                      Long id = databaseOperations.generateStorageUnit();
-                      // wait for id4 transaction end
-                      latch2.countDown();
-                      return id;
-                    }));
+        executor.submit(() ->
+            doInWriteTransaction(
+                entityManagerFactory,
+                () -> {
+                  // wait for id4 generation
+                  try {
+                    latch1.await();
+                  } catch (InterruptedException _) {
+                    throw new IllegalStateException();
+                  }
+                  Long id = databaseOperations.generateStorageUnit();
+                  // wait for id4 transaction end
+                  latch2.countDown();
+                  return id;
+                }));
     Future<Long> id4 =
-        executor.submit(
-            () ->
-                doInWriteTransaction(
-                    entityManagerFactory,
-                    () -> {
-                      // generate
-                      Long id = databaseOperations.generateStorageUnit();
-                      // trigger and wait id3 generation
-                      latch1.countDown();
-                      try {
-                        latch2.await();
-                      } catch (InterruptedException _) {
-                        throw new IllegalStateException();
-                      }
-                      return id;
-                    }));
+        executor.submit(() ->
+            doInWriteTransaction(
+                entityManagerFactory,
+                () -> {
+                  // generate
+                  Long id = databaseOperations.generateStorageUnit();
+                  // trigger and wait id3 generation
+                  latch1.countDown();
+                  try {
+                    latch2.await();
+                  } catch (InterruptedException _) {
+                    throw new IllegalStateException();
+                  }
+                  return id;
+                }));
     executor.shutdown();
     executor.awaitTermination(10, TimeUnit.SECONDS);
 
@@ -344,39 +340,37 @@ class TestDatabaseOperations extends AbstractTest {
     CountDownLatch latch2 = new CountDownLatch(1);
     ExecutorService executor = Executors.newFixedThreadPool(2);
     Future<Long> id3 =
-        executor.submit(
-            () ->
-                doInWriteTransaction(
-                    entityManagerFactory,
-                    () -> {
-                      // wait for id4 generation
-                      try {
-                        latch1.await();
-                      } catch (InterruptedException _) {
-                        throw new IllegalStateException();
-                      }
-                      Long id = databaseOperations.generateFichier();
-                      // wait for id4 transaction end
-                      latch2.countDown();
-                      return id;
-                    }));
+        executor.submit(() ->
+            doInWriteTransaction(
+                entityManagerFactory,
+                () -> {
+                  // wait for id4 generation
+                  try {
+                    latch1.await();
+                  } catch (InterruptedException _) {
+                    throw new IllegalStateException();
+                  }
+                  Long id = databaseOperations.generateFichier();
+                  // wait for id4 transaction end
+                  latch2.countDown();
+                  return id;
+                }));
     Future<Long> id4 =
-        executor.submit(
-            () ->
-                doInWriteTransaction(
-                    entityManagerFactory,
-                    () -> {
-                      // generate
-                      Long id = databaseOperations.generateFichier();
-                      // trigger and wait id3 generation
-                      latch1.countDown();
-                      try {
-                        latch2.await();
-                      } catch (InterruptedException _) {
-                        throw new IllegalStateException();
-                      }
-                      return id;
-                    }));
+        executor.submit(() ->
+            doInWriteTransaction(
+                entityManagerFactory,
+                () -> {
+                  // generate
+                  Long id = databaseOperations.generateFichier();
+                  // trigger and wait id3 generation
+                  latch1.countDown();
+                  try {
+                    latch2.await();
+                  } catch (InterruptedException _) {
+                    throw new IllegalStateException();
+                  }
+                  return id;
+                }));
     executor.shutdown();
     executor.awaitTermination(10, TimeUnit.SECONDS);
 
@@ -461,13 +455,12 @@ class TestDatabaseOperations extends AbstractTest {
 
   @Test
   void testLoadAliveStorageUnitNoUnit() {
-    assertThatCode(
-            () ->
-                doInReadTransaction(
-                    entityManagerFactory,
-                    () -> {
-                      return databaseOperations.loadAliveStorageUnit(StorageUnitType.TYPE_1);
-                    }))
+    assertThatCode(() ->
+            doInReadTransaction(
+                entityManagerFactory,
+                () -> {
+                  return databaseOperations.loadAliveStorageUnit(StorageUnitType.TYPE_1);
+                }))
         .as("No storage unit available")
         .isInstanceOf(NoSuchElementException.class);
   }
@@ -475,13 +468,12 @@ class TestDatabaseOperations extends AbstractTest {
   @Test
   void testLoadAliveStorageUnitNoAliveUnit() {
     createStorageUnit(entityManagerFactory, 1, StorageUnitType.TYPE_1, StorageUnitStatus.ARCHIVED);
-    assertThatCode(
-            () ->
-                doInReadTransaction(
-                    entityManagerFactory,
-                    () -> {
-                      return databaseOperations.loadAliveStorageUnit(StorageUnitType.TYPE_1);
-                    }))
+    assertThatCode(() ->
+            doInReadTransaction(
+                entityManagerFactory,
+                () -> {
+                  return databaseOperations.loadAliveStorageUnit(StorageUnitType.TYPE_1);
+                }))
         .as("No storage unit with the right status available")
         .isInstanceOf(NoSuchElementException.class);
   }
@@ -489,13 +481,12 @@ class TestDatabaseOperations extends AbstractTest {
   @Test
   void testLoadAliveStorageUnitNoTypeUnit() {
     createStorageUnit(entityManagerFactory, 1, StorageUnitType.TYPE_2, StorageUnitStatus.ALIVE);
-    assertThatCode(
-            () ->
-                doInReadTransaction(
-                    entityManagerFactory,
-                    () -> {
-                      return databaseOperations.loadAliveStorageUnit(StorageUnitType.TYPE_1);
-                    }))
+    assertThatCode(() ->
+            doInReadTransaction(
+                entityManagerFactory,
+                () -> {
+                  return databaseOperations.loadAliveStorageUnit(StorageUnitType.TYPE_1);
+                }))
         .as("No storage unit with the right type available")
         .isInstanceOf(NoSuchElementException.class);
   }
@@ -2031,13 +2022,12 @@ class TestDatabaseOperations extends AbstractTest {
     StorageUnit unit =
         createStorageUnit(
             entityManagerFactory, 1l, StorageUnitType.TYPE_1, StorageUnitStatus.ARCHIVED);
-    assertThatCode(
-            () ->
-                doInWriteTransaction(
-                    entityManagerFactory,
-                    () -> {
-                      return databaseOperations.splitStorageUnit(unit, 2l, "path2");
-                    }))
+    assertThatCode(() ->
+            doInWriteTransaction(
+                entityManagerFactory,
+                () -> {
+                  return databaseOperations.splitStorageUnit(unit, 2l, "path2");
+                }))
         .isInstanceOf(IllegalStateException.class)
         .hasMessageContaining("Original status")
         .hasMessageContaining("unexpected");

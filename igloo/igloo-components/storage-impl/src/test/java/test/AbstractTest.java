@@ -100,10 +100,9 @@ abstract class AbstractTest {
       EntityManagerFactory entityManagerFactory, Function<EntityManager, T> action) {
     PlatformTransactionManager transactionManager = new JpaTransactionManager(entityManagerFactory);
     transactionTemplate = new TransactionTemplate(transactionManager, writeTransactionAttribute());
-    return transactionTemplate.execute(
-        _ ->
-            action.apply(
-                EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory)));
+    return transactionTemplate.execute(_ ->
+        action.apply(
+            EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory)));
   }
 
   <T> T doInReadTransaction(EntityManagerFactory entityManagerFactory, Supplier<T> action) {
@@ -116,10 +115,9 @@ abstract class AbstractTest {
       EntityManagerFactory entityManagerFactory, Function<EntityManager, T> action) {
     PlatformTransactionManager transactionManager = new JpaTransactionManager(entityManagerFactory);
     transactionTemplate = new TransactionTemplate(transactionManager, readTransactionAttribute());
-    return transactionTemplate.execute(
-        _ ->
-            action.apply(
-                EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory)));
+    return transactionTemplate.execute(_ ->
+        action.apply(
+            EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory)));
   }
 
   protected Fichier createFichier(String filename, IFichierType fichierType, String fileContent) {
@@ -131,19 +129,18 @@ abstract class AbstractTest {
       IFichierType fichierType,
       String fileContent,
       Consumer<Fichier> postCreationAction) {
-    return transactionTemplate.execute(
-        _ -> {
-          Fichier fichier = null;
-          try (InputStream bais =
-              new ByteArrayInputStream(fileContent.getBytes(StandardCharsets.UTF_8))) {
-            fichier = storageService.addFichier(filename, fichierType, bais);
-            return fichier;
-          } catch (IOException e) {
-            throw new IllegalStateException(e);
-          } finally {
-            postCreationAction.accept(fichier);
-          }
-        });
+    return transactionTemplate.execute(_ -> {
+      Fichier fichier = null;
+      try (InputStream bais =
+          new ByteArrayInputStream(fileContent.getBytes(StandardCharsets.UTF_8))) {
+        fichier = storageService.addFichier(filename, fichierType, bais);
+        return fichier;
+      } catch (IOException e) {
+        throw new IllegalStateException(e);
+      } finally {
+        postCreationAction.accept(fichier);
+      }
+    });
   }
 
   protected DefaultTransactionAttribute writeTransactionAttribute() {

@@ -26,10 +26,9 @@ public class CriteriaUtils {
   public static <X, Y> Join<X, Y> getOrCreatejoin(
       From<X, Y> from, String attribute, JoinType joinType) {
     return from.getJoins().stream()
-        .filter(
-            j ->
-                Objects.equal(j.getAttribute().getName(), attribute)
-                    && Objects.equal(j.getJoinType(), joinType))
+        .filter(j ->
+            Objects.equal(j.getAttribute().getName(), attribute)
+                && Objects.equal(j.getJoinType(), joinType))
         .map(j -> (Join<X, Y>) j)
         .findFirst()
         .orElseGet(() -> from.join(attribute, joinType));
@@ -58,18 +57,16 @@ public class CriteriaUtils {
   public static <X, Y> Join<X, Y> getOrCreatejoinWithAlias(
       From<X, Y> from, String attribute, String alias, JoinType joinType) {
     return from.getJoins().stream()
-        .filter(
-            j ->
-                Objects.equal(j.getAlias(), alias)
-                    && Objects.equal(j.getAttribute().getName(), attribute)
-                    && Objects.equal(j.getJoinType(), joinType))
+        .filter(j ->
+            Objects.equal(j.getAlias(), alias)
+                && Objects.equal(j.getAttribute().getName(), attribute)
+                && Objects.equal(j.getJoinType(), joinType))
         .map(j -> (Join<X, Y>) j)
         .findFirst()
-        .orElseGet(
-            () -> {
-              Join<X, Y> join = from.join(attribute, joinType);
-              join.alias(alias);
-              return join;
-            });
+        .orElseGet(() -> {
+          Join<X, Y> join = from.join(attribute, joinType);
+          join.alias(alias);
+          return join;
+        });
   }
 }

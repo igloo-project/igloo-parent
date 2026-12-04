@@ -31,11 +31,10 @@ public class SidebarUserPanel extends Panel {
       LoadableDetachableModel.of(() -> BasicApplicationSession.get().getOriginalAuthentication());
 
   private final IModel<String> originalAuthenticationNameModel =
-      LoadableDetachableModel.of(
-          () -> {
-            Authentication originalAuthentication = originalAuthenticationModel.getObject();
-            return originalAuthentication != null ? originalAuthentication.getName() : null;
-          });
+      LoadableDetachableModel.of(() -> {
+        Authentication originalAuthentication = originalAuthenticationModel.getObject();
+        return originalAuthentication != null ? originalAuthentication.getName() : null;
+      });
 
   public SidebarUserPanel(String id) {
     super(id);

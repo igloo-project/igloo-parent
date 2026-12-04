@@ -66,11 +66,10 @@ public class TestResourceLinkDescriptorMapper extends AbstractAnyTargetTestLinkD
                   builder) {
     return builder.resource(
         DetachableFactories.forUnit(
-            ReadOnlyModel.factory(
-                input ->
-                    input == null
-                        ? TestLinkDescriptorNoParameterResource.REFERENCE
-                        : TestLinkDescriptorOneParameterResource.REFERENCE)));
+            ReadOnlyModel.factory(input ->
+                input == null
+                    ? TestLinkDescriptorNoParameterResource.REFERENCE
+                    : TestLinkDescriptorOneParameterResource.REFERENCE)));
   }
 
   @Override

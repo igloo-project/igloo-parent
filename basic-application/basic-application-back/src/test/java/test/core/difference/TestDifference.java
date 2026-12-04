@@ -27,9 +27,10 @@ class TestDifference {
             new ByteArrayInputStream(fieldsPlainString.getBytes(StandardCharsets.UTF_8)))
         .as(
             """
-        Difference introspection model changed from reference;
-        update introspection configuration or update %s.txt file with content:
-        %s"""
+            Difference introspection model changed from reference;
+            update introspection configuration or update %s.txt file with content:
+            %s\
+            """
                 .formatted(name, fieldsPlainString))
         .hasSameContentAs(loadFields(name));
   }

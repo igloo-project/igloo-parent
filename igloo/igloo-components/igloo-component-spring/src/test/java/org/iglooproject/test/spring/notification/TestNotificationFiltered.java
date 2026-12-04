@@ -38,14 +38,13 @@ class TestNotificationFiltered extends AbstractTestNotification {
     List<String> filtered = propertyService.get(SpringPropertyIds.NOTIFICATION_MAIL_FILTER_EMAILS);
     List<InternetAddress> filteredAddress =
         filtered.stream()
-            .map(
-                m -> {
-                  try {
-                    return new InternetAddress(m);
-                  } catch (AddressException e) {
-                    throw new RuntimeException(e);
-                  }
-                })
+            .map(m -> {
+              try {
+                return new InternetAddress(m);
+              } catch (AddressException e) {
+                throw new RuntimeException(e);
+              }
+            })
             .collect(Collectors.toList());
     Assertions.assertThat(mimeMessage.getRecipients(RecipientType.TO))
         .hasSize(filtered.size())

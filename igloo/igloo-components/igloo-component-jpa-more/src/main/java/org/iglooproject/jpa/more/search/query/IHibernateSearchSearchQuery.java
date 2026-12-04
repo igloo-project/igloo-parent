@@ -19,14 +19,10 @@ public interface IHibernateSearchSearchQuery<
     }
 
     return f ->
-        f.composite(
-            c ->
-                sorts
-                    .entrySet()
-                    .forEach(
-                        e ->
-                            e.getKey()
-                                .getSortFields(e.getValue())
-                                .forEach(s -> c.add(s.apply(f)))));
+        f.composite(c ->
+            sorts
+                .entrySet()
+                .forEach(
+                    e -> e.getKey().getSortFields(e.getValue()).forEach(s -> c.add(s.apply(f)))));
   }
 }

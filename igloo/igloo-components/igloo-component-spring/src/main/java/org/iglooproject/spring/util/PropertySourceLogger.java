@@ -146,37 +146,35 @@ public class PropertySourceLogger implements ApplicationListener<ContextRefreshe
       Set<String> propertyNames) {
     ((ConfigurableEnvironment) context.getEnvironment())
         .getPropertySources()
-        .forEach(
-            p -> {
-              if (p instanceof SystemEnvironmentPropertySource) {
-                // skipped
-              } else if (p instanceof EnumerablePropertySource<?>) {
-                propertyNames.addAll(
-                    Lists.newArrayList(((EnumerablePropertySource<?>) p).getPropertyNames()));
-              } else {
-                LOGGER.warn("{} is not enumerable", p);
-                skippedProperties
-                    .append(String.format("skipped PropertySource: %s as it is not enumerable", p))
-                    .append("\n");
-              }
-            });
+        .forEach(p -> {
+          if (p instanceof SystemEnvironmentPropertySource) {
+            // skipped
+          } else if (p instanceof EnumerablePropertySource<?>) {
+            propertyNames.addAll(
+                Lists.newArrayList(((EnumerablePropertySource<?>) p).getPropertyNames()));
+          } else {
+            LOGGER.warn("{} is not enumerable", p);
+            skippedProperties
+                .append(String.format("skipped PropertySource: %s as it is not enumerable", p))
+                .append("\n");
+          }
+        });
     ConfigurableEnvironment environment = context.getBean(ConfigurableEnvironment.class);
     environment
         .getPropertySources()
-        .forEach(
-            p -> {
-              if (ENVIRONMENT_PROPERTIES_PROPERTY_SOURCE_NAME.equals(p.getName())) {
-                // skipped
-              } else if (p instanceof EnumerablePropertySource<?>) {
-                propertyNames.addAll(
-                    Lists.newArrayList(((EnumerablePropertySource<?>) p).getPropertyNames()));
-              } else {
-                LOGGER.warn("{} is not enumerable", p);
-                skippedProperties
-                    .append(String.format("skipped PropertySource: %s as it is not enumerable", p))
-                    .append("\n");
-              }
-            });
+        .forEach(p -> {
+          if (ENVIRONMENT_PROPERTIES_PROPERTY_SOURCE_NAME.equals(p.getName())) {
+            // skipped
+          } else if (p instanceof EnumerablePropertySource<?>) {
+            propertyNames.addAll(
+                Lists.newArrayList(((EnumerablePropertySource<?>) p).getPropertyNames()));
+          } else {
+            LOGGER.warn("{} is not enumerable", p);
+            skippedProperties
+                .append(String.format("skipped PropertySource: %s as it is not enumerable", p))
+                .append("\n");
+          }
+        });
   }
 
   private void writeConfiguration(

@@ -156,52 +156,49 @@ class TestPerformance extends AbstractTest {
     List<Fichier> removedFiles =
         removed.stream()
             .limit(50)
-            .peek(
-                f -> {
-                  // remove file
-                  Path absolutePath = Path.of(unit.getPath()).resolve(f.getRelativePath());
-                  if (!absolutePath.toFile().delete()) {
-                    throw new IllegalStateException(
-                        String.format("Cannot remove %s", f.getRelativePath()));
-                  }
-                  removedFilesSize.addAndGet(-f.getSize());
-                })
+            .peek(f -> {
+              // remove file
+              Path absolutePath = Path.of(unit.getPath()).resolve(f.getRelativePath());
+              if (!absolutePath.toFile().delete()) {
+                throw new IllegalStateException(
+                    String.format("Cannot remove %s", f.getRelativePath()));
+              }
+              removedFilesSize.addAndGet(-f.getSize());
+            })
             .collect(Collectors.toList());
     List<Path> removedEntities =
         removed.stream()
             .skip(50)
             .limit(50)
-            .peek(
-                f ->
-                    doInWriteTransaction(
-                        entityManagerFactory,
-                        () -> {
-                          // remove fichier
-                          EntityManager em =
-                              EntityManagerFactoryUtils.getTransactionalEntityManager(
-                                  entityManagerFactory);
-                          em.remove(em.find(Fichier.class, f.getId()));
-                          removedEntitiesSize.addAndGet(-f.getSize());
-                          return f;
-                        }))
+            .peek(f ->
+                doInWriteTransaction(
+                    entityManagerFactory,
+                    () -> {
+                      // remove fichier
+                      EntityManager em =
+                          EntityManagerFactoryUtils.getTransactionalEntityManager(
+                              entityManagerFactory);
+                      em.remove(em.find(Fichier.class, f.getId()));
+                      removedEntitiesSize.addAndGet(-f.getSize());
+                      return f;
+                    }))
             .map(f -> Path.of(unit.getPath()).resolve(f.getRelativePath()))
             .collect(Collectors.toList());
     List<Fichier> contentAltered =
         removed.stream()
             .skip(100)
             .limit(50)
-            .peek(
-                f -> {
-                  // modify content
-                  Path absolutePath = Path.of(unit.getPath()).resolve(f.getRelativePath());
-                  byte[] newContent = "alteredContent".getBytes(StandardCharsets.UTF_8);
-                  try (FileOutputStream fos = new FileOutputStream(absolutePath.toFile())) {
-                    IOUtils.copy(new ByteArrayInputStream(newContent), fos);
-                  } catch (IOException e) {
-                    throw new IllegalStateException(e);
-                  }
-                  alteredSize.addAndGet(-f.getSize() + newContent.length);
-                })
+            .peek(f -> {
+              // modify content
+              Path absolutePath = Path.of(unit.getPath()).resolve(f.getRelativePath());
+              byte[] newContent = "alteredContent".getBytes(StandardCharsets.UTF_8);
+              try (FileOutputStream fos = new FileOutputStream(absolutePath.toFile())) {
+                IOUtils.copy(new ByteArrayInputStream(newContent), fos);
+              } catch (IOException e) {
+                throw new IllegalStateException(e);
+              }
+              alteredSize.addAndGet(-f.getSize() + newContent.length);
+            })
             .collect(Collectors.toList());
 
     checkConsistency(

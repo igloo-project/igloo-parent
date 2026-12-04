@@ -58,19 +58,18 @@ public class LocalDateRangePickerVueField
   @Override
   protected SerializableConsumer<Builder> initDefaultJsVueDatePickerBuilder() {
     return super.initDefaultJsVueDatePickerBuilder()
-        .andThen(
-            builder ->
-                builder
-                    .model(JsHelpers.ofLocalDatePair(getModel()))
-                    // Modes
-                    .range(JsHelpers.ofLiteral("{ partialRange: false }"))
-                    // General configuration
-                    .placeholder(JsHelpers.of(getString("datetime.pattern.date.range.placeholder")))
-                    // Time picker configuration
-                    .enableTimePicker(JsHelpers.of(false))
-                    // Formatting
-                    .format(JsHelpers.of(getString("datetime.pattern.date")))
-                    .formatPlaceholder(
-                        JsHelpers.of(getString("datetime.pattern.date.range.placeholder"))));
+        .andThen(builder ->
+            builder
+                .model(JsHelpers.ofLocalDatePair(getModel()))
+                // Modes
+                .range(JsHelpers.ofLiteral("{ partialRange: false }"))
+                // General configuration
+                .placeholder(JsHelpers.of(getString("datetime.pattern.date.range.placeholder")))
+                // Time picker configuration
+                .enableTimePicker(JsHelpers.of(false))
+                // Formatting
+                .format(JsHelpers.of(getString("datetime.pattern.date")))
+                .formatPlaceholder(
+                    JsHelpers.of(getString("datetime.pattern.date.range.placeholder"))));
   }
 }

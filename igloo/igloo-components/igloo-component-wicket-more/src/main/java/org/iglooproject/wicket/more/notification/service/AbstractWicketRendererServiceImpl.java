@@ -21,10 +21,9 @@ public abstract class AbstractWicketRendererServiceImpl
       final IOfflineComponentProvider<? extends Component> offlineComponent,
       final Locale locale,
       final String variation) {
-    return securityService.runAsSystem(
-        () ->
-            AbstractWicketRendererServiceImpl.super.renderComponent(
-                offlineComponent, locale, variation));
+    return securityService.runAsSystem(() ->
+        AbstractWicketRendererServiceImpl.super.renderComponent(
+            offlineComponent, locale, variation));
   }
 
   @Override
@@ -32,9 +31,7 @@ public abstract class AbstractWicketRendererServiceImpl
       final IOfflineComponentProvider<? extends Page> offlineComponent,
       final Locale locale,
       final String variation) {
-    return securityService.runAsSystem(
-        () ->
-            AbstractWicketRendererServiceImpl.super.renderPage(
-                offlineComponent, locale, variation));
+    return securityService.runAsSystem(() ->
+        AbstractWicketRendererServiceImpl.super.renderPage(offlineComponent, locale, variation));
   }
 }

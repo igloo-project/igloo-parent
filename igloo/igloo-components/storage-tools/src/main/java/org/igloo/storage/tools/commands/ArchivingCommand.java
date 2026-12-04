@@ -51,7 +51,8 @@ import picocli.CommandLine.ParentCommand;
         safe:
         * files already moved and updated will be considered as already moved,
         * if file is already moved and entity is still set to the former
-          location, it will be updated to the new location.""")
+          location, it will be updated to the new location.\
+        """)
 public class ArchivingCommand implements Callable<Integer> {
   @ParentCommand StorageToolsMain parentCommand;
 
