@@ -102,27 +102,25 @@ public class ConsoleMaintenanceTaskDetailPage extends ConsoleMaintenanceTaskTemp
             getString("common.error.unexpected"));
 
     IModel<IBootstrapColor> statusColorModel =
-        LoadableDetachableModel.of(
-            () -> {
-              QueuedTaskHolder queuedTaskHolder = queuedTaskHolderModel.getObject();
+        LoadableDetachableModel.of(() -> {
+          QueuedTaskHolder queuedTaskHolder = queuedTaskHolderModel.getObject();
 
-              if (TaskStatus.COMPLETED.equals(queuedTaskHolder.getStatus())) {
-                TaskResult result = queuedTaskHolder.getResult();
+          if (TaskStatus.COMPLETED.equals(queuedTaskHolder.getStatus())) {
+            TaskResult result = queuedTaskHolder.getResult();
 
-                if (result == null) {
-                  return BootstrapColor.INFO;
-                }
+            if (result == null) {
+              return BootstrapColor.INFO;
+            }
 
-                return switch (result) {
-                  case SUCCESS -> BootstrapColor.SUCCESS;
-                  case WARN -> BootstrapColor.WARNING;
-                  case ERROR, FATAL -> BootstrapColor.DANGER;
-                };
-              }
+            return switch (result) {
+              case SUCCESS -> BootstrapColor.SUCCESS;
+              case WARN -> BootstrapColor.WARNING;
+              case ERROR, FATAL -> BootstrapColor.DANGER;
+            };
+          }
 
-              return TaskStatusRenderer.get()
-                  .renderColor(queuedTaskHolder.getStatus(), getLocale());
-            });
+          return TaskStatusRenderer.get().renderColor(queuedTaskHolder.getStatus(), getLocale());
+        });
 
     add(
         new WebMarkupContainer("statusContainer")
@@ -272,20 +270,17 @@ public class ConsoleMaintenanceTaskDetailPage extends ConsoleMaintenanceTaskTemp
     add(
         new CoreLabel(
             "serializedTask",
-            LoadableDetachableModel.of(
-                () -> {
-                  try {
-                    AbstractTask runnableTask =
-                        OBJECT_MAPPER.readValue(
-                            queuedTaskHolderModel.getObject().getSerializedTask(),
-                            AbstractTask.class);
-                    return OBJECT_MAPPER.writeValueAsString(runnableTask);
-                  } catch (Exception e) {
-                    LOGGER.error(
-                        "Error parsing the task: {}", queuedTaskHolderModel.getObject(), e);
-                    return "Error parsing the task";
-                  }
-                })));
+            LoadableDetachableModel.of(() -> {
+              try {
+                AbstractTask runnableTask =
+                    OBJECT_MAPPER.readValue(
+                        queuedTaskHolderModel.getObject().getSerializedTask(), AbstractTask.class);
+                return OBJECT_MAPPER.writeValueAsString(runnableTask);
+              } catch (Exception e) {
+                LOGGER.error("Error parsing the task: {}", queuedTaskHolderModel.getObject(), e);
+                return "Error parsing the task";
+              }
+            })));
 
     add(
         new CoreLabel(

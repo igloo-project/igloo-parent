@@ -63,12 +63,11 @@ class TestPropertyService {
 
   @Test
   void mutablePropertyGet() throws ServiceException, SecurityServiceException {
-    initPropertyService(
-        propertyService -> {
-          propertyService.registerString(PropertyIds.MUTABLE_STRING);
-          propertyService.registerLong(PropertyIds.MUTABLE_LONG);
-          propertyService.registerString(PropertyIds.MUTABLE_STRING_WITH_DEFAULT, "MyDefaultValue");
-        });
+    initPropertyService(propertyService -> {
+      propertyService.registerString(PropertyIds.MUTABLE_STRING);
+      propertyService.registerLong(PropertyIds.MUTABLE_LONG);
+      propertyService.registerString(PropertyIds.MUTABLE_STRING_WITH_DEFAULT, "MyDefaultValue");
+    });
 
     when(mutablePropertyDao.getInTransaction("mutable.property.string")).thenReturn("MyValue");
     when(mutablePropertyDao.getInTransaction("mutable.property.long")).thenReturn("1");
@@ -82,12 +81,11 @@ class TestPropertyService {
 
   @Test
   void mutablePropertySet() throws ServiceException, SecurityServiceException {
-    initPropertyService(
-        propertyService -> {
-          propertyService.registerString(PropertyIds.MUTABLE_STRING);
-          propertyService.registerLong(PropertyIds.MUTABLE_LONG);
-          propertyService.registerString(PropertyIds.MUTABLE_STRING_WITH_DEFAULT, "MyDefaultValue");
-        });
+    initPropertyService(propertyService -> {
+      propertyService.registerString(PropertyIds.MUTABLE_STRING);
+      propertyService.registerLong(PropertyIds.MUTABLE_LONG);
+      propertyService.registerString(PropertyIds.MUTABLE_STRING_WITH_DEFAULT, "MyDefaultValue");
+    });
 
     propertyService.set(PropertyIds.MUTABLE_STRING, "MyValue2");
     propertyService.set(PropertyIds.MUTABLE_LONG, 2L);
@@ -100,12 +98,11 @@ class TestPropertyService {
 
   @Test
   void mutablePropertySetAll() throws ServiceException, SecurityServiceException {
-    initPropertyService(
-        propertyService -> {
-          propertyService.registerString(PropertyIds.MUTABLE_STRING);
-          propertyService.registerLong(PropertyIds.MUTABLE_LONG);
-          propertyService.registerString(PropertyIds.MUTABLE_STRING_WITH_DEFAULT, "MyDefaultValue");
-        });
+    initPropertyService(propertyService -> {
+      propertyService.registerString(PropertyIds.MUTABLE_STRING);
+      propertyService.registerLong(PropertyIds.MUTABLE_LONG);
+      propertyService.registerString(PropertyIds.MUTABLE_STRING_WITH_DEFAULT, "MyDefaultValue");
+    });
 
     IMutablePropertyValueMap propertyValueMap = new MutablePropertyValueMap();
 
@@ -125,13 +122,12 @@ class TestPropertyService {
     assertThrows(
         PropertyServiceIncompleteRegistrationException.class,
         () ->
-            initPropertyService(
-                propertyService -> {
-                  propertyService.registerString(PropertyIds.MUTABLE_STRING);
-                  propertyService.registerString(
-                      PropertyIds.MUTABLE_STRING_WITH_DEFAULT, "MyDefaultValue");
-                  // Do not register the last property
-                }));
+            initPropertyService(propertyService -> {
+              propertyService.registerString(PropertyIds.MUTABLE_STRING);
+              propertyService.registerString(
+                  PropertyIds.MUTABLE_STRING_WITH_DEFAULT, "MyDefaultValue");
+              // Do not register the last property
+            }));
   }
 
   @Test
@@ -147,11 +143,10 @@ class TestPropertyService {
 
   @Test
   void immutablePropertyGet() {
-    initPropertyService(
-        propertyService -> {
-          propertyService.registerString(ImmutablePropertyIds.IMMUTABLE_STRING);
-          propertyService.registerLong(ImmutablePropertyIds.IMMUTABLE_LONG);
-        });
+    initPropertyService(propertyService -> {
+      propertyService.registerString(ImmutablePropertyIds.IMMUTABLE_STRING);
+      propertyService.registerLong(ImmutablePropertyIds.IMMUTABLE_LONG);
+    });
     when(immutablePropertyDao.get("immutable.property.string")).thenReturn("MyValue");
     when(immutablePropertyDao.get("immutable.property.long")).thenReturn("1");
 
@@ -182,18 +177,16 @@ class TestPropertyService {
     assertThrows(
         PropertyServiceDuplicateRegistrationException.class,
         () ->
-            initPropertyService(
-                propertyService -> {
-                  propertyService.registerString(ImmutablePropertyIds.IMMUTABLE_STRING);
-                  propertyService.registerString(DuplicatePropertyIds.IMMUTABLE_STRING);
-                }));
+            initPropertyService(propertyService -> {
+              propertyService.registerString(ImmutablePropertyIds.IMMUTABLE_STRING);
+              propertyService.registerString(DuplicatePropertyIds.IMMUTABLE_STRING);
+            }));
   }
 
   public void propertiesMutableImmutableWithSameKey() {
-    initPropertyService(
-        propertyService -> {
-          propertyService.registerString(DuplicatePropertyIds.IMMUTABLE_STRING);
-          propertyService.registerString(DuplicatePropertyIds.MUTABLE_STRING);
-        });
+    initPropertyService(propertyService -> {
+      propertyService.registerString(DuplicatePropertyIds.IMMUTABLE_STRING);
+      propertyService.registerString(DuplicatePropertyIds.MUTABLE_STRING);
+    });
   }
 }

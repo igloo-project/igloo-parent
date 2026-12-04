@@ -62,13 +62,12 @@ public class BootstrapBadge<T> extends GenericPanel<T>
 
     add(
         BootstrapColorBehavior.badge(labelModel.getColorModel()),
-        new ClassAttributeAppender(
-            () -> {
-              if (badgePill.applies()) {
-                return "badge-pill";
-              }
-              return null;
-            }),
+        new ClassAttributeAppender(() -> {
+          if (badgePill.applies()) {
+            return "badge-pill";
+          }
+          return null;
+        }),
         new AttributeAppender(
             "title",
             () -> {

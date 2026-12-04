@@ -56,11 +56,10 @@ public class FirstNotNullNotificationContentDescriptorImpl
     }
 
     return NotificationContentBody.start()
-        .with(
-            o -> {
-              o.setPlainText(plainText.get());
-              o.setHtmlText(htmlText.get());
-            })
+        .with(o -> {
+          o.setPlainText(plainText.get());
+          o.setHtmlText(htmlText.get());
+        })
         .build();
   }
 

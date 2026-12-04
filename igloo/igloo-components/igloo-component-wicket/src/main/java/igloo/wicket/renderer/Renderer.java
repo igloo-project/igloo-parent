@@ -615,11 +615,10 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
 
       return joiner.join(
           value.entrySet().stream()
-              .map(
-                  input ->
-                      joinerKeyValue.join(
-                          keyRenderer.render(input.getKey(), locale),
-                          valueRenderer.render(input.getValue(), locale)))
+              .map(input ->
+                  joinerKeyValue.join(
+                      keyRenderer.render(input.getKey(), locale),
+                      valueRenderer.render(input.getValue(), locale)))
               .iterator());
     }
   }
@@ -677,18 +676,17 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
 
   public static <T extends Date> Renderer<T> fromDatePattern(final IDatePattern datePattern) {
     Renderer<T> renderer =
-        fromFormat(
-            locale ->
-                new SimpleDateFormat(
-                    Localizer.get()
-                        .getString(
-                            datePattern.getJavaPatternKey(),
-                            null,
-                            null,
-                            locale,
-                            null,
-                            (IModel<String>) null),
-                    locale));
+        fromFormat(locale ->
+            new SimpleDateFormat(
+                Localizer.get()
+                    .getString(
+                        datePattern.getJavaPatternKey(),
+                        null,
+                        null,
+                        locale,
+                        null,
+                        (IModel<String>) null),
+                locale));
     if (datePattern.capitalize()) {
       renderer = renderer.compose(Functions2.capitalize());
     }
@@ -702,19 +700,13 @@ public abstract class Renderer<T> implements IConverter<T>, IRenderer<T> {
 
   public static <T extends TemporalAccessor> Renderer<T> fromDateTimePattern(
       final IDateTimePattern dateTimePattern, ZoneId zoneId) {
-    return fromDateTimeFormatter(
-        locale ->
-            DateTimeFormatter.ofPattern(
-                    Localizer.get()
-                        .getString(
-                            dateTimePattern.getKey(),
-                            null,
-                            null,
-                            locale,
-                            null,
-                            (IModel<String>) null))
-                .withLocale(locale)
-                .withZone(zoneId));
+    return fromDateTimeFormatter(locale ->
+        DateTimeFormatter.ofPattern(
+                Localizer.get()
+                    .getString(
+                        dateTimePattern.getKey(), null, null, locale, null, (IModel<String>) null))
+            .withLocale(locale)
+            .withZone(zoneId));
   }
 
   public static <T extends Number> Renderer<T> count(String resourceKeyPrefix) {

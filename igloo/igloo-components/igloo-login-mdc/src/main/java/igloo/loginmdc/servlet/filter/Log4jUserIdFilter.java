@@ -35,10 +35,9 @@ public class Log4jUserIdFilter implements Filter {
     try {
       if (request instanceof HttpServletRequest requestFacade) {
         Optional.ofNullable(requestFacade.getSession(false))
-            .map(
-                session ->
-                    session.getAttribute(
-                        HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY))
+            .map(session ->
+                session.getAttribute(
+                    HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY))
             .map(o -> o instanceof SecurityContext securityContext ? securityContext : null)
             .map(SecurityContext::getAuthentication)
             .map(Authentication::getName)

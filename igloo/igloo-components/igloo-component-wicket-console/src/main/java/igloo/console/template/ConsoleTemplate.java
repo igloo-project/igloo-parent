@@ -137,11 +137,10 @@ public abstract class ConsoleTemplate extends AbstractWebPageTemplate {
                 new ClassAttributeAppender(
                     Condition.or(
                             isSubVisibleCondition.and(isSubActiveCondition),
-                            Condition.isTrue(
-                                () ->
-                                    Objects.equals(
-                                        navItem.getPageClass(),
-                                        ConsoleTemplate.this.getFirstMenuPage())))
+                            Condition.isTrue(() ->
+                                Objects.equals(
+                                    navItem.getPageClass(),
+                                    ConsoleTemplate.this.getFirstMenuPage())))
                         .then(Model.of("active"))
                         .otherwise(Model.of())));
 

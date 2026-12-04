@@ -543,16 +543,15 @@ public class PropertyServiceImpl implements IConfigurablePropertyService {
   public void setAll(final IMutablePropertyValueMap valueMap)
       throws ServiceException, SecurityServiceException {
     Objects.requireNonNull(valueMap);
-    writeTransactionTemplate.executeWithoutResult(
-        _ -> {
-          try {
-            for (IMutablePropertyValueMap.Entry<?> idToValueEntry : valueMap) {
-              set(idToValueEntry);
-            }
-          } catch (RuntimeException | ServiceException | SecurityServiceException e) {
-            throw new IllegalStateException("Error while updating properties", e);
-          }
-        });
+    writeTransactionTemplate.executeWithoutResult(_ -> {
+      try {
+        for (IMutablePropertyValueMap.Entry<?> idToValueEntry : valueMap) {
+          set(idToValueEntry);
+        }
+      } catch (RuntimeException | ServiceException | SecurityServiceException e) {
+        throw new IllegalStateException("Error while updating properties", e);
+      }
+    });
   }
 
   @Override

@@ -122,20 +122,18 @@ class TestUserService extends AbstractBasicApplicationTestCase {
         setupBefore = TestExecutionEvent.TEST_EXECUTION)
     @Test
     void testSaveTechnicalUser_userBasicAuthenticate_throwAuthorizationDeniedException() {
-      Assertions.assertThatThrownBy(
-              () ->
-                  userControllerService.saveTechnicalUser(
-                      entityDatabaseHelper.createUser(null, false), USER_EDIT_PASSWORD))
+      Assertions.assertThatThrownBy(() ->
+              userControllerService.saveTechnicalUser(
+                  entityDatabaseHelper.createUser(null, false), USER_EDIT_PASSWORD))
           .isInstanceOf(AuthorizationDeniedException.class);
     }
 
     @WithUserDetails(value = ADMIN_USERNAME, setupBefore = TestExecutionEvent.TEST_EXECUTION)
     @Test
     void testSaveBasicUser_adminUserAuthenticate_doesNotThrowException() {
-      Assertions.assertThatCode(
-              () ->
-                  userControllerService.saveBasicUser(
-                      entityDatabaseHelper.createUser(null, false), USER_EDIT_PASSWORD))
+      Assertions.assertThatCode(() ->
+              userControllerService.saveBasicUser(
+                  entityDatabaseHelper.createUser(null, false), USER_EDIT_PASSWORD))
           .doesNotThrowAnyException();
     }
 
@@ -144,10 +142,9 @@ class TestUserService extends AbstractBasicApplicationTestCase {
         setupBefore = TestExecutionEvent.TEST_EXECUTION)
     @Test
     void testSaveBasicUser_userWithoutPermissionsAuthenticate_throwAuthorizationDeniedException() {
-      Assertions.assertThatThrownBy(
-              () ->
-                  userControllerService.saveBasicUser(
-                      entityDatabaseHelper.createUser(null, false), USER_EDIT_PASSWORD))
+      Assertions.assertThatThrownBy(() ->
+              userControllerService.saveBasicUser(
+                  entityDatabaseHelper.createUser(null, false), USER_EDIT_PASSWORD))
           .isInstanceOf(AuthorizationDeniedException.class);
     }
   }

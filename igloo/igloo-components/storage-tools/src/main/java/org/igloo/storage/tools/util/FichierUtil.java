@@ -118,10 +118,9 @@ public class FichierUtil {
 
     List<List<Long>> partitions = Lists.partition(fichierIds, executor.batchSize);
     for (List<Long> partition : partitions) {
-      executorService.submit(
-          () ->
-              callback.processMovePartition(
-                  monitor, runMode, switchToUnavailable, targetStorageUnit, partition));
+      executorService.submit(() ->
+          callback.processMovePartition(
+              monitor, runMode, switchToUnavailable, targetStorageUnit, partition));
     }
 
     try {

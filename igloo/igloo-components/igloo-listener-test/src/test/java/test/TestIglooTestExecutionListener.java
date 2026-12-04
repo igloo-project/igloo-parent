@@ -293,16 +293,15 @@ class TestIglooTestExecutionListener {
       @Bean
       @Order(0)
       public IIglooTestListener checkMethod() {
-        return IIglooTestListener.afterOnly(
-            (p, _) -> {
-              // only check on class
-              if (IglooTestListenerType.CLASS.equals(p)) {
-                Assertions.assertThat(
-                        eventRecorder.getEvents().stream().map(IglooTestListenerEvent::getSource))
-                    .containsExactly(
-                        "loading", "CLASS", "METHOD", "EXECUTION", "EXECUTION", "METHOD", "CLASS");
-              }
-            });
+        return IIglooTestListener.afterOnly((p, _) -> {
+          // only check on class
+          if (IglooTestListenerType.CLASS.equals(p)) {
+            Assertions.assertThat(
+                    eventRecorder.getEvents().stream().map(IglooTestListenerEvent::getSource))
+                .containsExactly(
+                    "loading", "CLASS", "METHOD", "EXECUTION", "EXECUTION", "METHOD", "CLASS");
+          }
+        });
       }
     }
   }

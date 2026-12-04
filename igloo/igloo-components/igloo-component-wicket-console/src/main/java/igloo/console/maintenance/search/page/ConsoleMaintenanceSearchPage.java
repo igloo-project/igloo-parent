@@ -42,17 +42,16 @@ public class ConsoleMaintenanceSearchPage extends ConsoleMaintenanceTemplate {
         new BreadCrumbElement(new ResourceModel("console.navigation.maintenance.search")));
 
     classesChoicesModel =
-        LoadableDetachableModel.of(
-            () -> {
-              try {
-                return List.copyOf(hibernateSearchService.getIndexedRootEntities());
-              } catch (ServiceException e) {
-                LOGGER.error("Error while fetching indexed entities.", e);
-                Session.get()
-                    .error(getString("console.maintenance.search.reindex.common.error.entities"));
-                return Collections.emptyList();
-              }
-            });
+        LoadableDetachableModel.of(() -> {
+          try {
+            return List.copyOf(hibernateSearchService.getIndexedRootEntities());
+          } catch (ServiceException e) {
+            LOGGER.error("Error while fetching indexed entities.", e);
+            Session.get()
+                .error(getString("console.maintenance.search.reindex.common.error.entities"));
+            return Collections.emptyList();
+          }
+        });
 
     add(
         new ConsoleMaintenanceSearchReindexFullPanel("reindexFull", classesChoicesModel),

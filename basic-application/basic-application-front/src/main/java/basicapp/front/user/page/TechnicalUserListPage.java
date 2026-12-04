@@ -151,11 +151,10 @@ public class TechnicalUserListPage extends UserTemplate {
             .withClass("cell-w-350")
             .withClass(CELL_DISPLAY_2XL)
             .rows()
-            .withClass(
-                itemModel ->
-                    Condition.predicate(itemModel, UserPredicates.disabled())
-                        .then(BTN_TABLE_ROW_ACTION)
-                        .otherwise(""))
+            .withClass(itemModel ->
+                Condition.predicate(itemModel, UserPredicates.disabled())
+                    .then(BTN_TABLE_ROW_ACTION)
+                    .otherwise(""))
             .end()
             .bootstrapCard()
             .ajaxPagers()

@@ -66,12 +66,11 @@ public abstract class AbstractHtmlNotificationPage<T> extends CoreWebPage {
     add(
         new ExternalLink(
             "homePageLink",
-            LoadableDetachableModel.of(
-                () ->
-                    BasicApplicationApplication.get()
-                        .getHomePageLinkDescriptor()
-                        .bypassPermissions()
-                        .fullUrl())));
+            LoadableDetachableModel.of(() ->
+                BasicApplicationApplication.get()
+                    .getHomePageLinkDescriptor()
+                    .bypassPermissions()
+                    .fullUrl())));
   }
 
   @Override

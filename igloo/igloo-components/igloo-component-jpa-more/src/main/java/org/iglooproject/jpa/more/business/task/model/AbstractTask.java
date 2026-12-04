@@ -134,69 +134,66 @@ public abstract class AbstractTask implements Runnable {
       onBeforeStart();
 
       taskExecutionResult =
-          taskManagementTransactionTemplate.execute(
-              status -> {
-                try {
-                  QueuedTaskHolder queuedTaskHolder =
-                      queuedTaskHolderService.getById(queuedTaskHolderId);
+          taskManagementTransactionTemplate.execute(status -> {
+            try {
+              QueuedTaskHolder queuedTaskHolder =
+                  queuedTaskHolderService.getById(queuedTaskHolderId);
 
-                  if (queuedTaskHolder == null) {
-                    throw new IllegalArgumentException(
-                        "No task found with id " + queuedTaskHolderId);
-                  }
+              if (queuedTaskHolder == null) {
+                throw new IllegalArgumentException("No task found with id " + queuedTaskHolderId);
+              }
 
-                  queuedTaskHolder.setStartDate(Instant.now());
-                  queuedTaskHolder.setStatus(TaskStatus.RUNNING);
-                  queuedTaskHolderService.update(queuedTaskHolder);
+              queuedTaskHolder.setStartDate(Instant.now());
+              queuedTaskHolder.setStatus(TaskStatus.RUNNING);
+              queuedTaskHolderService.update(queuedTaskHolder);
 
-                  return null;
-                } catch (RuntimeException | ServiceException | SecurityServiceException e) {
-                  status.setRollbackOnly();
-                  return TaskExecutionResult.failed(e);
-                } finally {
-                  if (Thread.currentThread().isInterrupted()) {
-                    // Save the information (seems to be cleared by the transaction template)
-                    interruptedFlag.setTrue();
-                  }
-                }
-              });
+              return null;
+            } catch (RuntimeException | ServiceException | SecurityServiceException e) {
+              status.setRollbackOnly();
+              return TaskExecutionResult.failed(e);
+            } finally {
+              if (Thread.currentThread().isInterrupted()) {
+                // Save the information (seems to be cleared by the transaction template)
+                interruptedFlag.setTrue();
+              }
+            }
+          });
 
       if (taskExecutionResult != null && TaskResult.FATAL.equals(taskExecutionResult.getResult())) {
         final TaskStatus status =
-            taskManagementTransactionTemplate.execute(
-                _ -> {
-                  try {
-                    QueuedTaskHolder queuedTaskHolder =
-                        queuedTaskHolderService.getById(queuedTaskHolderId);
-                    final TaskStatus taskStatus;
+            taskManagementTransactionTemplate.execute(_ -> {
+              try {
+                QueuedTaskHolder queuedTaskHolder =
+                    queuedTaskHolderService.getById(queuedTaskHolderId);
+                final TaskStatus taskStatus;
 
-                    if (queuedTaskHolder == null) {
-                      LOGGER.error(
-                          "Task {} could not be found; skipped execution (result: {}).",
-                          queuedTaskHolderId,
-                          taskExecutionResult);
-                      return null;
-                    }
+                if (queuedTaskHolder == null) {
+                  LOGGER.error(
+                      "Task {} could not be found; skipped execution (result: {}).",
+                      queuedTaskHolderId,
+                      taskExecutionResult);
+                  return null;
+                }
 
-                    if (interruptedFlag.isTrue()) {
-                      LOGGER.error(
-                          "An interrupt has occured while starting task {}",
-                          queuedTaskHolder,
-                          taskExecutionResult.getThrowable());
-                      taskStatus = onInterruptStatus(taskExecutionResult);
-                    } else {
-                      LOGGER.error(
-                          "An error has occured while starting task {}",
-                          queuedTaskHolder,
-                          taskExecutionResult.getThrowable());
-                      taskStatus = onFailStatus(taskExecutionResult);
-                    }
-                    endTask(queuedTaskHolder, taskStatus);
-                    return taskStatus;
-                  } catch (RuntimeException | ServiceException | SecurityServiceException e) {
-                    throw new RuntimeException(e);
-                  }
-                });
+                if (interruptedFlag.isTrue()) {
+                  LOGGER.error(
+                      "An interrupt has occured while starting task {}",
+                      queuedTaskHolder,
+                      taskExecutionResult.getThrowable());
+                  taskStatus = onInterruptStatus(taskExecutionResult);
+                } else {
+                  LOGGER.error(
+                      "An error has occured while starting task {}",
+                      queuedTaskHolder,
+                      taskExecutionResult.getThrowable());
+                  taskStatus = onFailStatus(taskExecutionResult);
+                }
+                endTask(queuedTaskHolder, taskStatus);
+                return taskStatus;
+              } catch (RuntimeException | ServiceException | SecurityServiceException e) {
+                throw new RuntimeException(e);
+              }
+            });
 
         // If we could not switch to "RUNNING", stop right now.
         onAfterRun(status);
@@ -212,42 +209,41 @@ public abstract class AbstractTask implements Runnable {
           new AtomicReference<>();
       try {
         taskExecutionResult =
-            taskExecutionTransactionTemplate.execute(
-                status -> {
-                  try {
-                    /*
-                     * The result may contain a business exception, caught in doTask.
-                     * We don't have to propagate it, the task will be considered in error and onFailStatus()
-                     * will be called.
-                     */
-                    TaskExecutionResult executionResult = doTask();
-                    Objects.requireNonNull(executionResult, "executionResult must not be null");
-                    batchReportBeanAtomicReference.set(executionResult.getReport());
+            taskExecutionTransactionTemplate.execute(status -> {
+              try {
+                /*
+                 * The result may contain a business exception, caught in doTask.
+                 * We don't have to propagate it, the task will be considered in error and onFailStatus()
+                 * will be called.
+                 */
+                TaskExecutionResult executionResult = doTask();
+                Objects.requireNonNull(executionResult, "executionResult must not be null");
+                batchReportBeanAtomicReference.set(executionResult.getReport());
 
-                    /*
-                     * If the task execution caught a business exception in doTask without propagating it
-                     * (so as to preserve a batch report), we roll back the transaction.
-                     */
-                    if (TaskResult.FATAL.equals(executionResult.getResult())) {
-                      status.setRollbackOnly();
-                    }
+                /*
+                 * If the task execution caught a business exception in doTask without propagating it
+                 * (so as to preserve a batch report), we roll back the transaction.
+                 */
+                if (TaskResult.FATAL.equals(executionResult.getResult())) {
+                  status.setRollbackOnly();
+                }
 
-                    taskExecutionResultAtomicReference.set(executionResult);
-                    return executionResult;
-                  } catch (InterruptedException e) {
-                    status.setRollbackOnly();
-                    Thread.currentThread().interrupt();
-                    return TaskExecutionResult.failed(e);
-                  } catch (Exception e) {
-                    status.setRollbackOnly();
-                    return TaskExecutionResult.failed(e);
-                  } finally {
-                    if (Thread.currentThread().isInterrupted()) {
-                      // Save the information (seems to be cleared by the transaction template)
-                      interruptedFlag.setTrue();
-                    }
-                  }
-                });
+                taskExecutionResultAtomicReference.set(executionResult);
+                return executionResult;
+              } catch (InterruptedException e) {
+                status.setRollbackOnly();
+                Thread.currentThread().interrupt();
+                return TaskExecutionResult.failed(e);
+              } catch (Exception e) {
+                status.setRollbackOnly();
+                return TaskExecutionResult.failed(e);
+              } finally {
+                if (Thread.currentThread().isInterrupted()) {
+                  // Save the information (seems to be cleared by the transaction template)
+                  interruptedFlag.setTrue();
+                }
+              }
+            });
       } catch (RuntimeException rollbackException) {
         // real usecase: UnexpectedRollbackException
         // if nested calls trigger and catch a rollback exception
@@ -272,46 +268,44 @@ public abstract class AbstractTask implements Runnable {
       if (!TaskResult.FATAL.equals(taskExecutionResult.getResult())) {
         // Success case
         status =
-            taskManagementTransactionTemplate.execute(
-                _ -> {
-                  try {
-                    QueuedTaskHolder queuedTaskHolder =
-                        queuedTaskHolderService.getById(queuedTaskHolderId);
-                    endTask(queuedTaskHolder, TaskStatus.COMPLETED);
-                    return TaskStatus.COMPLETED;
-                  } catch (RuntimeException | ServiceException | SecurityServiceException e) {
-                    throw new RuntimeException(e);
-                  }
-                });
+            taskManagementTransactionTemplate.execute(_ -> {
+              try {
+                QueuedTaskHolder queuedTaskHolder =
+                    queuedTaskHolderService.getById(queuedTaskHolderId);
+                endTask(queuedTaskHolder, TaskStatus.COMPLETED);
+                return TaskStatus.COMPLETED;
+              } catch (RuntimeException | ServiceException | SecurityServiceException e) {
+                throw new RuntimeException(e);
+              }
+            });
       } else {
         // Error case
         status =
-            taskManagementTransactionTemplate.execute(
-                _ -> {
-                  try {
-                    QueuedTaskHolder queuedTaskHolder =
-                        queuedTaskHolderService.getById(queuedTaskHolderId);
-                    final TaskStatus taskStatus;
+            taskManagementTransactionTemplate.execute(_ -> {
+              try {
+                QueuedTaskHolder queuedTaskHolder =
+                    queuedTaskHolderService.getById(queuedTaskHolderId);
+                final TaskStatus taskStatus;
 
-                    if (interruptedFlag.isTrue()) {
-                      LOGGER.error(
-                          "An interrupt has occured while executing task {}",
-                          queuedTaskHolder,
-                          taskExecutionResult.getThrowable());
-                      taskStatus = onInterruptStatus(taskExecutionResult);
-                    } else {
-                      LOGGER.error(
-                          "An error has occured while executing task {}",
-                          queuedTaskHolder,
-                          taskExecutionResult.getThrowable());
-                      taskStatus = onFailStatus(taskExecutionResult);
-                    }
-                    endTask(queuedTaskHolder, taskStatus);
-                    return taskStatus;
-                  } catch (RuntimeException | ServiceException | SecurityServiceException e) {
-                    throw new RuntimeException(e);
-                  }
-                });
+                if (interruptedFlag.isTrue()) {
+                  LOGGER.error(
+                      "An interrupt has occured while executing task {}",
+                      queuedTaskHolder,
+                      taskExecutionResult.getThrowable());
+                  taskStatus = onInterruptStatus(taskExecutionResult);
+                } else {
+                  LOGGER.error(
+                      "An error has occured while executing task {}",
+                      queuedTaskHolder,
+                      taskExecutionResult.getThrowable());
+                  taskStatus = onFailStatus(taskExecutionResult);
+                }
+                endTask(queuedTaskHolder, taskStatus);
+                return taskStatus;
+              } catch (RuntimeException | ServiceException | SecurityServiceException e) {
+                throw new RuntimeException(e);
+              }
+            });
       }
 
       onAfterExecute(taskExecutionResult, status);

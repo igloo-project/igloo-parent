@@ -177,10 +177,9 @@ public class StorageHousekeepingService implements IStorageHousekeepingService {
 
   public void cleanTransient() {
     LocalDateTime maxCreationDate = LocalDateTime.now().minus(transientCleaningDelay);
-    clean(
-        () ->
-            readOnlyTransaction.execute(
-                _ -> databaseOperations.listTransient(cleanLimit, maxCreationDate)));
+    clean(() ->
+        readOnlyTransaction.execute(
+            _ -> databaseOperations.listTransient(cleanLimit, maxCreationDate)));
   }
 
   public void clean(Supplier<List<Fichier>> source) throws Interruption {
@@ -218,17 +217,15 @@ public class StorageHousekeepingService implements IStorageHousekeepingService {
         unit::getCheckType,
         // last check may be null
         () ->
-            readOnlyTransaction.execute(
-                _ ->
-                    Optional.ofNullable(databaseOperations.getLastCheck(unit))
-                        .map(StorageConsistencyCheck::getCheckFinishedOn)
-                        .orElse(null)),
+            readOnlyTransaction.execute(_ ->
+                Optional.ofNullable(databaseOperations.getLastCheck(unit))
+                    .map(StorageConsistencyCheck::getCheckFinishedOn)
+                    .orElse(null)),
         () ->
-            readOnlyTransaction.execute(
-                _ ->
-                    Optional.ofNullable(databaseOperations.getLastCheckChecksum(unit))
-                        .map(StorageConsistencyCheck::getCheckFinishedOn)
-                        .orElse(null)),
+            readOnlyTransaction.execute(_ ->
+                Optional.ofNullable(databaseOperations.getLastCheckChecksum(unit))
+                    .map(StorageConsistencyCheck::getCheckFinishedOn)
+                    .orElse(null)),
         () -> Optional.ofNullable(unit.getCheckDelay()).orElse(defaultCheckDelay),
         () -> Optional.ofNullable(unit.getCheckChecksumDelay()).orElse(defaultCheckChecksumDelay));
   }

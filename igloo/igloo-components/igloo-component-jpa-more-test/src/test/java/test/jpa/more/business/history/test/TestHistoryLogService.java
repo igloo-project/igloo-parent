@@ -220,21 +220,20 @@ class TestHistoryLogService extends AbstractJpaMoreTestCase {
 
     final Instant before = Instant.now();
 
-    writeTransactionTemplate.executeWithoutResult(
-        _ -> {
-          TestEntity objectReloaded = entityService.getEntity(object);
-          TestEntity secondaryObjectReloaded = entityService.getEntity(secondaryObject);
-          try {
-            historyLogService.logWithDifferences(
-                TestHistoryLogEventType.EVENT1,
-                objectReloaded,
-                TestHistoryLogAdditionalInformationBean.of(secondaryObjectReloaded),
-                differenceGeneratorMock,
-                historyDifferenceGeneratorMock);
-          } catch (Exception e) {
-            throw new IllegalStateException(e);
-          }
-        });
+    writeTransactionTemplate.executeWithoutResult(_ -> {
+      TestEntity objectReloaded = entityService.getEntity(object);
+      TestEntity secondaryObjectReloaded = entityService.getEntity(secondaryObject);
+      try {
+        historyLogService.logWithDifferences(
+            TestHistoryLogEventType.EVENT1,
+            objectReloaded,
+            TestHistoryLogAdditionalInformationBean.of(secondaryObjectReloaded),
+            differenceGeneratorMock,
+            historyDifferenceGeneratorMock);
+      } catch (Exception e) {
+        throw new IllegalStateException(e);
+      }
+    });
 
     final Instant after = Instant.now();
 
@@ -291,27 +290,26 @@ class TestHistoryLogService extends AbstractJpaMoreTestCase {
 
     final Instant before = Instant.now();
 
-    writeTransactionTemplate.executeWithoutResult(
-        _ -> {
-          TestEntity objectReloaded = entityService.getEntity(object);
-          TestEntity secondaryObjectReloaded = entityService.getEntity(secondaryObject);
-          try {
-            historyLogService.logWithDifferences(
-                TestHistoryLogEventType.EVENT1,
-                objectReloaded,
-                TestHistoryLogAdditionalInformationBean.of(secondaryObjectReloaded),
-                differenceGeneratorMock,
-                historyDifferenceGeneratorMock);
+    writeTransactionTemplate.executeWithoutResult(_ -> {
+      TestEntity objectReloaded = entityService.getEntity(object);
+      TestEntity secondaryObjectReloaded = entityService.getEntity(secondaryObject);
+      try {
+        historyLogService.logWithDifferences(
+            TestHistoryLogEventType.EVENT1,
+            objectReloaded,
+            TestHistoryLogAdditionalInformationBean.of(secondaryObjectReloaded),
+            differenceGeneratorMock,
+            historyDifferenceGeneratorMock);
 
-            // Simulate a batch treatment, that flushes and clears the session repeatedly
-            entityService.flush();
-            transactionSynchronizationService.beforeClear();
-            entityService.clear();
+        // Simulate a batch treatment, that flushes and clears the session repeatedly
+        entityService.flush();
+        transactionSynchronizationService.beforeClear();
+        entityService.clear();
 
-          } catch (Exception e) {
-            throw new IllegalStateException(e);
-          }
-        });
+      } catch (Exception e) {
+        throw new IllegalStateException(e);
+      }
+    });
 
     final Instant after = Instant.now();
 

@@ -66,11 +66,10 @@ public class TestPageLinkDescriptorMapper extends AbstractAnyTargetTestLinkDescr
                   builder) {
     return builder.page(
         DetachableFactories.forUnit(
-            ReadOnlyModel.factory(
-                input ->
-                    input == null
-                        ? TestLinkDescriptorNoParameterPage.class
-                        : TestLinkDescriptorOneParameterPage.class)));
+            ReadOnlyModel.factory(input ->
+                input == null
+                    ? TestLinkDescriptorNoParameterPage.class
+                    : TestLinkDescriptorOneParameterPage.class)));
   }
 
   @Override

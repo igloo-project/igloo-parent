@@ -183,10 +183,9 @@ public class SimpleMicrometerHealthMetricService implements IHealthMetricService
       gauges.stream()
           .filter(metricFilter)
           .collect(Collectors.groupingBy(perfDataClassifier, reducer))
-          .forEach(
-              (k, v) -> {
-                perfDatas.add(new PerfData(k, baseUnit, v, null, null, null, null));
-              });
+          .forEach((k, v) -> {
+            perfDatas.add(new PerfData(k, baseUnit, v, null, null, null, null));
+          });
     } else {
       perfDatas = List.of(new PerfData(metricName, baseUnit, value, null, null, null, null));
     }

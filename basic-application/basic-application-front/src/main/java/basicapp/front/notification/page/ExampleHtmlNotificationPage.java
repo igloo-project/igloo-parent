@@ -42,25 +42,23 @@ public class ExampleHtmlNotificationPage extends AbstractHtmlNotificationPage<Us
                     .showPlaceholder()));
 
     IModel<String> urlModel =
-        LoadableDetachableModel.of(
-            () ->
-                BasicApplicationApplication.get()
-                    .getHomePageLinkDescriptor()
-                    .bypassPermissions()
-                    .fullUrl());
+        LoadableDetachableModel.of(() ->
+            BasicApplicationApplication.get()
+                .getHomePageLinkDescriptor()
+                .bypassPermissions()
+                .fullUrl());
 
     add(new ExternalLink("link", urlModel), new ExternalLink("url", urlModel, urlModel));
 
     add(
         new ExternalLink(
             "userLink",
-            LoadableDetachableModel.of(
-                () ->
-                    UserLinkDescriptors.detailMapper(userModel.getObject())
-                        .ignoreParameter2()
-                        .map(userModel)
-                        .bypassPermissions()
-                        .fullUrl()),
+            LoadableDetachableModel.of(() ->
+                UserLinkDescriptors.detailMapper(userModel.getObject())
+                    .ignoreParameter2()
+                    .map(userModel)
+                    .bypassPermissions()
+                    .fullUrl()),
             BindingModel.of(userModel, Bindings.user().username())),
         new CoreLabel("firstname", BindingModel.of(userModel, Bindings.user().firstName())),
         new CoreLabel("lastname", BindingModel.of(userModel, Bindings.user().lastName())),

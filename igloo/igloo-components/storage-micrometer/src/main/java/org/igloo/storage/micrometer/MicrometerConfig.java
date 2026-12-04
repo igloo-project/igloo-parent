@@ -162,12 +162,11 @@ public class MicrometerConfig {
     LOGGER.info("Starting micrometer StorageStatistics job");
     // resource must not be wrapped with try-with-resources, we want to use it outside current scope
     executor =
-        Executors.newSingleThreadScheduledExecutor(
-            r -> {
-              Thread t = new Thread(r, "StorageStatistics");
-              t.setDaemon(true);
-              return t;
-            });
+        Executors.newSingleThreadScheduledExecutor(r -> {
+          Thread t = new Thread(r, "StorageStatistics");
+          t.setDaemon(true);
+          return t;
+        });
     executor.scheduleWithFixedDelay(this::refreshStatistics, 0, 120, TimeUnit.SECONDS);
   }
 
@@ -205,10 +204,9 @@ public class MicrometerConfig {
               s -> durationToAge(s, StorageCheckStatistic::getLastDuration, Duration.ofSeconds(1))),
           true);
       lastChecksumDuration.register(
-          checkRows(
-              s ->
-                  durationToAge(
-                      s, StorageCheckStatistic::getLastChecksumDuration, Duration.ofSeconds(1))),
+          checkRows(s ->
+              durationToAge(
+                  s, StorageCheckStatistic::getLastChecksumDuration, Duration.ofSeconds(1))),
           true);
 
       failureStatistics.set(storageStatisticsService.getStorageFailureStatistics());

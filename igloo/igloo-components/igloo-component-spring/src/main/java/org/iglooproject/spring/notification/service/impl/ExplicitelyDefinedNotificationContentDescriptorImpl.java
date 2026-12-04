@@ -58,11 +58,10 @@ public class ExplicitelyDefinedNotificationContentDescriptorImpl
   public INotificationContentBody renderBody(Locale locale) {
     return NotificationContentBody.start()
         .with(
-            Failable.asConsumer(
-                o -> {
-                  o.setPlainText(renderBodyPlainText(locale));
-                  o.setHtmlText(renderBodyHtmlText(locale));
-                }))
+            Failable.asConsumer(o -> {
+              o.setPlainText(renderBodyPlainText(locale));
+              o.setHtmlText(renderBodyHtmlText(locale));
+            }))
         .build();
   }
 

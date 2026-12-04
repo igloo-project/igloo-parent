@@ -50,33 +50,30 @@ public class ConsoleNotificationDemoDetailPage extends ConsoleNotificationDemoTe
         new BreadCrumbElement(new ResourceModel("console.navigation.notification.notification")));
 
     descriptorWithContextModel =
-        LoadableDetachableModel.of(
-            () ->
-                descriptorModel
-                    .getObject()
-                    .withContext(new SimpleRecipient(localeModel.getObject(), null, null)));
+        LoadableDetachableModel.of(() ->
+            descriptorModel
+                .getObject()
+                .withContext(new SimpleRecipient(localeModel.getObject(), null, null)));
 
     subjectModel =
-        LoadableDetachableModel.of(
-            () -> {
-              try {
-                return descriptorWithContextModel.getObject().renderSubject();
-              } catch (NotificationContentRenderingException | RuntimeException e) {
-                LOGGER.error("Error on render subject.", e);
-                return Throwables.getStackTraceAsString(e);
-              }
-            });
+        LoadableDetachableModel.of(() -> {
+          try {
+            return descriptorWithContextModel.getObject().renderSubject();
+          } catch (NotificationContentRenderingException | RuntimeException e) {
+            LOGGER.error("Error on render subject.", e);
+            return Throwables.getStackTraceAsString(e);
+          }
+        });
 
     bodyModel =
-        LoadableDetachableModel.of(
-            () -> {
-              try {
-                return descriptorWithContextModel.getObject().renderBody().getHtmlText();
-              } catch (NotificationContentRenderingException | RuntimeException e) {
-                LOGGER.error("Error on render body.", e);
-                return "<pre>" + Throwables.getStackTraceAsString(e) + "</pre>";
-              }
-            });
+        LoadableDetachableModel.of(() -> {
+          try {
+            return descriptorWithContextModel.getObject().renderBody().getHtmlText();
+          } catch (NotificationContentRenderingException | RuntimeException e) {
+            LOGGER.error("Error on render body.", e);
+            return "<pre>" + Throwables.getStackTraceAsString(e) + "</pre>";
+          }
+        });
 
     add(
         new Form<>("form")

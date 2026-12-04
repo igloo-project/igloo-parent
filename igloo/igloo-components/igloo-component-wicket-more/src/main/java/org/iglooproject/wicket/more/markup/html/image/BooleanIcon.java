@@ -46,11 +46,10 @@ public class BooleanIcon extends WebMarkupContainer {
     add(new ClassAttributeAppender(BOOLEAN_ICON_BASE_CLASS));
     add(
         new ClassAttributeAppender(
-            LoadableDetachableModel.of(
-                () ->
-                    Boolean.TRUE.equals(getBooleanModelObject())
-                        ? getTrueIconClass()
-                        : getFalseIconClass())));
+            LoadableDetachableModel.of(() ->
+                Boolean.TRUE.equals(getBooleanModelObject())
+                    ? getTrueIconClass()
+                    : getFalseIconClass())));
   }
 
   private Boolean getBooleanModelObject() {

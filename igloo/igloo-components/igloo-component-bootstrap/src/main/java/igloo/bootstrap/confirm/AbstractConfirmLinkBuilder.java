@@ -92,15 +92,13 @@ public abstract class AbstractConfirmLinkBuilder<L extends AbstractLink, O>
   public IConfirmLinkBuilderStepOnclick<L, O> deleteConfirmation() {
     confirm();
     title(new ResourceModel("common.action.confirm.title"));
-    content(
-        parameter -> {
-          if (parameter != null) {
-            return new StringResourceModel(
-                "common.action.delete.confirm.content.object", parameter);
-          } else {
-            return new ResourceModel("common.action.delete.confirm.content");
-          }
-        });
+    content(parameter -> {
+      if (parameter != null) {
+        return new StringResourceModel("common.action.delete.confirm.content.object", parameter);
+      } else {
+        return new ResourceModel("common.action.delete.confirm.content");
+      }
+    });
     return this;
   }
 

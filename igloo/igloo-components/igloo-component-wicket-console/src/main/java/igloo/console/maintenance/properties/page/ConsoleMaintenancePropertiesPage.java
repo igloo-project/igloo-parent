@@ -72,17 +72,16 @@ public class ConsoleMaintenancePropertiesPage extends ConsoleMaintenanceTemplate
     add(propertiesContainer.setOutputMarkupId(true));
 
     IModel<List<PropertyId<?>>> propertyIdsModel =
-        LoadableDetachableModel.of(
-            () ->
-                propertyRegistry.listRegistered().stream()
-                    .filter(PropertyId.class::isInstance)
-                    .map(p -> (PropertyId<?>) p)
-                    .filter(Predicates2.compose(Predicates2.hasText(), PropertyId::getKey))
-                    .filter(
-                        Predicates2.compose(
-                            getFilterPredicate(filterModel.getObject()), PropertyId::getKey))
-                    .sorted(Ordering.natural().onResultOf(PropertyId::getKey))
-                    .collect(ImmutableList.toImmutableList()));
+        LoadableDetachableModel.of(() ->
+            propertyRegistry.listRegistered().stream()
+                .filter(PropertyId.class::isInstance)
+                .map(p -> (PropertyId<?>) p)
+                .filter(Predicates2.compose(Predicates2.hasText(), PropertyId::getKey))
+                .filter(
+                    Predicates2.compose(
+                        getFilterPredicate(filterModel.getObject()), PropertyId::getKey))
+                .sorted(Ordering.natural().onResultOf(PropertyId::getKey))
+                .collect(ImmutableList.toImmutableList()));
 
     ListView<PropertyId<?>> propertyIdsListView =
         new ListView<>("propertyIds", propertyIdsModel) {
@@ -113,45 +112,43 @@ public class ConsoleMaintenancePropertiesPage extends ConsoleMaintenanceTemplate
             .condition(Condition.componentVisible(propertyIdsListView)));
 
     IModel<List<KeyValue<String, Object>>> propertiesModel =
-        LoadableDetachableModel.of(
-            () -> {
-              List<KeyValue<String, Object>> properties =
-                  propertySourceLogger.listProperties().entrySet().stream()
-                      .map(e -> KeyValue.with((String) e.getKey(), e.getValue()))
-                      .filter(Predicates2.compose(Predicates2.hasText(), KeyValue::getKey))
-                      .filter(
-                          Predicates2.compose(
-                              getFilterPredicate(filterModel.getObject()), KeyValue::getKey))
-                      .sorted(Ordering.natural().onResultOf(KeyValue::getKey))
-                      .collect(ImmutableList.toImmutableList());
-
-              List<String> propertyKeys =
-                  properties.stream()
-                      .map(KeyValue::getKey)
-                      .sorted()
-                      .collect(ImmutableList.toImmutableList());
-
-              List<String> propertyIdKeys =
-                  propertyIdsModel.getObject().stream()
-                      .map(PropertyId::getKey)
-                      .sorted()
-                      .collect(ImmutableList.toImmutableList());
-
-              List<String> propertyKeysExclude =
-                  propertyKeys.stream()
-                      .filter(k -> k.startsWith(ENVIRONEMENT_PREFIX))
-                      .filter(
-                          k ->
-                              propertyKeys.contains(Strings.CS.removeStart(k, ENVIRONEMENT_PREFIX)))
-                      .sorted()
-                      .collect(ImmutableList.toImmutableList());
-
-              return properties.stream()
-                  .filter(e -> !propertyIdKeys.contains(e.getKey()))
-                  .filter(e -> !propertyKeysExclude.contains(e.getKey()))
+        LoadableDetachableModel.of(() -> {
+          List<KeyValue<String, Object>> properties =
+              propertySourceLogger.listProperties().entrySet().stream()
+                  .map(e -> KeyValue.with((String) e.getKey(), e.getValue()))
+                  .filter(Predicates2.compose(Predicates2.hasText(), KeyValue::getKey))
+                  .filter(
+                      Predicates2.compose(
+                          getFilterPredicate(filterModel.getObject()), KeyValue::getKey))
                   .sorted(Ordering.natural().onResultOf(KeyValue::getKey))
                   .collect(ImmutableList.toImmutableList());
-            });
+
+          List<String> propertyKeys =
+              properties.stream()
+                  .map(KeyValue::getKey)
+                  .sorted()
+                  .collect(ImmutableList.toImmutableList());
+
+          List<String> propertyIdKeys =
+              propertyIdsModel.getObject().stream()
+                  .map(PropertyId::getKey)
+                  .sorted()
+                  .collect(ImmutableList.toImmutableList());
+
+          List<String> propertyKeysExclude =
+              propertyKeys.stream()
+                  .filter(k -> k.startsWith(ENVIRONEMENT_PREFIX))
+                  .filter(
+                      k -> propertyKeys.contains(Strings.CS.removeStart(k, ENVIRONEMENT_PREFIX)))
+                  .sorted()
+                  .collect(ImmutableList.toImmutableList());
+
+          return properties.stream()
+              .filter(e -> !propertyIdKeys.contains(e.getKey()))
+              .filter(e -> !propertyKeysExclude.contains(e.getKey()))
+              .sorted(Ordering.natural().onResultOf(KeyValue::getKey))
+              .collect(ImmutableList.toImmutableList());
+        });
 
     ListView<KeyValue<String, Object>> propertiesListView =
         new ListView<>("properties", propertiesModel) {

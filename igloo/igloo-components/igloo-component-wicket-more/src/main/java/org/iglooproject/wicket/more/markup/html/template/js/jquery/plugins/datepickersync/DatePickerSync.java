@@ -113,9 +113,8 @@ public class DatePickerSync implements ChainableStatement, IDetachable, Serializ
       IModel<LocalDate> first, IModel<LocalDate>... rest) {
     for (IModel<LocalDate> precedent : Lists.asList(first, rest)) {
       if (precedent != null && precedent.getObject() != null) {
-        addPrecedentsModels(
-            () ->
-                Date.from(precedent.getObject().atStartOfDay(ZoneId.systemDefault()).toInstant()));
+        addPrecedentsModels(() ->
+            Date.from(precedent.getObject().atStartOfDay(ZoneId.systemDefault()).toInstant()));
       }
     }
     return this;

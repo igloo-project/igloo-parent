@@ -80,19 +80,17 @@ public class AnnouncementServiceImpl extends GenericEntityServiceImpl<Long, Anno
   @Override
   public boolean isOpen() {
     return Optional.ofNullable(userService.getAuthenticatedUser())
-        .map(
-            user -> {
-              Instant lastActionDate = user.getAnnouncementInformation().getLastActionDate();
-              LocalDateTime mostRecentPublicationStartDate =
-                  dao.getMostRecentPublicationStartDate();
+        .map(user -> {
+          Instant lastActionDate = user.getAnnouncementInformation().getLastActionDate();
+          LocalDateTime mostRecentPublicationStartDate = dao.getMostRecentPublicationStartDate();
 
-              if (lastActionDate == null
-                  || LocalDateTime.ofInstant(lastActionDate, ZoneId.systemDefault())
-                      .isBefore(mostRecentPublicationStartDate)) {
-                return true;
-              }
-              return user.getAnnouncementInformation().isOpen();
-            })
+          if (lastActionDate == null
+              || LocalDateTime.ofInstant(lastActionDate, ZoneId.systemDefault())
+                  .isBefore(mostRecentPublicationStartDate)) {
+            return true;
+          }
+          return user.getAnnouncementInformation().isOpen();
+        })
         .orElse(false);
   }
 

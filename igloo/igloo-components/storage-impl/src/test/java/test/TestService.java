@@ -99,10 +99,9 @@ class TestService extends AbstractTest {
   void testAdd_ok() throws IOException {
     ByteArrayOutputStream baos = new ByteArrayOutputStream();
     doAnswer(
-            AdditionalAnswers.<InputStream, Path>answerVoid(
-                (a, _) -> {
-                  IOUtils.copy(a, baos);
-                }))
+            AdditionalAnswers.<InputStream, Path>answerVoid((a, _) -> {
+              IOUtils.copy(a, baos);
+            }))
         .when(storageOperations)
         .copy(any(), any());
 
@@ -206,27 +205,24 @@ class TestService extends AbstractTest {
   @Test
   void testRemoveFichier() {
     Fichier fichierToRemove =
-        transactionTemplate.execute(
-            _ -> {
-              Fichier fichier = createFichier("filename", FichierType1.CONTENT1, FILE_CONTENT);
-              Mockito.reset(storageOperations); // Get rid of creation operation
-              return fichier;
-            });
-    // storageService reload an attached instance for remove, so we can pass detached instance
-    transactionTemplate.execute(
-        _ -> {
-          storageService.removeFichier(fichierToRemove);
-          return null;
+        transactionTemplate.execute(_ -> {
+          Fichier fichier = createFichier("filename", FichierType1.CONTENT1, FILE_CONTENT);
+          Mockito.reset(storageOperations); // Get rid of creation operation
+          return fichier;
         });
+    // storageService reload an attached instance for remove, so we can pass detached instance
+    transactionTemplate.execute(_ -> {
+      storageService.removeFichier(fichierToRemove);
+      return null;
+    });
     // check physical removal is called
     verify(storageOperations, times(1))
         .removePhysicalFile(
             Mockito.any(), // log message
             Mockito.eq(fichierToRemove.getId()), // id
-            argThat(
-                a -> {
-                  assertThat(a).toString().contains(fichierToRemove.getRelativePath());
-                }) // path
+            argThat(a -> {
+              assertThat(a).toString().contains(fichierToRemove.getRelativePath());
+            }) // path
             );
 
     verifyNoMoreInteractions(storageOperations);
@@ -241,13 +237,12 @@ class TestService extends AbstractTest {
                   _ -> createFichier("filename", FichierType1.CONTENT1, FILE_CONTENT));
           Mockito.reset(storageOperations);
 
-          transactionTemplate.executeWithoutResult(
-              _ -> {
-                EntityManager em =
-                    EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory);
-                storageService.removeFichier(em.find(Fichier.class, fichier.getId()));
-                throw new IllegalStateException("Triggered rollback");
-              });
+          transactionTemplate.executeWithoutResult(_ -> {
+            EntityManager em =
+                EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory);
+            storageService.removeFichier(em.find(Fichier.class, fichier.getId()));
+            throw new IllegalStateException("Triggered rollback");
+          });
         };
 
     assertThatCode(action::run)
@@ -267,14 +262,13 @@ class TestService extends AbstractTest {
   @Test
   void testValidateFichier() {
     Fichier fichier =
-        transactionTemplate.execute(
-            _ -> {
-              Fichier fichierToInvalidate =
-                  createFichier("filename", FichierType1.CONTENT1, FILE_CONTENT);
-              Mockito.reset(storageOperations); // Get rid of creation operation
-              storageService.validateFichier(fichierToInvalidate);
-              return fichierToInvalidate;
-            });
+        transactionTemplate.execute(_ -> {
+          Fichier fichierToInvalidate =
+              createFichier("filename", FichierType1.CONTENT1, FILE_CONTENT);
+          Mockito.reset(storageOperations); // Get rid of creation operation
+          storageService.validateFichier(fichierToInvalidate);
+          return fichierToInvalidate;
+        });
 
     assertThat(fichier).isNotNull();
     assertThat(fichier.getStatus()).isEqualTo(FichierStatus.ALIVE);
@@ -285,18 +279,17 @@ class TestService extends AbstractTest {
   @Test
   void testValidateFichier_AlreadyAlive() {
     Fichier fichier =
-        transactionTemplate.execute(
-            _ -> {
-              Fichier fichierToInvalidate =
-                  createFichier(
-                      "filename",
-                      FichierType1.CONTENT1,
-                      FILE_CONTENT,
-                      f -> f.setStatus(FichierStatus.ALIVE));
-              Mockito.reset(storageOperations); // Get rid of creation operation
-              storageService.validateFichier(fichierToInvalidate);
-              return fichierToInvalidate;
-            });
+        transactionTemplate.execute(_ -> {
+          Fichier fichierToInvalidate =
+              createFichier(
+                  "filename",
+                  FichierType1.CONTENT1,
+                  FILE_CONTENT,
+                  f -> f.setStatus(FichierStatus.ALIVE));
+          Mockito.reset(storageOperations); // Get rid of creation operation
+          storageService.validateFichier(fichierToInvalidate);
+          return fichierToInvalidate;
+        });
 
     assertThat(fichier).isNotNull();
     assertThat(fichier.getStatus()).isEqualTo(FichierStatus.ALIVE);
@@ -307,15 +300,14 @@ class TestService extends AbstractTest {
   @Test
   void testInvalidateFichier() {
     Fichier fichier =
-        transactionTemplate.execute(
-            _ -> {
-              Fichier fichierToInvalidate =
-                  createFichier("filename", FichierType1.CONTENT1, FILE_CONTENT);
-              storageService.validateFichier(fichierToInvalidate);
-              Mockito.reset(storageOperations); // Get rid of creation/validation operation
-              storageService.invalidateFichier(fichierToInvalidate);
-              return fichierToInvalidate;
-            });
+        transactionTemplate.execute(_ -> {
+          Fichier fichierToInvalidate =
+              createFichier("filename", FichierType1.CONTENT1, FILE_CONTENT);
+          storageService.validateFichier(fichierToInvalidate);
+          Mockito.reset(storageOperations); // Get rid of creation/validation operation
+          storageService.invalidateFichier(fichierToInvalidate);
+          return fichierToInvalidate;
+        });
 
     assertThat(fichier).isNotNull();
     assertThat(fichier.getStatus()).isEqualTo(FichierStatus.INVALIDATED);
@@ -326,19 +318,18 @@ class TestService extends AbstractTest {
   @Test
   void testInvalidateFichier_AlreadyInvalided() {
     Fichier fichier =
-        transactionTemplate.execute(
-            _ -> {
-              Fichier fichierToInvalidate =
-                  createFichier(
-                      "filename",
-                      FichierType1.CONTENT1,
-                      FILE_CONTENT,
-                      f -> f.setStatus(FichierStatus.INVALIDATED));
-              storageService.validateFichier(fichierToInvalidate);
-              Mockito.reset(storageOperations); // Get rid of creation/validation operation
-              storageService.invalidateFichier(fichierToInvalidate);
-              return fichierToInvalidate;
-            });
+        transactionTemplate.execute(_ -> {
+          Fichier fichierToInvalidate =
+              createFichier(
+                  "filename",
+                  FichierType1.CONTENT1,
+                  FILE_CONTENT,
+                  f -> f.setStatus(FichierStatus.INVALIDATED));
+          storageService.validateFichier(fichierToInvalidate);
+          Mockito.reset(storageOperations); // Get rid of creation/validation operation
+          storageService.invalidateFichier(fichierToInvalidate);
+          return fichierToInvalidate;
+        });
 
     assertThat(fichier).isNotNull();
     assertThat(fichier.getStatus()).isEqualTo(FichierStatus.INVALIDATED);
@@ -349,26 +340,23 @@ class TestService extends AbstractTest {
   @Test
   void testSplitStorageUnit() {
     StorageUnit original =
-        transactionTemplate.execute(
-            _ -> {
-              EntityManager em =
-                  EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory);
-              // created by init
-              return em.createQuery("SELECT s FROM StorageUnit s", StorageUnit.class)
-                  .getSingleResult();
-            });
+        transactionTemplate.execute(_ -> {
+          EntityManager em =
+              EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory);
+          // created by init
+          return em.createQuery("SELECT s FROM StorageUnit s", StorageUnit.class).getSingleResult();
+        });
     StorageUnit newUnit =
         transactionTemplate.execute(_ -> storageService.splitStorageUnit(original));
     StorageUnit updated =
-        transactionTemplate.execute(
-            _ -> {
-              EntityManager em =
-                  EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory);
-              // created by split
-              return em.createQuery("SELECT s FROM StorageUnit s ORDER BY s.id", StorageUnit.class)
-                  .getResultList()
-                  .getFirst();
-            });
+        transactionTemplate.execute(_ -> {
+          EntityManager em =
+              EntityManagerFactoryUtils.getTransactionalEntityManager(entityManagerFactory);
+          // created by split
+          return em.createQuery("SELECT s FROM StorageUnit s ORDER BY s.id", StorageUnit.class)
+              .getResultList()
+              .getFirst();
+        });
     assertThat(updated.getStatus()).isEqualTo(StorageUnitStatus.ARCHIVED);
     assertThat(newUnit.getStatus()).isEqualTo(StorageUnitStatus.ALIVE);
     assertThat(newUnit.getCreationDate()).isAfter(original.getCreationDate());

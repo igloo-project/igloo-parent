@@ -140,10 +140,9 @@ public class HistoryEntityReferenceSchemaContributor extends BaseSchemaContribut
                 .getSqlStringGenerationContext()
                 .getDefaultSchema())
         .map(Identifier::getText)
-        .orElseThrow(
-            () ->
-                new IllegalStateException(
-                    "hibernate.default_schema must be provided for historylog_entity_reference for migration tool."));
+        .orElseThrow(() ->
+            new IllegalStateException(
+                "hibernate.default_schema must be provided for historylog_entity_reference for migration tool."));
   }
 
   /** List current enum values (database-side). */

@@ -12,23 +12,20 @@ class TestCoreSecurityService extends AbstractJpaSecurityTestCase {
   @Test
   void testRunAsSystem() {
     Assertions.assertThat(
-            securityService.runAsSystem(
-                () ->
-                    securityService.hasSystemRole(
-                        SecurityContextHolder.getContext().getAuthentication())))
+            securityService.runAsSystem(() ->
+                securityService.hasSystemRole(
+                    SecurityContextHolder.getContext().getAuthentication())))
         .isTrue();
     Assertions.assertThat(
-            securityService.runAsSystem(
-                () ->
-                    securityService.hasAdminRole(
-                        SecurityContextHolder.getContext().getAuthentication())))
+            securityService.runAsSystem(() ->
+                securityService.hasAdminRole(
+                    SecurityContextHolder.getContext().getAuthentication())))
         .isTrue();
 
     Assertions.assertThat(
-            securityService.runAsSystem(
-                () ->
-                    securityService.hasAuthenticatedRole(
-                        SecurityContextHolder.getContext().getAuthentication())))
+            securityService.runAsSystem(() ->
+                securityService.hasAuthenticatedRole(
+                    SecurityContextHolder.getContext().getAuthentication())))
         .isTrue();
   }
 }

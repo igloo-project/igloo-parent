@@ -53,16 +53,14 @@ public class NavbarPanel extends AbstractNavbarPanel {
 
     List<NavigationMenuItem> menuItems =
         mainNavSupplier.get().stream()
-            .filter(
-                mainNavItem ->
-                    (mainNavItem.getPageLinkGenerator() != null
-                            && Condition.visible(mainNavItem.linkHidingIfInvalid("navLink"))
-                                .applies())
-                        || Condition.componentsAnyVisible(
-                                mainNavItem.getSubMenuItems().stream()
-                                    .map(subMenuItem -> subMenuItem.linkHidingIfInvalid("navLink"))
-                                    .collect(ImmutableList.toImmutableList()))
-                            .applies())
+            .filter(mainNavItem ->
+                (mainNavItem.getPageLinkGenerator() != null
+                        && Condition.visible(mainNavItem.linkHidingIfInvalid("navLink")).applies())
+                    || Condition.componentsAnyVisible(
+                            mainNavItem.getSubMenuItems().stream()
+                                .map(subMenuItem -> subMenuItem.linkHidingIfInvalid("navLink"))
+                                .collect(ImmutableList.toImmutableList()))
+                        .applies())
             .collect(ImmutableList.toImmutableList());
 
     navbarNavContainer.add(
@@ -84,9 +82,8 @@ public class NavbarPanel extends AbstractNavbarPanel {
 
             List<NavigationMenuItem> subMenuItems =
                 navItem.getSubMenuItems().stream()
-                    .filter(
-                        subMenuItem ->
-                            Condition.visible(subMenuItem.linkHidingIfInvalid("navLink")).applies())
+                    .filter(subMenuItem ->
+                        Condition.visible(subMenuItem.linkHidingIfInvalid("navLink")).applies())
                     .collect(ImmutableList.toImmutableList());
 
             Condition isSubVisibleCondition = Condition.constant(!subMenuItems.isEmpty());

@@ -38,15 +38,14 @@ public class LocalDateTimePickerVueField extends AbstractDatePickerVueField<Loca
   @Override
   protected SerializableConsumer<Builder> initDefaultJsVueDatePickerBuilder() {
     return super.initDefaultJsVueDatePickerBuilder()
-        .andThen(
-            builder ->
-                builder
-                    .model(JsHelpers.ofLocalDateTimeModel(getModel()))
-                    // General configuration
-                    .placeholder(JsHelpers.of(getString("datetime.pattern.dateTime.placeholder")))
-                    // Formatting
-                    .format(JsHelpers.of(getString("datetime.pattern.dateTime")))
-                    .formatPlaceholder(
-                        JsHelpers.of(getString("datetime.pattern.dateTime.placeholder"))));
+        .andThen(builder ->
+            builder
+                .model(JsHelpers.ofLocalDateTimeModel(getModel()))
+                // General configuration
+                .placeholder(JsHelpers.of(getString("datetime.pattern.dateTime.placeholder")))
+                // Formatting
+                .format(JsHelpers.of(getString("datetime.pattern.dateTime")))
+                .formatPlaceholder(
+                    JsHelpers.of(getString("datetime.pattern.dateTime.placeholder"))));
   }
 }

@@ -122,15 +122,14 @@ public class ActuatorAutoConfiguration {
     // DO NOT reuse default authenticationManager !
     http.getSharedObject(AuthenticationManagerBuilder.class).parentAuthenticationManager(null);
     http.sessionManagement(AbstractHttpConfigurer::disable);
-    http.authorizeHttpRequests(
-        requests ->
-            requests
-                .requestMatchers("/actuator/health/**")
-                .permitAll()
-                .requestMatchers("/actuator/prometheus/**")
-                .hasAnyRole("ACTUATOR_ADMIN", "ACTUATOR_PROMETHEUS")
-                .anyRequest()
-                .hasRole("ACTUATOR_ADMIN"));
+    http.authorizeHttpRequests(requests ->
+        requests
+            .requestMatchers("/actuator/health/**")
+            .permitAll()
+            .requestMatchers("/actuator/prometheus/**")
+            .hasAnyRole("ACTUATOR_ADMIN", "ACTUATOR_PROMETHEUS")
+            .anyRequest()
+            .hasRole("ACTUATOR_ADMIN"));
     // do not use Http403ForbiddenEntryPoint -> it triggers sendError -> sendError triggers
     // complicated error page interception by spring and/or tomcat
     http.httpBasic(b -> b.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.FORBIDDEN)));

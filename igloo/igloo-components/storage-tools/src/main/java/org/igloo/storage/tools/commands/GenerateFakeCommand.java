@@ -28,7 +28,8 @@ import picocli.CommandLine.ParentCommand;
         --target-folder is the folder to store generated files. If missing,
         storageUnit setup is used.
 
-        Existing files are never overwritten. Database is not modified.""")
+        Existing files are never overwritten. Database is not modified.\
+        """)
 public class GenerateFakeCommand implements Callable<Integer> {
   private static final Logger LOGGER = LoggerFactory.getLogger(GenerateFakeCommand.class);
 

@@ -54,9 +54,8 @@ public class BasicApplicationUserDetailsServiceImpl extends CoreJpaUserDetailsSe
             : user.getRoles();
     Set<Permission> permissions =
         roles.stream()
-            .flatMap(
-                role ->
-                    permissionFactory.buildFromNames(List.copyOf(role.getPermissions())).stream())
+            .flatMap(role ->
+                permissionFactory.buildFromNames(List.copyOf(role.getPermissions())).stream())
             .collect(Collectors.toUnmodifiableSet());
 
     return new ImmutablePair<>(grantedAuthorities, permissions);

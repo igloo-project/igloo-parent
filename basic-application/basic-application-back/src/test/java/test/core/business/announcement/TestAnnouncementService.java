@@ -83,10 +83,9 @@ public class TestAnnouncementService extends AbstractBasicApplicationTestCase {
     @WithUserDetails(value = ADMIN_USERNAME, setupBefore = TestExecutionEvent.TEST_EXECUTION)
     @Test
     void testSaveAnnouncement_technicalUserAuthenticate_doesNotThrowException() {
-      Assertions.assertThatCode(
-              () ->
-                  announcementControllerService.saveAnnouncement(
-                      entityDatabaseHelper.createAnnouncement(null, false)))
+      Assertions.assertThatCode(() ->
+              announcementControllerService.saveAnnouncement(
+                  entityDatabaseHelper.createAnnouncement(null, false)))
           .doesNotThrowAnyException();
     }
 
@@ -96,10 +95,9 @@ public class TestAnnouncementService extends AbstractBasicApplicationTestCase {
     @Test
     void
         testSaveAnnouncement_userWithoutPermissionsAuthenticate_throwAuthorizationDeniedException() {
-      Assertions.assertThatThrownBy(
-              () ->
-                  announcementControllerService.saveAnnouncement(
-                      entityDatabaseHelper.createAnnouncement(null, false)))
+      Assertions.assertThatThrownBy(() ->
+              announcementControllerService.saveAnnouncement(
+                  entityDatabaseHelper.createAnnouncement(null, false)))
           .isInstanceOf(AuthorizationDeniedException.class);
     }
   }
@@ -122,10 +120,9 @@ public class TestAnnouncementService extends AbstractBasicApplicationTestCase {
     @WithUserDetails(value = ADMIN_USERNAME, setupBefore = TestExecutionEvent.TEST_EXECUTION)
     @Test
     void TestDeleteAnnoucement_technicalUserAuthenticate_doesNotThrowException() {
-      Assertions.assertThatCode(
-              () ->
-                  announcementControllerService.deleteAnnouncement(
-                      entityDatabaseHelper.createAnnouncement(null, true)))
+      Assertions.assertThatCode(() ->
+              announcementControllerService.deleteAnnouncement(
+                  entityDatabaseHelper.createAnnouncement(null, true)))
           .doesNotThrowAnyException();
     }
 
@@ -135,10 +132,9 @@ public class TestAnnouncementService extends AbstractBasicApplicationTestCase {
     @Test
     void
         TestDeleteAnnoucement_UserWithoutPermissionsAuthenticate_throwAuthorizationDeniedException() {
-      Assertions.assertThatThrownBy(
-              () ->
-                  announcementControllerService.deleteAnnouncement(
-                      entityDatabaseHelper.createAnnouncement(null, true)))
+      Assertions.assertThatThrownBy(() ->
+              announcementControllerService.deleteAnnouncement(
+                  entityDatabaseHelper.createAnnouncement(null, true)))
           .isInstanceOf(AuthorizationDeniedException.class);
     }
   }

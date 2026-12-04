@@ -142,29 +142,27 @@ public class AnnouncementListPage extends AnnouncementTemplate {
             .title(new ResourceModel("common.action.delete"))
             .content(new ResourceModel("common.action.confirm.content"))
             .confirm()
-            .onClick(
-                (target, parameter) -> {
-                  try {
-                    announcementControllerService.deleteAnnouncement(parameter.getObject());
-                    Session.get().success(getString("common.success"));
-                    throw new RestartResponseException(getPage());
-                  } catch (RestartResponseException e) {
-                    throw e;
-                  } catch (Exception e) {
-                    LOGGER.error("Error when deleting an announcement.", e);
-                    Session.get().error(getString("common.error.unexpected"));
-                    FeedbackUtils.refreshFeedback(target, getPage());
-                  }
-                })
+            .onClick((target, parameter) -> {
+              try {
+                announcementControllerService.deleteAnnouncement(parameter.getObject());
+                Session.get().success(getString("common.success"));
+                throw new RestartResponseException(getPage());
+              } catch (RestartResponseException e) {
+                throw e;
+              } catch (Exception e) {
+                LOGGER.error("Error when deleting an announcement.", e);
+                Session.get().error(getString("common.error.unexpected"));
+                FeedbackUtils.refreshFeedback(target, getPage());
+              }
+            })
             .withClassOnElements(BTN_TABLE_ROW_ACTION)
             .end()
             .withClass("cell-w-actions-2x cell-w-fit")
             .rows()
-            .withClass(
-                itemModel ->
-                    Condition.predicate(itemModel, AnnouncementPredicates.disabled())
-                        .then(TABLE_ROW_DISABLED)
-                        .otherwise(""))
+            .withClass(itemModel ->
+                Condition.predicate(itemModel, AnnouncementPredicates.disabled())
+                    .then(TABLE_ROW_DISABLED)
+                    .otherwise(""))
             .end()
             .bootstrapCard()
             .count("announcement.common.count")

@@ -36,18 +36,17 @@ public class YearMonthPickerVueField extends AbstractDatePickerVueField<YearMont
   @Override
   protected SerializableConsumer<Builder> initDefaultJsVueDatePickerBuilder() {
     return super.initDefaultJsVueDatePickerBuilder()
-        .andThen(
-            builder ->
-                builder
-                    .model(JsHelpers.ofYearMonthModel(getModel()))
-                    // Modes
-                    .monthPicker(JsHelpers.of(true))
-                    // General configuration
-                    .autoApply(JsHelpers.of(true))
-                    .placeholder(JsHelpers.of(getString("datetime.pattern.yearMonth.placeholder")))
-                    // Formatting
-                    .format(JsHelpers.of(getString("datetime.pattern.yearMonth")))
-                    .formatPlaceholder(
-                        JsHelpers.of(getString("datetime.pattern.yearMonth.placeholder"))));
+        .andThen(builder ->
+            builder
+                .model(JsHelpers.ofYearMonthModel(getModel()))
+                // Modes
+                .monthPicker(JsHelpers.of(true))
+                // General configuration
+                .autoApply(JsHelpers.of(true))
+                .placeholder(JsHelpers.of(getString("datetime.pattern.yearMonth.placeholder")))
+                // Formatting
+                .format(JsHelpers.of(getString("datetime.pattern.yearMonth")))
+                .formatPlaceholder(
+                    JsHelpers.of(getString("datetime.pattern.yearMonth.placeholder"))));
   }
 }

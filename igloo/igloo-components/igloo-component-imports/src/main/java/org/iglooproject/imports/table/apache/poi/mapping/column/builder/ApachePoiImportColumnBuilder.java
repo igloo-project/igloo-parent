@@ -75,17 +75,16 @@ public class ApachePoiImportColumnBuilder
     @Override
     public DoubleState<Sheet, Row, Cell, CellReference> asDouble() {
       return new TypeStateSwitcher<Cell>(Functions2.<Cell>identity())
-          .toDouble(
-              cell -> {
-                if (cell == null) {
-                  return null;
-                }
+          .toDouble(cell -> {
+            if (cell == null) {
+              return null;
+            }
 
-                return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
-                  case NUMERIC -> cell.getNumericCellValue();
-                  case _NONE, STRING, FORMULA, BLANK, BOOLEAN, ERROR -> null;
-                };
-              });
+            return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
+              case NUMERIC -> cell.getNumericCellValue();
+              case _NONE, STRING, FORMULA, BLANK, BOOLEAN, ERROR -> null;
+            };
+          });
     }
 
     @Override
@@ -98,68 +97,64 @@ public class ApachePoiImportColumnBuilder
     public StringState<Sheet, Row, Cell, CellReference> asString(
         final Supplier2<? extends NumberFormat> formatIfNumeric) {
       return new TypeStateSwitcher<Cell>(Functions2.<Cell>identity())
-          .toString(
-              cell -> {
-                if (cell == null) {
-                  return null;
-                }
+          .toString(cell -> {
+            if (cell == null) {
+              return null;
+            }
 
-                return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
-                  case NUMERIC -> formatIfNumeric.get().format(cell.getNumericCellValue());
-                  case STRING -> StringUtils.trimToNull(cell.getStringCellValue());
-                  case _NONE, FORMULA, BLANK, BOOLEAN, ERROR -> null;
-                };
-              });
+            return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
+              case NUMERIC -> formatIfNumeric.get().format(cell.getNumericCellValue());
+              case STRING -> StringUtils.trimToNull(cell.getStringCellValue());
+              case _NONE, FORMULA, BLANK, BOOLEAN, ERROR -> null;
+            };
+          });
     }
 
     @Override
     public DateState<Sheet, Row, Cell, CellReference> asDate() {
       return new TypeStateSwitcher<Cell>(Functions2.<Cell>identity())
-          .toDate(
-              cell -> {
-                if (cell == null) {
-                  return null;
-                }
+          .toDate(cell -> {
+            if (cell == null) {
+              return null;
+            }
 
-                return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
-                  case STRING -> null;
-                  case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR -> cell.getDateCellValue();
-                };
-              });
+            return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
+              case STRING -> null;
+              case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR -> cell.getDateCellValue();
+            };
+          });
     }
 
     @Override
     public LocalDateState<Sheet, Row, Cell, CellReference> asLocalDate() {
       return new TypeStateSwitcher<Cell>(Functions2.<Cell>identity())
-          .toLocalDate(
-              cell -> {
-                if (cell == null) {
-                  return null;
-                }
+          .toLocalDate(cell -> {
+            if (cell == null) {
+              return null;
+            }
 
-                return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
-                  case STRING -> null;
-                  case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR ->
-                      cell.getLocalDateTimeCellValue().toLocalDate();
-                };
-              });
+            return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
+              case STRING -> null;
+              case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR ->
+                  cell.getLocalDateTimeCellValue().toLocalDate();
+            };
+          });
     }
 
     @Override
     public LocalDateTimeState<Sheet, Row, Cell, CellReference> asLocalDateTime() {
       return new TypeStateSwitcher<Cell>(Functions2.<Cell>identity())
-          .toLocalDateTime(
-              cell -> {
-                if (cell == null) {
-                  return null;
-                }
+          .toLocalDateTime(cell -> {
+            if (cell == null) {
+              return null;
+            }
 
-                return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
-                  case STRING -> null;
-                  case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR ->
-                      cell.getLocalDateTimeCellValue();
-                };
-              });
+            return switch (ApachePoiImportUtils.getCellActualValueType(cell)) {
+              case STRING -> null;
+              case _NONE, NUMERIC, FORMULA, BLANK, BOOLEAN, ERROR ->
+                  cell.getLocalDateTimeCellValue();
+            };
+          });
     }
   }
 }
