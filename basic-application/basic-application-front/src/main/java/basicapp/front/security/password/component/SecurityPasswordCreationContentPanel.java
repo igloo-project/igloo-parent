@@ -64,9 +64,8 @@ public class SecurityPasswordCreationContentPanel extends GenericPanel<User> {
             .setRequired(true)
             .add(new LabelPlaceholderBehavior())
             .add(
-                PredicateValidator.of(
-                        emailAddress ->
-                            Objects.equals(emailAddress, getModelObject().getEmailAddress()))
+                PredicateValidator.of(emailAddress ->
+                        Objects.equals(emailAddress, getModelObject().getEmailAddress()))
                     .errorKey("common.validator.emailAddress.match.user"))
             .setOutputMarkupId(true),
         password

@@ -32,14 +32,12 @@ public class UserDetailHistoryHistoryLogsPanel extends GenericPanel<User> {
     setOutputMarkupPlaceholderTag(true);
 
     HistoryLogDataProvider dataProvider =
-        new HistoryLogDataProvider(
-            dataModel ->
-                dataModel.bind(
-                    Bindings.historyLogSearchQueryData().allObjects(),
-                    LoadableDetachableModel.of(
-                        () ->
-                            HistoryEntityReference.from(
-                                GenericEntityReference.of(userModel.getObject())))));
+        new HistoryLogDataProvider(dataModel ->
+            dataModel.bind(
+                Bindings.historyLogSearchQueryData().allObjects(),
+                LoadableDetachableModel.of(() ->
+                    HistoryEntityReference.from(
+                        GenericEntityReference.of(userModel.getObject())))));
     dataProvider
         .getDataModel()
         .getObject()

@@ -71,11 +71,10 @@ public abstract class AbstractNotificationContentDescriptorFactory
       String plainText = renderBodyPlainText(htmlText);
 
       return NotificationContentBody.start()
-          .with(
-              o -> {
-                o.setPlainText(plainText);
-                o.setHtmlText(htmlText);
-              })
+          .with(o -> {
+            o.setPlainText(plainText);
+            o.setHtmlText(htmlText);
+          })
           .build();
     }
 
@@ -142,11 +141,10 @@ public abstract class AbstractNotificationContentDescriptorFactory
       String plainText = renderBodyPlainText(htmlText);
 
       return NotificationContentBody.start()
-          .with(
-              o -> {
-                o.setPlainText(plainText);
-                o.setHtmlText(htmlText);
-              })
+          .with(o -> {
+            o.setPlainText(plainText);
+            o.setHtmlText(htmlText);
+          })
           .build();
     }
 

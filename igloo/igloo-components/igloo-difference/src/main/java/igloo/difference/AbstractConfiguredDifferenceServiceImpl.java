@@ -134,33 +134,29 @@ public abstract class AbstractConfiguredDifferenceServiceImpl<T extends GenericE
     // This is working as BeanDiffer excludes primitive types
     builder
         .differs()
-        .register(
-            (differDispatcher, nodeQueryService) ->
-                new BeanDiffer(
-                    differDispatcher,
-                    nodeQueryService,
-                    nodeQueryService,
-                    new OverrideRootComparisonStrategyResolver(nodeQueryService),
-                    (TypeInfoResolver) builder.introspection()));
+        .register((differDispatcher, nodeQueryService) ->
+            new BeanDiffer(
+                differDispatcher,
+                nodeQueryService,
+                nodeQueryService,
+                new OverrideRootComparisonStrategyResolver(nodeQueryService),
+                (TypeInfoResolver) builder.introspection()));
 
     builder
         .differs()
-        .register(
-            (differDispatcher, nodeQueryService) -> {
-              ExtendedCollectionDiffer differ =
-                  new ExtendedCollectionDiffer(
-                      differDispatcher, nodeQueryService, nodeQueryService);
-              return initializeCollectionDiffer(differ);
-            });
+        .register((differDispatcher, nodeQueryService) -> {
+          ExtendedCollectionDiffer differ =
+              new ExtendedCollectionDiffer(differDispatcher, nodeQueryService, nodeQueryService);
+          return initializeCollectionDiffer(differ);
+        });
 
     builder
         .differs()
-        .register(
-            (differDispatcher, nodeQueryService) -> {
-              MultimapDiffer differ =
-                  new MultimapDiffer(differDispatcher, nodeQueryService, nodeQueryService);
-              return initializeMultimapDiffer(differ);
-            });
+        .register((differDispatcher, nodeQueryService) -> {
+          MultimapDiffer differ =
+              new MultimapDiffer(differDispatcher, nodeQueryService, nodeQueryService);
+          return initializeMultimapDiffer(differ);
+        });
 
     differenceConfigurer.configureDiffer(builder);
 

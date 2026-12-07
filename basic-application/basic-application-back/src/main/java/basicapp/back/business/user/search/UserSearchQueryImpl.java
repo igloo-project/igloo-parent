@@ -66,21 +66,20 @@ public class UserSearchQueryImpl implements IUserSearchQuery {
       if (data.getTerm() != null) {
         root.add(
             f.or()
-                .with(
-                    or -> {
-                      or.add(
-                          f.simpleQueryString()
-                              .field(User.LAST_NAME_AUTOCOMPLETE)
-                              .matching(wildcardTokensOr(data.getTerm())));
-                      or.add(
-                          f.simpleQueryString()
-                              .field(User.FIRST_NAME_AUTOCOMPLETE)
-                              .matching(wildcardTokensOr(data.getTerm())));
-                      or.add(
-                          f.simpleQueryString()
-                              .field(User.USERNAME_AUTOCOMPLETE)
-                              .matching(wildcardTokensOr(data.getTerm())));
-                    }));
+                .with(or -> {
+                  or.add(
+                      f.simpleQueryString()
+                          .field(User.LAST_NAME_AUTOCOMPLETE)
+                          .matching(wildcardTokensOr(data.getTerm())));
+                  or.add(
+                      f.simpleQueryString()
+                          .field(User.FIRST_NAME_AUTOCOMPLETE)
+                          .matching(wildcardTokensOr(data.getTerm())));
+                  or.add(
+                      f.simpleQueryString()
+                          .field(User.USERNAME_AUTOCOMPLETE)
+                          .matching(wildcardTokensOr(data.getTerm())));
+                }));
       }
       if (data.getType() != null) {
         root.add(f.match().field(User.TYPE).matching(data.getType()));

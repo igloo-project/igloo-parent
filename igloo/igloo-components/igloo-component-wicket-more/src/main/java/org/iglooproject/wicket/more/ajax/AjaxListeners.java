@@ -200,7 +200,6 @@ public final class AjaxListeners {
       return false;
     }
   }
-  ;
 
   /**
    * @return A listener that will trigger the refresh of every given component.

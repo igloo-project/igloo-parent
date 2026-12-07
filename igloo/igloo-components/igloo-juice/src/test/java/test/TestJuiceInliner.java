@@ -50,13 +50,14 @@ class TestJuiceInliner {
             .withBody(
                 JsonBody.json(
                     """
-					{
-						"content": "html",
-						"options": {
-							"extraCss": "css",
-							"removeStyleTags": false
-						}
-					}""")),
+                    {
+                    	"content": "html",
+                    	"options": {
+                    		"extraCss": "css",
+                    		"removeStyleTags": false
+                    	}
+                    }\
+                    """)),
         VerificationTimes.once());
   }
 

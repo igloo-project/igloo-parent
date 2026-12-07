@@ -39,17 +39,16 @@ public class TransactionScopeIndependantRunnerServiceImpl
     TransactionTemplate transactionTemplate =
         readOnly ? readOnlyTransactionTemplate : writeTransactionTemplate;
 
-    return transactionTemplate.execute(
-        _ -> {
-          try {
-            return callable.call();
-          } catch (Exception e) {
-            if (e instanceof InterruptedException) {
-              Thread.currentThread().interrupt();
-            }
-            throw new IllegalStateException(
-                String.format("Erreur durant l'execution du callable %s", callable), e);
-          }
-        });
+    return transactionTemplate.execute(_ -> {
+      try {
+        return callable.call();
+      } catch (Exception e) {
+        if (e instanceof InterruptedException) {
+          Thread.currentThread().interrupt();
+        }
+        throw new IllegalStateException(
+            String.format("Erreur durant l'execution du callable %s", callable), e);
+      }
+    });
   }
 }

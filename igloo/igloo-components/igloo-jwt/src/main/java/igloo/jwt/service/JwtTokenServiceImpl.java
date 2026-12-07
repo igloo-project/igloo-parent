@@ -98,9 +98,8 @@ public class JwtTokenServiceImpl<P> implements IJwtTokenService<P> {
     } catch (JwtValidationException e) {
       boolean expired =
           e.getErrors().stream()
-              .anyMatch(
-                  error ->
-                      error.getDescription() != null && error.getDescription().contains("expired"));
+              .anyMatch(error ->
+                  error.getDescription() != null && error.getDescription().contains("expired"));
       if (expired) {
         LOGGER.info("Token is expired.");
         throw new ExpiredTokenException("Token is expired.", e);

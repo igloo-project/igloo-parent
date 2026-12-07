@@ -174,44 +174,39 @@ class TestConsistency extends AbstractTest {
         .createConsistencyCheck(argThat(c -> assertThat(c.getStorageUnit()).isEqualTo(unit)));
     verify(databaseOperations)
         .triggerFailure(
-            argThat(
-                f -> {
-                  assertThat(f.getType()).isEqualTo(StorageFailureType.MISSING_ENTITY);
-                  assertThat(f.getFichier()).isNull();
-                  assertThat(f.getPath()).isEqualTo(path.resolve(Path.of("fichier3")).toString());
-                }));
+            argThat(f -> {
+              assertThat(f.getType()).isEqualTo(StorageFailureType.MISSING_ENTITY);
+              assertThat(f.getFichier()).isNull();
+              assertThat(f.getPath()).isEqualTo(path.resolve(Path.of("fichier3")).toString());
+            }));
     verify(databaseOperations)
         .triggerFailure(
-            argThat(
-                f -> {
-                  assertThat(f.getType()).isEqualTo(StorageFailureType.MISSING_ENTITY);
-                  assertThat(f.getFichier()).isNull();
-                  assertThat(f.getPath()).isEqualTo(path.resolve(Path.of("fichier6")).toString());
-                }));
+            argThat(f -> {
+              assertThat(f.getType()).isEqualTo(StorageFailureType.MISSING_ENTITY);
+              assertThat(f.getFichier()).isNull();
+              assertThat(f.getPath()).isEqualTo(path.resolve(Path.of("fichier6")).toString());
+            }));
     verify(databaseOperations)
         .triggerFailure(
-            argThat(
-                f -> {
-                  assertThat(f.getType()).isEqualTo(StorageFailureType.MISSING_FILE);
-                  assertThat(f.getFichier()).isEqualTo(fichier4);
-                  assertThat(f.getPath()).isEqualTo(path.resolve(Path.of("fichier4")).toString());
-                }));
+            argThat(f -> {
+              assertThat(f.getType()).isEqualTo(StorageFailureType.MISSING_FILE);
+              assertThat(f.getFichier()).isEqualTo(fichier4);
+              assertThat(f.getPath()).isEqualTo(path.resolve(Path.of("fichier4")).toString());
+            }));
     verify(databaseOperations)
         .triggerFailure(
-            argThat(
-                f -> {
-                  assertThat(f.getType()).isEqualTo(StorageFailureType.CHECKSUM_MISMATCH);
-                  assertThat(f.getFichier()).isEqualTo(fichier5);
-                  assertThat(f.getPath()).isEqualTo(path.resolve(Path.of("fichier5")).toString());
-                }));
+            argThat(f -> {
+              assertThat(f.getType()).isEqualTo(StorageFailureType.CHECKSUM_MISMATCH);
+              assertThat(f.getFichier()).isEqualTo(fichier5);
+              assertThat(f.getPath()).isEqualTo(path.resolve(Path.of("fichier5")).toString());
+            }));
     verify(databaseOperations)
         .triggerFailure(
-            argThat(
-                f -> {
-                  assertThat(f.getType()).isEqualTo(StorageFailureType.SIZE_MISMATCH);
-                  assertThat(f.getFichier()).isEqualTo(fichier7);
-                  assertThat(f.getPath()).isEqualTo(path.resolve(Path.of("fichier7")).toString());
-                }));
+            argThat(f -> {
+              assertThat(f.getType()).isEqualTo(StorageFailureType.SIZE_MISMATCH);
+              assertThat(f.getFichier()).isEqualTo(fichier7);
+              assertThat(f.getPath()).isEqualTo(path.resolve(Path.of("fichier7")).toString());
+            }));
     assertThat(beans)
         .hasSize(1)
         .satisfies(

@@ -84,12 +84,11 @@ class VueDatePickerBehaviorTest extends AbstractVueDatePickerTestCase {
 
   @Test
   void passesTheOnUpdateModelCallback() {
-    render(
-        id ->
-            new LocalDatePickerVueField(
-                id,
-                Model.of(),
-                builder -> builder.onUpdateModel(JsHelpers.ofLiteral("value => alert(value)"))));
+    render(id ->
+        new LocalDatePickerVueField(
+            id,
+            Model.of(),
+            builder -> builder.onUpdateModel(JsHelpers.ofLiteral("value => alert(value)"))));
 
     assertThat(tester.getLastResponseAsString()).contains("onUpdateModel: value => alert(value)");
   }
@@ -99,10 +98,9 @@ class VueDatePickerBehaviorTest extends AbstractVueDatePickerTestCase {
   void passesTheSlots() {
     String slots = "{ marker: () => Vue.h('span', { class: 'custom-marker' }) }";
 
-    render(
-        id ->
-            new LocalDatePickerVueField(
-                id, Model.of(), builder -> builder.slots(JsHelpers.ofLiteral(slots))));
+    render(id ->
+        new LocalDatePickerVueField(
+            id, Model.of(), builder -> builder.slots(JsHelpers.ofLiteral(slots))));
 
     String response = tester.getLastResponseAsString();
     assertThat(response).contains("}), slots: " + slots);
@@ -127,9 +125,8 @@ class VueDatePickerBehaviorTest extends AbstractVueDatePickerTestCase {
   /** VueDatePicker would display the end date alone as a start date: a partial range is empty. */
   @Test
   void mountsAPartialRangeEmpty() {
-    render(
-        id ->
-            new LocalDateRangePickerVueField(id, Model.of(), Model.of(LocalDate.of(2026, 1, 20))));
+    render(id ->
+        new LocalDateRangePickerVueField(id, Model.of(), Model.of(LocalDate.of(2026, 1, 20))));
 
     assertThat(tester.getLastResponseAsString()).contains("initialValue: [],");
   }
@@ -143,12 +140,11 @@ class VueDatePickerBehaviorTest extends AbstractVueDatePickerTestCase {
 
   @Test
   void disablesTheDatepickerOfADisabledField() {
-    render(
-        id -> {
-          LocalDatePickerVueField field = new LocalDatePickerVueField(id, Model.of());
-          field.setEnabled(false);
-          return field;
-        });
+    render(id -> {
+      LocalDatePickerVueField field = new LocalDatePickerVueField(id, Model.of());
+      field.setEnabled(false);
+      return field;
+    });
 
     assertThat(tester.getLastResponseAsString()).contains("disabled: true");
   }
@@ -175,11 +171,10 @@ class VueDatePickerBehaviorTest extends AbstractVueDatePickerTestCase {
   /** A label may come from the user: it must not be able to close the script and inject another. */
   @Test
   void escapesUserDataInTheScript() {
-    render(
-        id ->
-            new LocalDatePickerVueField(id, Model.of())
-                .labelPlaceholder()
-                .setLabel(Model.of("\"</script><script>alert(1)</script>\\")));
+    render(id ->
+        new LocalDatePickerVueField(id, Model.of())
+            .labelPlaceholder()
+            .setLabel(Model.of("\"</script><script>alert(1)</script>\\")));
 
     assertThat(tester.getLastResponseAsString())
         .contains(

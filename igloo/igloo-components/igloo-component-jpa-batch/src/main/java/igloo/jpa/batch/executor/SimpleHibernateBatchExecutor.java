@@ -390,15 +390,14 @@ public class SimpleHibernateBatchExecutor
 
     @Override
     public int executePartition(final long offset, final long limit) {
-      return stepTransactionTemplate.execute(
-          _ -> {
-            final List<T> partition = query.list(offset, limit);
-            int partitionSize = partition.size();
-            if (partitionSize > 0) {
-              runnable.executePartition(partition);
-            }
-            return partitionSize;
-          });
+      return stepTransactionTemplate.execute(_ -> {
+        final List<T> partition = query.list(offset, limit);
+        int partitionSize = partition.size();
+        if (partitionSize > 0) {
+          runnable.executePartition(partition);
+        }
+        return partitionSize;
+      });
     }
 
     @Override

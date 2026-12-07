@@ -26,18 +26,15 @@ public class BasicApplicationFrontSecurityConfiguration {
         .csrf(AbstractHttpConfigurer::disable)
         .formLogin(AbstractHttpConfigurer::disable)
         .anonymous(a -> a.authorities(CoreAuthorityConstants.ROLE_ANONYMOUS))
-        .exceptionHandling(
-            e ->
-                e.accessDeniedPage("/console/access-denied/")
-                    .authenticationEntryPoint(
-                        new LoginUrlAuthenticationEntryPoint("/console/login/")))
-        .authorizeHttpRequests(
-            requests ->
-                requests
-                    .requestMatchers("/console/login/**", "/console/access-denied/**")
-                    .permitAll()
-                    .requestMatchers("/console/**")
-                    .hasAnyAuthority(CoreAuthorityConstants.ROLE_ADMIN))
+        .exceptionHandling(e ->
+            e.accessDeniedPage("/console/access-denied/")
+                .authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/console/login/")))
+        .authorizeHttpRequests(requests ->
+            requests
+                .requestMatchers("/console/login/**", "/console/access-denied/**")
+                .permitAll()
+                .requestMatchers("/console/**")
+                .hasAnyAuthority(CoreAuthorityConstants.ROLE_ADMIN))
         .build();
   }
 
@@ -50,21 +47,20 @@ public class BasicApplicationFrontSecurityConfiguration {
         .formLogin(AbstractHttpConfigurer::disable)
         .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.NEVER))
         .exceptionHandling(e -> e.authenticationEntryPoint(new Http403ForbiddenEntryPoint()))
-        .authorizeHttpRequests(
-            requests ->
-                requests
-                    .requestMatchers(
-                        regexMatcher(
-                            "^/wicket/resource/basicapp.front.common.template.resources.js.[^/]+.*"),
-                        regexMatcher(
-                            "^/wicket/resource/basicapp.front.common.template.resources.styles.[^/]+.*"),
-                        regexMatcher(
-                            "^/wicket/resource/basicapp.front.common.template.resources.images.[^/]+.*"))
-                    .hasAnyAuthority(CoreAuthorityConstants.ROLE_ANONYMOUS)
-                    .requestMatchers(regexMatcher("^/wicket/resource/basicapp.front.[^/]+.*"))
-                    .hasAnyAuthority(CoreAuthorityConstants.ROLE_AUTHENTICATED)
-                    .requestMatchers("/wicket/resource/**")
-                    .hasAnyAuthority(CoreAuthorityConstants.ROLE_ANONYMOUS))
+        .authorizeHttpRequests(requests ->
+            requests
+                .requestMatchers(
+                    regexMatcher(
+                        "^/wicket/resource/basicapp.front.common.template.resources.js.[^/]+.*"),
+                    regexMatcher(
+                        "^/wicket/resource/basicapp.front.common.template.resources.styles.[^/]+.*"),
+                    regexMatcher(
+                        "^/wicket/resource/basicapp.front.common.template.resources.images.[^/]+.*"))
+                .hasAnyAuthority(CoreAuthorityConstants.ROLE_ANONYMOUS)
+                .requestMatchers(regexMatcher("^/wicket/resource/basicapp.front.[^/]+.*"))
+                .hasAnyAuthority(CoreAuthorityConstants.ROLE_AUTHENTICATED)
+                .requestMatchers("/wicket/resource/**")
+                .hasAnyAuthority(CoreAuthorityConstants.ROLE_ANONYMOUS))
         .build();
   }
 
@@ -75,32 +71,29 @@ public class BasicApplicationFrontSecurityConfiguration {
         .csrf(AbstractHttpConfigurer::disable)
         .formLogin(AbstractHttpConfigurer::disable)
         .anonymous(a -> a.authorities(CoreAuthorityConstants.ROLE_ANONYMOUS))
-        .sessionManagement(
-            s ->
-                s.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
-                    .sessionFixation()
-                    .changeSessionId())
-        .exceptionHandling(
-            e ->
-                e.accessDeniedPage("/access-denied/")
-                    .authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login/")))
-        .authorizeHttpRequests(
-            requests ->
-                requests
-                    .requestMatchers(
-                        "/login/",
-                        "/login/failure/",
-                        "/access-denied/",
-                        "/security/password/recovery/request/creation/",
-                        "/security/password/recovery/request/reset/",
-                        "/security/password/creation/",
-                        "/security/password/reset/",
-                        "/maintenance/")
-                    .permitAll()
-                    .requestMatchers(publicResourceMatchers())
-                    .permitAll()
-                    .requestMatchers("/**")
-                    .hasAnyAuthority(CoreAuthorityConstants.ROLE_AUTHENTICATED))
+        .sessionManagement(s ->
+            s.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
+                .sessionFixation()
+                .changeSessionId())
+        .exceptionHandling(e ->
+            e.accessDeniedPage("/access-denied/")
+                .authenticationEntryPoint(new LoginUrlAuthenticationEntryPoint("/login/")))
+        .authorizeHttpRequests(requests ->
+            requests
+                .requestMatchers(
+                    "/login/",
+                    "/login/failure/",
+                    "/access-denied/",
+                    "/security/password/recovery/request/creation/",
+                    "/security/password/recovery/request/reset/",
+                    "/security/password/creation/",
+                    "/security/password/reset/",
+                    "/maintenance/")
+                .permitAll()
+                .requestMatchers(publicResourceMatchers())
+                .permitAll()
+                .requestMatchers("/**")
+                .hasAnyAuthority(CoreAuthorityConstants.ROLE_AUTHENTICATED))
         .build();
   }
 

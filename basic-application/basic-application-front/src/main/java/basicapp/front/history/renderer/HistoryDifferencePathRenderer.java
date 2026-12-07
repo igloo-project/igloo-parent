@@ -38,29 +38,25 @@ public final class HistoryDifferencePathRenderer
             JOINER.join(HISTORY_DIFFERENCE_ROOT, entityResourceKeyPart, pathResourceKeyPart),
             locale,
             keyDataModel)
-        .or(
-            () ->
-                getStringOptional(
-                    JOINER.join(BUSINESS_ROOT, entityResourceKeyPart, pathResourceKeyPart),
-                    locale,
-                    keyDataModel))
-        .or(
-            () ->
-                getStringOptional(
-                    JOINER.join(HISTORY_DIFFERENCE_ROOT, ".common", pathResourceKeyPart),
-                    locale,
-                    keyDataModel))
-        .or(
-            () ->
-                getStringOptional(
-                    JOINER.join(BUSINESS_ROOT, pathResourceKeyPart), locale, keyDataModel))
-        .orElseGet(
-            () -> {
-              LOGGER.error(
-                  "Unable to find a localization key for the HistoryDifference (entity : '{}', path : '{}')",
-                  entityResourceKeyPart,
-                  pathResourceKeyPart);
-              return pathResourceKeyPart;
-            });
+        .or(() ->
+            getStringOptional(
+                JOINER.join(BUSINESS_ROOT, entityResourceKeyPart, pathResourceKeyPart),
+                locale,
+                keyDataModel))
+        .or(() ->
+            getStringOptional(
+                JOINER.join(HISTORY_DIFFERENCE_ROOT, ".common", pathResourceKeyPart),
+                locale,
+                keyDataModel))
+        .or(() ->
+            getStringOptional(
+                JOINER.join(BUSINESS_ROOT, pathResourceKeyPart), locale, keyDataModel))
+        .orElseGet(() -> {
+          LOGGER.error(
+              "Unable to find a localization key for the HistoryDifference (entity : '{}', path : '{}')",
+              entityResourceKeyPart,
+              pathResourceKeyPart);
+          return pathResourceKeyPart;
+        });
   }
 }

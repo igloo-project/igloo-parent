@@ -30,15 +30,14 @@ public class ParameterDaoImpl extends GenericEntityDaoImpl<Long, Parameter>
   @Override
   public void setInTransaction(final String key, final String value)
       throws ServiceException, SecurityServiceException {
-    writeTransactionTemplate.executeWithoutResult(
-        _ -> {
-          try {
-            set(key, value);
-          } catch (RuntimeException | ServiceException | SecurityServiceException e) {
-            throw new IllegalStateException(
-                String.format("Error while updating property '%1s'.", key), e);
-          }
-        });
+    writeTransactionTemplate.executeWithoutResult(_ -> {
+      try {
+        set(key, value);
+      } catch (RuntimeException | ServiceException | SecurityServiceException e) {
+        throw new IllegalStateException(
+            String.format("Error while updating property '%1s'.", key), e);
+      }
+    });
   }
 
   @Override

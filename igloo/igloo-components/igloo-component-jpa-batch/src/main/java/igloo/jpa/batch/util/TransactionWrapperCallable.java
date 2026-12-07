@@ -19,18 +19,17 @@ public class TransactionWrapperCallable<T> implements Callable<T> {
 
   @Override
   public T call() throws Exception {
-    return transactionTemplate.execute(
-        _ -> {
-          try {
-            return callable.call();
-          } catch (RuntimeException e) {
-            throw e;
-          } catch (Exception e) {
-            if (e instanceof InterruptedException) {
-              Thread.currentThread().interrupt();
-            }
-            throw new UndeclaredThrowableException(e);
-          }
-        });
+    return transactionTemplate.execute(_ -> {
+      try {
+        return callable.call();
+      } catch (RuntimeException e) {
+        throw e;
+      } catch (Exception e) {
+        if (e instanceof InterruptedException) {
+          Thread.currentThread().interrupt();
+        }
+        throw new UndeclaredThrowableException(e);
+      }
+    });
   }
 }

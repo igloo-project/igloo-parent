@@ -81,24 +81,22 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
         CollectionCopyModel.serializable(Suppliers2.arrayList());
 
     IModel<List<Class<?>>> choicesChoicesModel =
-        LoadableDetachableModel.of(
-            () -> {
-              var valuesStream =
-                  entitiesClassModel.getObject().stream()
-                      .filter(c -> !selectionModel.getObject().contains(c));
+        LoadableDetachableModel.of(() -> {
+          var valuesStream =
+              entitiesClassModel.getObject().stream()
+                  .filter(c -> !selectionModel.getObject().contains(c));
 
-              String term = choicesSearchTermModel.getObject();
-              if (StringUtils.hasText(term)) {
-                valuesStream =
-                    valuesStream.filter(
-                        c ->
-                            c.getSimpleName()
-                                .toLowerCase()
-                                .contains(choicesSearchTermModel.getObject().toLowerCase()));
-              }
+          String term = choicesSearchTermModel.getObject();
+          if (StringUtils.hasText(term)) {
+            valuesStream =
+                valuesStream.filter(c ->
+                    c.getSimpleName()
+                        .toLowerCase()
+                        .contains(choicesSearchTermModel.getObject().toLowerCase()));
+          }
 
-              return valuesStream.toList();
-            });
+          return valuesStream.toList();
+        });
 
     WorkInProgressPopup loadingPopup =
         new WorkInProgressPopup("loadingPopup", new ResourceModel("common.action.loading"));

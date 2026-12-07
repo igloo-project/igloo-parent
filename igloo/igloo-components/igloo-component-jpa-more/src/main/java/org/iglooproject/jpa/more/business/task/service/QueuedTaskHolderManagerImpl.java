@@ -304,12 +304,11 @@ public class QueuedTaskHolderManagerImpl
                 LOGGER.warn("Reloaded tasks: {}", Joiner.on(",").join(taskIds));
 
                 // Initialize and submit the task to the queue
-                tasks.forEach(
-                    t -> {
-                      t.setStatus(TaskStatus.TO_RUN);
-                      t.resetExecutionInformation();
-                      queueOffer(queue, t.getId());
-                    });
+                tasks.forEach(t -> {
+                  t.setStatus(TaskStatus.TO_RUN);
+                  t.resetExecutionInformation();
+                  queueOffer(queue, t.getId());
+                });
               }
 
             } catch (RuntimeException | ServiceException | SecurityServiceException e) {

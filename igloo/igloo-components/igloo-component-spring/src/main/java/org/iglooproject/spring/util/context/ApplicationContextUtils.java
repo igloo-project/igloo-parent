@@ -44,7 +44,6 @@ public final class ApplicationContextUtils {
   public static ApplicationContext getContext() {
     return INSTANCE.applicationContext;
   }
-  ;
 
   public static ApplicationContextUtils getInstance() {
     return INSTANCE;

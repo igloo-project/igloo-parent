@@ -49,13 +49,12 @@ class TestNotificationBuilder extends AbstractTestNotification {
   @Test
   void testInvalidEmail() throws ServiceException {
     INotificationBuilderBaseState builder = createNotificationBuilder();
-    Assertions.assertThatThrownBy(
-            () ->
-                builder
-                    .toAddress("pas un mail valide")
-                    .subject("Test notification builder")
-                    .textBody("Test notification builder")
-                    .send())
+    Assertions.assertThatThrownBy(() ->
+            builder
+                .toAddress("pas un mail valide")
+                .subject("Test notification builder")
+                .textBody("Test notification builder")
+                .send())
         .isInstanceOf(InvalidNotificationTargetException.class);
   }
 

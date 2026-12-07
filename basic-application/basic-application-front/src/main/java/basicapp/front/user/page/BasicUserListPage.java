@@ -153,11 +153,10 @@ public class BasicUserListPage extends UserTemplate {
             .withClass("cell-w-350")
             .withClass(CELL_DISPLAY_2XL)
             .rows()
-            .withClass(
-                itemModel ->
-                    Condition.predicate(itemModel, UserPredicates.disabled())
-                        .then(TABLE_ROW_DISABLED)
-                        .otherwise(""))
+            .withClass(itemModel ->
+                Condition.predicate(itemModel, UserPredicates.disabled())
+                    .then(TABLE_ROW_DISABLED)
+                    .otherwise(""))
             .end()
             .bootstrapCard()
             .ajaxPagers()

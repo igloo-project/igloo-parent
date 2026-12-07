@@ -43,37 +43,33 @@ public class EntityManagerHelper {
 
   /** Perform a read-only operation. */
   public <T> T doWithReadOnlyTransaction(Function<EntityManager, T> consumer) {
-    return readOnlyTransactionTemplate.execute(
-        _ -> {
-          EntityManager entityManager = entityManagerUtils.getCurrentEntityManager();
-          return consumer.apply(entityManager);
-        });
+    return readOnlyTransactionTemplate.execute(_ -> {
+      EntityManager entityManager = entityManagerUtils.getCurrentEntityManager();
+      return consumer.apply(entityManager);
+    });
   }
 
   /** Perform a write operation. */
   public <T> T doWithReadWriteTransaction(Function<EntityManager, T> consumer) {
-    return readWriteTransactionTemplate.execute(
-        _ -> {
-          EntityManager entityManager = entityManagerUtils.getCurrentEntityManager();
-          return consumer.apply(entityManager);
-        });
+    return readWriteTransactionTemplate.execute(_ -> {
+      EntityManager entityManager = entityManagerUtils.getCurrentEntityManager();
+      return consumer.apply(entityManager);
+    });
   }
 
   /** Perform a read-only operation. */
   public <T> T doWithReadOnlyTransaction(IDbAction<T> action) {
-    return readOnlyTransactionTemplate.execute(
-        _ -> {
-          EntityManager entityManager = entityManagerUtils.getCurrentEntityManager();
-          return action.perform(entityManager, databaseOperations);
-        });
+    return readOnlyTransactionTemplate.execute(_ -> {
+      EntityManager entityManager = entityManagerUtils.getCurrentEntityManager();
+      return action.perform(entityManager, databaseOperations);
+    });
   }
 
   /** Perform a read-only operation. */
   public <T> T doWithReadWriteTransaction(IDbAction<T> action) {
-    return readWriteTransactionTemplate.execute(
-        _ -> {
-          EntityManager entityManager = entityManagerUtils.getCurrentEntityManager();
-          return action.perform(entityManager, databaseOperations);
-        });
+    return readWriteTransactionTemplate.execute(_ -> {
+      EntityManager entityManager = entityManagerUtils.getCurrentEntityManager();
+      return action.perform(entityManager, databaseOperations);
+    });
   }
 }

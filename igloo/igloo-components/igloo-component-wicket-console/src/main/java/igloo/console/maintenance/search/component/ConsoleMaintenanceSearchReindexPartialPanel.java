@@ -119,9 +119,8 @@ public class ConsoleMaintenanceSearchReindexPartialPanel extends Panel {
 
                   switch (type) {
                     case UPDATE ->
-                        entityIds.forEach(
-                            entityId ->
-                                hibernateSearchService.reindexEntity(entityClass, entityId));
+                        entityIds.forEach(entityId ->
+                            hibernateSearchService.reindexEntity(entityClass, entityId));
                     case DELETE ->
                         entityIds.forEach(
                             entityId -> hibernateSearchService.deleteEntity(entityClass, entityId));

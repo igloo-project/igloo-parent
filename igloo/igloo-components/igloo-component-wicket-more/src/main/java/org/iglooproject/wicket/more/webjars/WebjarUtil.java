@@ -18,11 +18,10 @@ public final class WebjarUtil {
 
   public static SerializableSupplier2<List<HeaderItem>> memoizeHeaderItemsforReferences(
       ResourceReference... references) {
-    return Suppliers2.memoize(
-        () ->
-            Lists.newArrayList(references).stream()
-                .map(WebjarUtil::forReference)
-                .collect(Collectors.toList()));
+    return Suppliers2.memoize(() ->
+        Lists.newArrayList(references).stream()
+            .map(WebjarUtil::forReference)
+            .collect(Collectors.toList()));
   }
 
   private static HeaderItem forReference(ResourceReference reference) {

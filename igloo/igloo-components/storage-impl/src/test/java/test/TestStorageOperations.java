@@ -52,10 +52,8 @@ class TestStorageOperations {
    */
   @Test
   void testRemovePhysicalFilesMissingFile(@TempDir Path tempDir) {
-    assertThatCode(
-            () ->
-                storage.removePhysicalFile(
-                    null, 0l, tempDir.resolve("not existing file"))) // NOSONAR
+    assertThatCode(() ->
+            storage.removePhysicalFile(null, 0l, tempDir.resolve("not existing file"))) // NOSONAR
         .doesNotThrowAnyException();
     logs.assertContains(e -> Level.WARN.equals(e.getLevel()), "cannot be removed - already absent");
   }

@@ -99,34 +99,33 @@ public final class DefaultHistoryDifferenceFactory<T> extends AbstractHistoryDif
       final FieldPath parentRelativePath,
       Predicate2<? super DiffNode> dynamicNodeFilter) {
     final List<HD> result = Lists.newLinkedList();
-    parentNode.visitChildren(
-        (currentNode, visit) -> {
-          visit.dontGoDeeper();
-          if (branchFilter.test(currentNode)) {
-            FieldPathComponent component =
-                DiffUtils.toFieldPathComponent(currentNode.getPath().getLastElementSelector());
-            FieldPath currentNodeRelativePath = parentRelativePath.append(component);
-            if ((dynamicNodeFilter == null || dynamicNodeFilter.test(currentNode))
-                && nodeFilter.test(currentNode)) {
-              result.add(
-                  create(
-                      historyDifferenceSupplier,
-                      rootDifference,
-                      parentNode,
-                      currentNode,
-                      currentNodeRelativePath,
-                      dynamicNodeFilter));
-            } else {
-              result.addAll(
-                  createChildren(
-                      historyDifferenceSupplier,
-                      rootDifference,
-                      currentNode,
-                      currentNodeRelativePath,
-                      dynamicNodeFilter));
-            }
-          }
-        });
+    parentNode.visitChildren((currentNode, visit) -> {
+      visit.dontGoDeeper();
+      if (branchFilter.test(currentNode)) {
+        FieldPathComponent component =
+            DiffUtils.toFieldPathComponent(currentNode.getPath().getLastElementSelector());
+        FieldPath currentNodeRelativePath = parentRelativePath.append(component);
+        if ((dynamicNodeFilter == null || dynamicNodeFilter.test(currentNode))
+            && nodeFilter.test(currentNode)) {
+          result.add(
+              create(
+                  historyDifferenceSupplier,
+                  rootDifference,
+                  parentNode,
+                  currentNode,
+                  currentNodeRelativePath,
+                  dynamicNodeFilter));
+        } else {
+          result.addAll(
+              createChildren(
+                  historyDifferenceSupplier,
+                  rootDifference,
+                  currentNode,
+                  currentNodeRelativePath,
+                  dynamicNodeFilter));
+        }
+      }
+    });
     return result;
   }
 }

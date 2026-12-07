@@ -172,23 +172,21 @@ public abstract class AbstractGenericEntityDifferenceServiceImpl<T extends Gener
     builder =
         builder
             .differs()
-            .register(
-                (differDispatcher, nodeQueryService) -> {
-                  ExtendedCollectionDiffer differ =
-                      new ExtendedCollectionDiffer(
-                          differDispatcher, nodeQueryService, nodeQueryService);
-                  return initializeCollectionDiffer(differ);
-                });
+            .register((differDispatcher, nodeQueryService) -> {
+              ExtendedCollectionDiffer differ =
+                  new ExtendedCollectionDiffer(
+                      differDispatcher, nodeQueryService, nodeQueryService);
+              return initializeCollectionDiffer(differ);
+            });
 
     builder =
         builder
             .differs()
-            .register(
-                (differDispatcher, nodeQueryService) -> {
-                  MultimapDiffer differ =
-                      new MultimapDiffer(differDispatcher, nodeQueryService, nodeQueryService);
-                  return initializeMultimapDiffer(differ);
-                });
+            .register((differDispatcher, nodeQueryService) -> {
+              MultimapDiffer differ =
+                  new MultimapDiffer(differDispatcher, nodeQueryService, nodeQueryService);
+              return initializeMultimapDiffer(differ);
+            });
 
     initJavaTimeEqualsComparaison(builder);
 

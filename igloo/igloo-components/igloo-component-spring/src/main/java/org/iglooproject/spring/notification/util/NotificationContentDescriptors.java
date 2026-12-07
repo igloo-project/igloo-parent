@@ -38,11 +38,10 @@ public final class NotificationContentDescriptors {
     @Override
     public INotificationContentBody renderBody() throws NotificationContentRenderingException {
       return NotificationContentBody.start()
-          .with(
-              o -> {
-                o.setPlainText(bodyPlainText);
-                o.setHtmlText(bodyHtmlText);
-              })
+          .with(o -> {
+            o.setPlainText(bodyPlainText);
+            o.setHtmlText(bodyHtmlText);
+          })
           .build();
     }
 

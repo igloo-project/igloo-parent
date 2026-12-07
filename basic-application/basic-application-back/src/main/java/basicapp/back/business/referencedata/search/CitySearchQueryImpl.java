@@ -17,11 +17,10 @@ public class CitySearchQueryImpl
   protected BiConsumer<SearchPredicateFactory, SimpleBooleanPredicateClausesCollector<?, ?>>
       predicateContributor(CitySearchQueryData data) {
     return super.predicateContributor(data)
-        .andThen(
-            (f, root) -> {
-              if (data.getPostalCode() != null) {
-                root.add(f.match().field(City.POSTAL_CODE).matching(data.getPostalCode()));
-              }
-            });
+        .andThen((f, root) -> {
+          if (data.getPostalCode() != null) {
+            root.add(f.match().field(City.POSTAL_CODE).matching(data.getPostalCode()));
+          }
+        });
   }
 }

@@ -281,12 +281,11 @@ class DatePickerConversionTest extends AbstractVueDatePickerTestCase {
   void formatFunction_getFormatNotOverridden() {
     LocalDatePickerVueField field =
         (LocalDatePickerVueField)
-            render(
-                id ->
-                    new LocalDatePickerVueField(
-                        id,
-                        Model.of(),
-                        builder -> builder.format(JsHelpers.ofLiteral("date => String(date)"))));
+            render(id ->
+                new LocalDatePickerVueField(
+                    id,
+                    Model.of(),
+                    builder -> builder.format(JsHelpers.ofLiteral("date => String(date)"))));
 
     IllegalStateException exception =
         catchThrowableOfType(

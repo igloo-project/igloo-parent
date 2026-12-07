@@ -42,12 +42,11 @@ public class ClipboardBehavior extends Behavior {
   public void onComponentTag(Component component, ComponentTag tag) {
     tag.append(DATA_CLIPBOARD, "", " ");
 
-    dataAttributesValues.forEach(
-        (k, v) -> {
-          if (StringUtils.hasText(v.getObject())) {
-            tag.append(k, v.getObject(), " ");
-          }
-        });
+    dataAttributesValues.forEach((k, v) -> {
+      if (StringUtils.hasText(v.getObject())) {
+        tag.append(k, v.getObject(), " ");
+      }
+    });
 
     super.onComponentTag(component, tag);
   }

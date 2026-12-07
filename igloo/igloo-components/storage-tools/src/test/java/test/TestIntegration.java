@@ -52,36 +52,30 @@ class TestIntegration {
     Path sourceFolder = tempDir.resolve("source");
     sourceFolder.toFile().mkdir();
 
-    entityManagerHelper.doWithReadWriteTransaction(
-        _ -> {
-          return storageService.createStorageUnit(
-              StorageUnitType.SOURCE, StorageUnitCheckType.NONE, sourceFolder.toString());
-        });
+    entityManagerHelper.doWithReadWriteTransaction(_ -> {
+      return storageService.createStorageUnit(
+          StorageUnitType.SOURCE, StorageUnitCheckType.NONE, sourceFolder.toString());
+    });
     Fichier fichier1 =
-        entityManagerHelper.doWithReadWriteTransaction(
-            _ ->
-                storageService.addFichier(
-                    "test", FichierType.TYPE1, new ByteArrayInputStream("fichier1".getBytes())));
+        entityManagerHelper.doWithReadWriteTransaction(_ ->
+            storageService.addFichier(
+                "test", FichierType.TYPE1, new ByteArrayInputStream("fichier1".getBytes())));
     Fichier fichier2Missing =
-        entityManagerHelper.doWithReadWriteTransaction(
-            _ ->
-                storageService.addFichier(
-                    "test", FichierType.TYPE1, new ByteArrayInputStream("fichier2".getBytes())));
+        entityManagerHelper.doWithReadWriteTransaction(_ ->
+            storageService.addFichier(
+                "test", FichierType.TYPE1, new ByteArrayInputStream("fichier2".getBytes())));
     Fichier fichier3AlreadyMoved =
-        entityManagerHelper.doWithReadWriteTransaction(
-            _ ->
-                storageService.addFichier(
-                    "test", FichierType.TYPE1, new ByteArrayInputStream("fichier3".getBytes())));
+        entityManagerHelper.doWithReadWriteTransaction(_ ->
+            storageService.addFichier(
+                "test", FichierType.TYPE1, new ByteArrayInputStream("fichier3".getBytes())));
     Fichier fichier4 =
-        entityManagerHelper.doWithReadWriteTransaction(
-            _ ->
-                storageService.addFichier(
-                    "test", FichierType.TYPE1, new ByteArrayInputStream("fichier4".getBytes())));
+        entityManagerHelper.doWithReadWriteTransaction(_ ->
+            storageService.addFichier(
+                "test", FichierType.TYPE1, new ByteArrayInputStream("fichier4".getBytes())));
     Fichier fichierIgnored =
-        entityManagerHelper.doWithReadWriteTransaction(
-            _ ->
-                storageService.addFichier(
-                    "test", FichierType.TYPE1, new ByteArrayInputStream("fichier4".getBytes())));
+        entityManagerHelper.doWithReadWriteTransaction(_ ->
+            storageService.addFichier(
+                "test", FichierType.TYPE1, new ByteArrayInputStream("fichier4".getBytes())));
 
     File fichier1Original = storageService.getFile(fichier1);
     File fichier2Original = storageService.getFile(fichier2Missing);

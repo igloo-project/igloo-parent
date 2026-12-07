@@ -85,54 +85,47 @@ public class BasicApplicationBackSecurityConfiguration {
     int passwordLengthMax = propertyService.get(SECURITY_PASSWORD_LENGTH_MAX);
 
     return new SecurityManagementServiceImpl(
-        SecurityOptions.create(
-            securityOptions ->
-                securityOptions
-                    .passwordUserRecovery()
-                    .passwordUserUpdate()
-                    .passwordRules(
-                        rules ->
+        SecurityOptions.create(securityOptions ->
+            securityOptions
+                .passwordUserRecovery()
+                .passwordUserUpdate()
+                .passwordRules(rules ->
+                    rules
+                        .minMaxLength(passwordLengthMin, passwordLengthMax)
+                        .forbiddenUsername()
+                        .forbiddenPasswords(
+                            propertyService.get(SECURITY_PASSWORD_USER_FORBIDDEN_PASSWORDS)))),
+        ImmutableMap.<UserType, SecurityOptions>builder()
+            .put(
+                UserType.TECHNICAL,
+                SecurityOptions.create(securityOptions ->
+                    securityOptions
+                        .passwordAdminRecovery()
+                        .passwordAdminUpdate()
+                        .passwordUserRecovery()
+                        .passwordUserUpdate()
+                        .passwordRules(rules ->
                             rules
                                 .minMaxLength(passwordLengthMin, passwordLengthMax)
                                 .forbiddenUsername()
                                 .forbiddenPasswords(
                                     propertyService.get(
-                                        SECURITY_PASSWORD_USER_FORBIDDEN_PASSWORDS)))),
-        ImmutableMap.<UserType, SecurityOptions>builder()
-            .put(
-                UserType.TECHNICAL,
-                SecurityOptions.create(
-                    securityOptions ->
-                        securityOptions
-                            .passwordAdminRecovery()
-                            .passwordAdminUpdate()
-                            .passwordUserRecovery()
-                            .passwordUserUpdate()
-                            .passwordRules(
-                                rules ->
-                                    rules
-                                        .minMaxLength(passwordLengthMin, passwordLengthMax)
-                                        .forbiddenUsername()
-                                        .forbiddenPasswords(
-                                            propertyService.get(
-                                                SECURITY_PASSWORD_USER_FORBIDDEN_PASSWORDS)))))
+                                        SECURITY_PASSWORD_USER_FORBIDDEN_PASSWORDS)))))
             .put(
                 UserType.BASIC,
-                SecurityOptions.create(
-                    securityOptions ->
-                        securityOptions
-                            .passwordExpiration()
-                            .passwordHistory()
-                            .passwordUserRecovery()
-                            .passwordUserUpdate()
-                            .passwordRules(
-                                rules ->
-                                    rules
-                                        .minMaxLength(passwordLengthMin, passwordLengthMax)
-                                        .forbiddenUsername()
-                                        .forbiddenPasswords(
-                                            propertyService.get(
-                                                SECURITY_PASSWORD_USER_FORBIDDEN_PASSWORDS)))))
+                SecurityOptions.create(securityOptions ->
+                    securityOptions
+                        .passwordExpiration()
+                        .passwordHistory()
+                        .passwordUserRecovery()
+                        .passwordUserUpdate()
+                        .passwordRules(rules ->
+                            rules
+                                .minMaxLength(passwordLengthMin, passwordLengthMax)
+                                .forbiddenUsername()
+                                .forbiddenPasswords(
+                                    propertyService.get(
+                                        SECURITY_PASSWORD_USER_FORBIDDEN_PASSWORDS)))))
             .build());
   }
 }

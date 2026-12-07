@@ -133,70 +133,62 @@ class TestScssService {
   /** Forbidden protocol */
   @Test
   void forbiddenProtocol() throws Exception {
-    assertThatCode(
-            () ->
-                scssService.getCompiledStylesheet(
-                    TestScssServiceResourceScope.class, "forbidden-protocol.scss"))
+    assertThatCode(() ->
+            scssService.getCompiledStylesheet(
+                TestScssServiceResourceScope.class, "forbidden-protocol.scss"))
         .isInstanceOf(RuntimeException.class);
   }
 
   /** Forbidden absolute */
   @Test
   void forbiddenAbsolute() throws Exception {
-    assertThatCode(
-            () ->
-                scssService.getCompiledStylesheet(
-                    TestScssServiceResourceScope.class, "forbidden-absolute.scss"))
+    assertThatCode(() ->
+            scssService.getCompiledStylesheet(
+                TestScssServiceResourceScope.class, "forbidden-absolute.scss"))
         .isInstanceOf(RuntimeException.class);
   }
 
   /** Forbidden relative */
   @Test
   void forbiddenRelative() throws Exception {
-    assertThatCode(
-            () ->
-                scssService.getCompiledStylesheet(
-                    TestScssServiceResourceScope.class, "forbidden-relative.scss"))
+    assertThatCode(() ->
+            scssService.getCompiledStylesheet(
+                TestScssServiceResourceScope.class, "forbidden-relative.scss"))
         .isInstanceOf(RuntimeException.class);
   }
 
   /** Forbidden relative (do not start by ../, but contains ../) */
   @Test
   void forbiddenRelative2() throws Exception {
-    assertThatCode(
-            () ->
-                scssService.getCompiledStylesheet(
-                    TestScssServiceResourceScope.class, "forbidden-relative-2.scss"))
+    assertThatCode(() ->
+            scssService.getCompiledStylesheet(
+                TestScssServiceResourceScope.class, "forbidden-relative-2.scss"))
         .isInstanceOf(RuntimeException.class);
   }
 
   /** Not found */
   @Test
   void notFound() throws Exception {
-    assertThatCode(
-            () ->
-                scssService.getCompiledStylesheet(
-                    TestScssServiceResourceScope.class, "not-found.scss"))
+    assertThatCode(() ->
+            scssService.getCompiledStylesheet(TestScssServiceResourceScope.class, "not-found.scss"))
         .isInstanceOf(RuntimeException.class);
   }
 
   /** unknown-scope */
   @Test
   void unknownScope() throws Exception {
-    assertThatCode(
-            () ->
-                scssService.getCompiledStylesheet(
-                    TestScssServiceResourceScope.class, "unknown-scope.scss"))
+    assertThatCode(() ->
+            scssService.getCompiledStylesheet(
+                TestScssServiceResourceScope.class, "unknown-scope.scss"))
         .isInstanceOf(RuntimeException.class);
   }
 
   /** forbidden extension */
   @Test
   void forbiddenExtension() throws Exception {
-    assertThatCode(
-            () ->
-                scssService.getCompiledStylesheet(
-                    TestScssServiceResourceScope.class, "forbidden-extension.scss"))
+    assertThatCode(() ->
+            scssService.getCompiledStylesheet(
+                TestScssServiceResourceScope.class, "forbidden-extension.scss"))
         .isInstanceOf(RuntimeException.class);
   }
 
@@ -272,19 +264,17 @@ class TestScssService {
 
   @Test
   void testBootstrap4() {
-    assertThatCode(
-            () ->
-                scssService.getCompiledStylesheet(
-                    TestScssServiceResourceScope.class, "bootstrap4.scss"))
+    assertThatCode(() ->
+            scssService.getCompiledStylesheet(
+                TestScssServiceResourceScope.class, "bootstrap4.scss"))
         .doesNotThrowAnyException();
   }
 
   @Test
   void testBootstrap5() {
-    assertThatCode(
-            () ->
-                scssService.getCompiledStylesheet(
-                    TestScssServiceResourceScope.class, "bootstrap5.scss"))
+    assertThatCode(() ->
+            scssService.getCompiledStylesheet(
+                TestScssServiceResourceScope.class, "bootstrap5.scss"))
         .doesNotThrowAnyException();
   }
 
@@ -301,10 +291,9 @@ class TestScssService {
   @Test
   void testMixedWebjarsScope() {
     scssService.registerImportScope("test", TestScssServiceOtherResourceScope.class);
-    assertThatCode(
-            () ->
-                scssService.getCompiledStylesheet(
-                    TestScssServiceResourceScope.class, "mixed-webjars-scope.scss"))
+    assertThatCode(() ->
+            scssService.getCompiledStylesheet(
+                TestScssServiceResourceScope.class, "mixed-webjars-scope.scss"))
         .doesNotThrowAnyException();
   }
 }
