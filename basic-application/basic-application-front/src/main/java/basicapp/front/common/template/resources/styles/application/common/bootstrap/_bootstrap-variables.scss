@@ -1633,6 +1633,7 @@ $modal-sm:                          500px !default;
 $modal-md:                          700px !default;
 $modal-lg:                          900px !default;
 $modal-xl:                          1140px !default;
+$modal-xxl:                         $modal-xl !default;
 
 $modal-fade-transform:              translate(0, -50px) !default;
 $modal-show-transform:              none !default;

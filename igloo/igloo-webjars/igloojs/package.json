@@ -13,7 +13,7 @@
   "dependencies": {
   },
   "peerDependencies": {
-    "bootstrap": "5.3.8"
+    "bootstrap": "5.3.9"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve" : "16.0.3",
