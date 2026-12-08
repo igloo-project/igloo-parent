@@ -18,6 +18,7 @@ import igloo.jqueryui.JQueryUiCssResourceReference;
 import igloo.select2.Select2JavaScriptResourceReference;
 import igloo.select2.Select2MoreJavaScriptResourceReference;
 import igloo.wicket.application.ICoreApplication;
+import igloo.wicket.request.cycle.MdcRequestCycleListener;
 import igloo.wicket.request.mapper.NoVersionMountedMapper;
 import igloo.wicket.request.mapper.PageParameterAwareMountedMapper;
 import igloo.wicket.request.mapper.StaticResourceMapper;
@@ -115,6 +116,9 @@ public abstract class CoreWicketApplication extends WebApplication
 
     // injection Spring
     getComponentInstantiationListeners().add(new SpringComponentInjector(this, applicationContext));
+
+    // normalized url of the page in the MDC, to filter logs by page
+    getRequestCycleListeners().add(new MdcRequestCycleListener());
 
     // nettoyage des tags Wicket
     getMarkupSettings().setStripWicketTags(true);
