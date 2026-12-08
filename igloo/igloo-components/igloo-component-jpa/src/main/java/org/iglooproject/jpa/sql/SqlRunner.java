@@ -120,7 +120,7 @@ public class SqlRunner {
     }
     if (!exceptionHandler.getExceptions().isEmpty()) {
       var e = new RuntimeException("SQL extraction thows one or more exceptions.");
-      exceptionHandler.getExceptions().stream().forEach(e::addSuppressed);
+      exceptionHandler.getExceptions().forEach(e::addSuppressed);
       throw e; // NOSONAR
     }
   }

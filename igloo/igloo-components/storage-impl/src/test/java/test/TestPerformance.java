@@ -19,7 +19,6 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.text.CharacterPredicates;
 import org.apache.commons.text.RandomStringGenerator;
@@ -165,7 +164,7 @@ class TestPerformance extends AbstractTest {
               }
               removedFilesSize.addAndGet(-f.getSize());
             })
-            .collect(Collectors.toList());
+            .toList();
     List<Path> removedEntities =
         removed.stream()
             .skip(50)
@@ -183,7 +182,7 @@ class TestPerformance extends AbstractTest {
                       return f;
                     }))
             .map(f -> Path.of(unit.getPath()).resolve(f.getRelativePath()))
-            .collect(Collectors.toList());
+            .toList();
     List<Fichier> contentAltered =
         removed.stream()
             .skip(100)
@@ -199,7 +198,7 @@ class TestPerformance extends AbstractTest {
               }
               alteredSize.addAndGet(-f.getSize() + newContent.length);
             })
-            .collect(Collectors.toList());
+            .toList();
 
     checkConsistency(
         entityManagerFactory,

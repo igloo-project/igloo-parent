@@ -5,9 +5,10 @@ import igloo.bootstrap.js.statement.IJsStatement;
 import jakarta.annotation.Nullable;
 import java.io.Serializable;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 import org.apache.commons.lang3.tuple.Pair;
 import org.immutables.value.Value;
 
@@ -121,7 +122,7 @@ public interface IJsPopover extends IJsObject, Serializable {
   @Value.Derived
   default Map<String, IJsStatement> values() {
     Map<String, IJsStatement> result = new LinkedHashMap<>();
-    List.<Map.Entry<String, Supplier<IJsStatement>>>of(
+    Stream.<Entry<String, Supplier<IJsStatement>>>of(
             Map.entry("allowList", this::allowList),
             Map.entry("animation", this::animation),
             Map.entry("boundary", this::boundary),
@@ -140,8 +141,7 @@ public interface IJsPopover extends IJsObject, Serializable {
             Map.entry("template", this::template),
             Map.entry("title", this::title),
             Map.entry("trigger", this::trigger))
-        .stream()
-        .<Pair<String, IJsStatement>>map(e -> Pair.of(e.getKey(), e.getValue().get()))
+        .map(e -> Pair.of(e.getKey(), e.getValue().get()))
         .filter(e -> e.getRight() != null)
         .forEachOrdered(e -> result.put(e.getLeft(), e.getRight()));
     return result;

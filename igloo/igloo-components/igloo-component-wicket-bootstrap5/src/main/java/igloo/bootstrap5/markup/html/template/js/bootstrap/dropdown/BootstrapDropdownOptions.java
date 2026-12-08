@@ -1,8 +1,8 @@
 package igloo.bootstrap5.markup.html.template.js.bootstrap.dropdown;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.wicketstuff.wiquery.core.javascript.JsScope;
 import org.wicketstuff.wiquery.core.javascript.JsStatement;
 import org.wicketstuff.wiquery.core.options.ArrayItemOptions;
@@ -50,7 +50,7 @@ public class BootstrapDropdownOptions extends Options implements IBootstrapDropd
   public BootstrapDropdownOptions offset(int skidding, int distance) {
     put(
         "offset",
-        List.of(skidding, distance).stream()
+        Stream.of(skidding, distance)
             .map(IntegerOption::new)
             .collect(Collectors.toCollection(ArrayItemOptions<IntegerOption>::new)));
     return this;

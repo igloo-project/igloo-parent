@@ -4,9 +4,7 @@ import com.google.common.base.Stopwatch;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
-import java.util.stream.Stream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -44,8 +42,7 @@ ORDER BY table_schema, table_name
     List<String> tables = new ArrayList<>();
     List<String> allTables = queryTables(jdbcTemplate);
     if (LOGGER.isDebugEnabled()) {
-      LOGGER.debug(
-          "Database - All tables: {}", allTables.stream().collect(Collectors.joining(", ")));
+      LOGGER.debug("Database - All tables: {}", String.join(", ", allTables));
     }
     tables.addAll(
         allTables.stream()
@@ -73,9 +70,7 @@ ORDER BY table_schema, table_name
             .toArray(String[]::new);
     LOGGER.info("Database - Truncate prepared: {} ms.", sw.elapsed(TimeUnit.MILLISECONDS));
     if (LOGGER.isDebugEnabled()) {
-      LOGGER.debug(
-          "Database - Truncate query:\n{}",
-          Stream.of(truncateQuery).collect(Collectors.joining("\n")));
+      LOGGER.debug("Database - Truncate query:\n{}", String.join("\n", truncateQuery));
     }
     // perform truncates
     if (truncateQuery.length > 0) {

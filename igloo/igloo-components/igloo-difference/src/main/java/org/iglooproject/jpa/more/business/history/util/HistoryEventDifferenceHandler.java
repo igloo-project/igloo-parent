@@ -31,7 +31,7 @@ public class HistoryEventDifferenceHandler<T, HL extends AbstractHistoryLog<?, ?
       BindingRoot<T, HistoryEventSummary> bindingToEventToRefresh, FieldPath... pathsToCheck) {
     this(
         bindingToEventToRefresh,
-        Arrays.asList(pathsToCheck).stream().map(DiffUtils.toNodePathFunction())::iterator);
+        Arrays.stream(pathsToCheck).map(DiffUtils.toNodePathFunction())::iterator);
   }
 
   public HistoryEventDifferenceHandler(

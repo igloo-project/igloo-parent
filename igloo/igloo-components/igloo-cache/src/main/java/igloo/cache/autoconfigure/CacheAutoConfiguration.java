@@ -4,7 +4,6 @@ import igloo.cache.monitor.CacheManagerWrapper;
 import igloo.cache.spring.CacheManagerRegistry;
 import igloo.cache.spring.ICacheManagerRegistry;
 import java.util.Map;
-import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,9 +49,7 @@ public class CacheAutoConfiguration implements CachingConfigurer {
   @Bean
   public ICacheManagerRegistry cacheManagerRegistry(Map<String, CacheManager> cms) {
     if (LOGGER.isInfoEnabled()) {
-      LOGGER.info(
-          "Registering cache managers: {}",
-          cms.keySet().stream().collect(Collectors.joining(", ")));
+      LOGGER.info("Registering cache managers: {}", String.join(", ", cms.keySet()));
     }
     return new CacheManagerRegistry(cms);
   }

@@ -321,9 +321,7 @@ public class StorageService
     // perform two-way comparison
     Set<Path> missingEntities = Sets.difference(files, result.keySet());
     List<Fichier> missingFiles =
-        Sets.difference(result.keySet(), files).stream()
-            .map(result::get)
-            .collect(Collectors.toUnmodifiableList());
+        Sets.difference(result.keySet(), files).stream().map(result::get).toList();
     missingFichierCount = missingEntities.size();
     missingFileCount = missingFiles.size();
 

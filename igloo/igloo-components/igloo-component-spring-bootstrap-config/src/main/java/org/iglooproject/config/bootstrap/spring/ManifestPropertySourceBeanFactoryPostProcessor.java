@@ -16,7 +16,6 @@ import java.util.function.Function;
 import java.util.jar.Attributes;
 import java.util.jar.Manifest;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 import org.iglooproject.config.bootstrap.spring.annotations.ManifestPropertySource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -63,7 +62,7 @@ public class ManifestPropertySourceBeanFactoryPostProcessor
                 ManifestPropertySourceBeanFactoryPostProcessor::isManifestPropertySourceBeanType)
             // map to @ManifestPropertySource
             .map(ManifestPropertySourceBeanFactoryPostProcessor::toManifestPropertySource)
-            .collect(Collectors.toList());
+            .toList();
 
     for (Entry<Class<?>, ManifestPropertySource> manifestPropertySource : propertySources) {
       String prefix = manifestPropertySource.getValue().prefix();
@@ -72,7 +71,7 @@ public class ManifestPropertySourceBeanFactoryPostProcessor
       String className = null;
       if (clazz == null || clazz == void.class) {
         className = manifestPropertySource.getValue().className();
-        if (className != null && className.length() > 0) {
+        if (className != null && !className.isEmpty()) {
           try {
             clazz = getClass().getClassLoader().loadClass(className);
           } catch (ClassNotFoundException e) {
@@ -153,9 +152,7 @@ public class ManifestPropertySourceBeanFactoryPostProcessor
     } else if (clazzUrl.getProtocol().equals("file")) {
       // 0 dot -> packageLevel = 0, 1 dot -> packageLevel = 1, 2 dot -> packageLevel = 2, ...
       int packageLevel =
-          Pattern.compile(Pattern.quote("."))
-                  .splitAsStream(clazz.getName())
-                  .collect(Collectors.counting())
+          ((Long) Pattern.compile(Pattern.quote(".")).splitAsStream(clazz.getName()).count())
                   .intValue()
               - 1;
 

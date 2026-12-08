@@ -194,7 +194,7 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
             choicesSearchTermModel.setObject(null);
 
             choicesModel.clear();
-            entitiesClassModel.getObject().stream().forEach(choicesModel::add);
+            entitiesClassModel.getObject().forEach(choicesModel::add);
             selectionModel.clear();
 
             onSelectionSubmit(target, choicesModel, choicesChoicesModel, selectionModel);
@@ -313,7 +313,7 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
       ICollectionModel<Class<?>, List<Class<?>>> choicesModel,
       IModel<List<Class<?>>> choicesChoicesModel,
       ICollectionModel<Class<?>, List<Class<?>>> selectionModel) {
-    choicesModel.getObject().stream().forEach(selectionModel::add);
+    choicesModel.getObject().forEach(selectionModel::add);
     choicesModel.clear();
     onSelectionAction(target, choicesModel, choicesChoicesModel);
   }

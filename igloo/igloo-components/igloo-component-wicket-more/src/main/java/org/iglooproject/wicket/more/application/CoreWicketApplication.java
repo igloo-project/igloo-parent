@@ -80,7 +80,7 @@ public abstract class CoreWicketApplication extends WebApplication
   private BootstrapSettings bootstrapSettings;
 
   /** Déclaré au démarrage de l'application ; ne doit pas être modifié par la suite */
-  private Locale numberFormatLocale = Locale.FRENCH;
+  private final Locale numberFormatLocale = Locale.FRENCH;
 
   private static final Duration DEFAULT_TIMEOUT = Duration.ofMinutes(10);
 
@@ -245,7 +245,7 @@ public abstract class CoreWicketApplication extends WebApplication
             "select2-bundle.js",
             Select2JavaScriptResourceReference.get(),
             Select2MoreJavaScriptResourceReference.get());
-    modules.stream().forEach(module -> module.updateResourceBundles(getResourceBundles()));
+    modules.forEach(module -> module.updateResourceBundles(getResourceBundles()));
   }
 
   protected void mountCommonResources() {
@@ -261,11 +261,11 @@ public abstract class CoreWicketApplication extends WebApplication
 
   protected void registerImportScopes() {
     scssService.registerImportScope("core-fa", CoreFontAwesomeCssScope.class);
-    modules.stream().forEach(module -> module.registerImportScopes(scssService));
+    modules.forEach(module -> module.registerImportScopes(scssService));
   }
 
   protected void updateResourceSettings() {
-    modules.stream().forEach(module -> module.updateResourceSettings(getResourceSettings()));
+    modules.forEach(module -> module.updateResourceSettings(getResourceSettings()));
   }
 
   protected abstract void mountApplicationPages();

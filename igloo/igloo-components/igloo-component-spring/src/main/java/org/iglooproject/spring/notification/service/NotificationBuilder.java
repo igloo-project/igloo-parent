@@ -301,8 +301,7 @@ public class NotificationBuilder
 
   @Override
   public INotificationBuilderBuildState exceptAddress(Collection<String> except) {
-    recipientsToIgnore.addAll(
-        except.stream().map(ADDRESS_TO_TARGET_FUNCTION).collect(Collectors.toList()));
+    recipientsToIgnore.addAll(except.stream().map(ADDRESS_TO_TARGET_FUNCTION).toList());
     return this;
   }
 
@@ -321,9 +320,7 @@ public class NotificationBuilder
   public INotificationBuilderBuildState except(
       Collection<? extends INotificationRecipient> except) {
     recipientsToIgnore.addAll(
-        except.stream()
-            .map(I_NOTIFICATION_RECIPIENT_TO_TARGET_FUNCTION)
-            .collect(Collectors.toList()));
+        except.stream().map(I_NOTIFICATION_RECIPIENT_TO_TARGET_FUNCTION).toList());
     return this;
   }
 

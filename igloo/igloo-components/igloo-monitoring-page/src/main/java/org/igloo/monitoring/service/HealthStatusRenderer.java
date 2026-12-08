@@ -24,7 +24,7 @@ public class HealthStatusRenderer {
     }
     if (lookup.getPerfDatas() != null && !lookup.getPerfDatas().isEmpty()) {
       sb.append("| ");
-      lookup.getPerfDatas().stream().forEach(pd -> sb.append(getPerfDataString(pd)));
+      lookup.getPerfDatas().forEach(pd -> sb.append(getPerfDataString(pd)));
     }
     return sb.toString();
   }

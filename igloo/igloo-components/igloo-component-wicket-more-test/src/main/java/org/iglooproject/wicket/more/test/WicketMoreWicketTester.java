@@ -94,11 +94,11 @@ public class WicketMoreWicketTester extends CoreWicketTester {
     assertVisible(modalPath + ":container:dialog:header", CoreLabel.class);
     assertEscapeLabel(modalPath + ":container:dialog:header", modalTitle);
     // Body elements should be invisible
-    bodyFirstChildElementsId.stream()
-        .forEach(id -> assertInvisible(modalPath + ":container:dialog:body:" + id));
+    bodyFirstChildElementsId.forEach(
+        id -> assertInvisible(modalPath + ":container:dialog:body:" + id));
     // Footer elements should be invisible
-    footerFirstChildElementsId.stream()
-        .forEach(id -> assertInvisible(modalPath + ":container:dialog:footer:" + id));
+    footerFirstChildElementsId.forEach(
+        id -> assertInvisible(modalPath + ":container:dialog:footer:" + id));
   }
 
   /** Assert that a Component has a tooltip that displays expectedValue */

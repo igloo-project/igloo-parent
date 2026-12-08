@@ -103,7 +103,7 @@ public class CoreDataTable<T, S extends ISort<?>> extends Panel implements IPage
     bottomToolbars = new CoreToolbarsContainer("bottomToolbars");
     add(topToolbars, bottomToolbars);
 
-    add(tableBehaviors.stream().toArray(Behavior[]::new));
+    add(tableBehaviors.toArray(Behavior[]::new));
 
     setComponentToRefresh(this);
   }
