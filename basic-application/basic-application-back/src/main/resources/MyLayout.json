@@ -34,6 +34,14 @@
     "$resolver": "mdc",
     "key": "ow-url-normalize"
   },
+  "requestId": {
+    "$resolver": "mdc",
+    "key": "request-id"
+  },
+  "sessionHash": {
+    "$resolver": "mdc",
+    "key": "session-hash"
+  },
   "methodeSignature": {
     "$resolver": "mdc",
     "key": "methode-signature"

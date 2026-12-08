@@ -2,6 +2,7 @@ package basicapp.front.config;
 
 import basicapp.back.business.user.model.User;
 import igloo.loginmdc.servlet.filter.Log4jHostNameFilter;
+import igloo.loginmdc.servlet.filter.Log4jRequestIdFilter;
 import igloo.loginmdc.servlet.filter.Log4jUrlFilter;
 import igloo.loginmdc.servlet.filter.Log4jUserIdFilter;
 import jakarta.servlet.DispatcherType;
@@ -49,6 +50,15 @@ public class BasicApplicationFrontWicketFilterConfiguration {
   public FilterRegistrationBean<Log4jHostNameFilter> log4jHostNameFilter() {
     FilterRegistrationBean<Log4jHostNameFilter> bean = new FilterRegistrationBean<>();
     bean.setFilter(new Log4jHostNameFilter());
+    bean.setOrder(LOG4J_URL_FILTER_PRECEDENCE);
+    bean.setDispatcherTypes(ALL_DISPATCHER_TYPES);
+    return bean;
+  }
+
+  @Bean
+  public FilterRegistrationBean<Log4jRequestIdFilter> log4jRequestIdFilter() {
+    FilterRegistrationBean<Log4jRequestIdFilter> bean = new FilterRegistrationBean<>();
+    bean.setFilter(new Log4jRequestIdFilter());
     bean.setOrder(LOG4J_URL_FILTER_PRECEDENCE);
     bean.setDispatcherTypes(ALL_DISPATCHER_TYPES);
     return bean;
