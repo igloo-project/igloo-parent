@@ -2,6 +2,18 @@
 <suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
 
   <!--                                                              -->
+  <!--                    IGLOO 7.12.0                               -->
+  <!--                                                              -->
+  
+  <suppress>
+    <notes><![CDATA[
+    file name: classgraph-4.8.199.jar
+    Non concerné sur nos projets, ClassGraph n'est utilisé que par QueryDSL à la compilation, sur nos propres classes.
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/io\.github\.classgraph/classgraph@.*$</packageUrl>
+    <vulnerabilityName>CVE-2026-145564</vulnerabilityName>
+  </suppress>
+  <!--                                                              -->
   <!--                    IGLOO 7.10.1                               -->
   <!--                                                              -->
 
