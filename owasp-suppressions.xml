@@ -53,4 +53,20 @@
     <packageUrl regex="true">^pkg:maven/org\.webjars\.npm/babel__helper-string-parser@.*$</packageUrl>
     <cve>CVE-2026-49356</cve>
   </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: HdrHistogram-2.2.2.jar
+    Non concerné : CVE contestée, API non exposée.
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.hdrhistogram/HdrHistogram@.*$</packageUrl>
+    <cve>CVE-2026-14683</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: HdrHistogram-2.2.2.jar
+    Non concerné : CVE contestée, pas d'entrée externe.
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.hdrhistogram/HdrHistogram@.*$</packageUrl>
+    <cve>CVE-2026-14686</cve>
+  </suppress>
 </suppressions>

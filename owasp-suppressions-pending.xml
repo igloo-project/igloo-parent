@@ -1,6 +1,442 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
 
+  <!--                                                              -->
+  <!--                    IGLOO 7.10.1                               -->
+  <!--                                                              -->
+
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-auth-roles-10.11.0.jar
+    Exposé faible : Le code est concerné, mais l'exploitation suppose de pouvoir poser un cookie dans le navigateur de la victime, ce que notre configuration (suivi par cookie uniquement) ne permet pas sans une autre faille. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-82840</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Exposé faible : Pattern d'exposition présent partout dans Igloo, mais neutralisé dans basic-application par la défense en profondeur @PreAuthorize. À réévaluer projet par projet : un projet sans contrôle côté service passerait en « Exposé moyen ». Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-82704</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-boot-actuator-4.1.1.jar
+    Exposé faible : Il faut un administrateur Actuator qui déclenche un dump et un attaquant disposant déjà d'un compte local sur le serveur. Nos serveurs ne sont pas multi-utilisateurs. Corrigé Igloo 7.10.1 (Spring Boot 4.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring.*$</packageUrl>
+    <cve>CVE-2026-59409</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: postgresql-42.7.14.jar
+    Exposé faible : Pas de flux binaires chez nous ; le seul déclencheur restant est un DDL à chaud combiné à une saisie malveillante au bon moment sur la même connexion. Corrigé Igloo 7.10.1 (pgjdbc 42.7.15).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.postgresql/postgresql@.*$</packageUrl>
+    <cve>CVE-2026-134843</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: postgresql-42.7.14.jar
+    Exposé faible : Nécessite un second rôle PostgreSQL malveillant ayant accès à la base. Nos bases sont dédiées à une application ; à vérifier sur les instances PostgreSQL ≤ 14 partagées. Corrigé Igloo 7.10.1 (pgjdbc 42.7.15).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.postgresql/postgresql@.*$</packageUrl>
+    <cve>CVE-2026-134844</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-boot-security-4.1.1.jar
+    Non concerné : La configuration déclenchante (chemin Actuator ou H2 terminé par /) n'existe pas chez nous. Corrigé Igloo 7.10.1 (Spring Boot 4.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring.*$</packageUrl>
+    <cve>CVE-2026-59414</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-boot-webmvc-4.1.1.jar
+    Non concerné : Nos règles Actuator ne distinguent pas les valeurs de sélecteur. Corrigé Igloo 7.10.1 (Spring Boot 4.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring.*$</packageUrl>
+    <cve>CVE-2026-59413</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-boot-security-4.1.1.jar
+    Non concerné : Pas de Jersey. Corrigé Igloo 7.10.1 (Spring Boot 4.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring.*$</packageUrl>
+    <cve>CVE-2026-59378</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-boot-actuator-4.1.1.jar
+    Non concerné : Locale non concernée. Corrigé Igloo 7.10.1 (Spring Boot 4.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring.*$</packageUrl>
+    <cve>CVE-2026-59372</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-boot-4.1.1.jar
+    Non concerné : API non utilisée. Corrigé Igloo 7.10.1 (Spring Boot 4.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring.*$</packageUrl>
+    <cve>CVE-2026-59410</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-boot-4.1.1.jar
+    Non concerné : Pas de Redis. Corrigé Igloo 7.10.1 (Spring Boot 4.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.boot/spring.*$</packageUrl>
+    <cve>CVE-2026-59373</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-beans-7.0.9.jar
+    Non concerné : Pas de data binding Spring MVC. Corrigé Igloo 7.10.1 (Spring Framework 7.0.11).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework/spring.*$</packageUrl>
+    <cve>CVE-2026-59374</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-core-7.0.9.jar
+    Non concerné : Pas de WebFlux. Corrigé Igloo 7.10.1 (Spring Framework 7.0.11).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework/spring.*$</packageUrl>
+    <cve>CVE-2026-59418</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-expression-7.0.9.jar
+    Non concerné : Pas d'expression SpEL d'origine externe. Corrigé Igloo 7.10.1 (Spring Framework 7.0.11).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework/spring.*$</packageUrl>
+    <cve>CVE-2026-59430</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-expression-7.0.9.jar
+    Non concerné : Pas d'expression SpEL d'origine externe. Corrigé Igloo 7.10.1 (Spring Framework 7.0.11).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework/spring.*$</packageUrl>
+    <cve>CVE-2026-59431</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-web-7.0.9.jar
+    Non concerné : Fonctionnalité désactivée. Corrigé Igloo 7.10.1 (Spring Framework 7.0.11).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework/spring.*$</packageUrl>
+    <cve>CVE-2026-59398</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-web-7.0.9.jar
+    Non concerné : Pas de client HTTP Spring. Corrigé Igloo 7.10.1 (Spring Framework 7.0.11).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework/spring.*$</packageUrl>
+    <cve>CVE-2026-59419</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-web-7.0.9.jar
+    Non concerné : Pas de WebFlux. Corrigé Igloo 7.10.1 (Spring Framework 7.0.11).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework/spring.*$</packageUrl>
+    <cve>CVE-2026-59389</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-web-7.0.9.jar
+    Non concerné : Filtre non utilisé. Corrigé Igloo 7.10.1 (Spring Framework 7.0.11).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework/spring.*$</packageUrl>
+    <cve>CVE-2026-59394</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-web-7.0.9.jar
+    Non concerné : Pas de variable regex dans un PathPattern. Corrigé Igloo 7.10.1 (Spring Framework 7.0.11).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework/spring.*$</packageUrl>
+    <cve>CVE-2026-59429</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-security-core-7.1.1.jar
+    Non concerné : API non utilisée. Corrigé Igloo 7.10.1 (Spring Security 7.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.security/spring.*$</packageUrl>
+    <cve>CVE-2026-59333</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-security-core-7.1.1.jar
+    Non concerné : Pas d'authentification réactive. Corrigé Igloo 7.10.1 (Spring Security 7.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.security/spring.*$</packageUrl>
+    <cve>CVE-2026-59329</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-security-web-7.1.1.jar
+    Non concerné : API non utilisée. Corrigé Igloo 7.10.1 (Spring Security 7.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.security/spring.*$</packageUrl>
+    <cve>CVE-2026-59273</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: spring-ldap-core-4.1.1.jar
+    Non concerné : API non utilisée. Corrigé Igloo 7.10.1 (Spring LDAP 4.1.3).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.springframework\.ldap/spring.*$</packageUrl>
+    <cve>CVE-2026-59368</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : Composant non utilisé. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-83594</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : Aucun texte influençable par un tiers n'atteint ces contextes. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-111089</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : Comportement non utilisé. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-82956</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : Ids maîtrisés par le code. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-95863</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : Méthode et composant non utilisés. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-83559</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : Pas de bouton de soumission non Ajax. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-82557</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : Aucune ressource restreinte par ce mécanisme. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-82705</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : Packaging non concerné. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-84172</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : Pas de classe de composant avec underscore. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-84177</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : CSP Wicket désactivée dans Igloo. Ce choix est indépendant de cette CVE, mais il prive nos applications de l'atténuation que la CSP apporte à plusieurs failles XSS de ce lot. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-87718</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-core-10.11.0.jar
+    Non concerné : Listener non enregistré. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-82898</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: wicket-extensions-10.11.0.jar
+    Non concerné : Composants non utilisés. Corrigé Igloo 7.10.1 (Wicket 10.12.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.apache\.wicket/wicket.*$</packageUrl>
+    <cve>CVE-2026-83539</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: postgresql-42.7.14.jar
+    Non concerné : Pas de littéraux SQL construits à partir de données externes. Corrigé Igloo 7.10.1 (pgjdbc 42.7.15).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.postgresql/postgresql@.*$</packageUrl>
+    <cve>CVE-2026-134841</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: postgresql-42.7.14.jar
+    Non concerné : Mode simple non utilisé. Corrigé Igloo 7.10.1 (pgjdbc 42.7.15).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.postgresql/postgresql@.*$</packageUrl>
+    <cve>CVE-2026-134842</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: postgresql-42.7.14.jar
+    Non concerné : TLS non demandé, donc pas de demande à contourner. Corrigé Igloo 7.10.1 (pgjdbc 42.7.15).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.postgresql/postgresql@.*$</packageUrl>
+    <cve>CVE-2026-134845</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: postgresql-42.7.14.jar
+    Non concerné : URL de connexion entièrement maîtrisée. Corrigé Igloo 7.10.1 (pgjdbc 42.7.15).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.postgresql/postgresql@.*$</packageUrl>
+    <cve>CVE-2026-134848</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: postgresql-42.7.14.jar
+    Non concerné : GSS non utilisé. Corrigé Igloo 7.10.1 (pgjdbc 42.7.15).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.postgresql/postgresql@.*$</packageUrl>
+    <cve>CVE-2026-134846</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: postgresql-42.7.14.jar
+    Non concerné : Pas de BigDecimal dans basic-application. Corrigé Igloo 7.10.1 (pgjdbc 42.7.15).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.postgresql/postgresql@.*$</packageUrl>
+    <cve>CVE-2026-134847</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: hibernate-core-7.4.12.Final.jar
+    Non concerné : PostgreSQL uniquement. Corrigé Igloo 7.10.1 (Hibernate 7.4.17.Final).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.hibernate\.orm/hibernate.*$</packageUrl>
+    <cve>CVE-2026-133442</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: jackson-databind-3.2.3.jar
+    Non concerné : Le seul JSON polymorphe désérialisé est produit par le serveur ; aucun chemin n'y injecte de donnée externe. Corrigé Igloo 7.10.1 (Jackson 3.2.4).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/(com\.fasterxml|tools)\.jackson\.core/jackson-databind@.*$</packageUrl>
+    <cve>CVE-2026-110879</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: jackson-core-3.2.3.jar
+    Non concerné : Option désactivée. Corrigé Igloo 7.10.1 (Jackson 3.2.4).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/(com\.fasterxml|tools)\.jackson\.core/jackson-core@.*$</packageUrl>
+    <cve>CVE-2026-110729</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: guava-33.7.2-jre.jar
+    Non concerné : Pas de clés contrôlées par un tiers. Corrigé Igloo 7.10.1 (Guava 33.8.0-jre).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/com\.google\.guava/guava@.*$</packageUrl>
+    <cve>CVE-2026-118042</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: asm-9.9.1.jar
+    Non concerné : Pas de bytecode d'origine externe. Corrigé Igloo 7.10.1 (ASM 9.11.1).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.ow2\.asm/asm@.*$</packageUrl>
+    <cve>CVE-2026-110257</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: asm-9.9.1.jar
+    Non concerné : Pas de bytecode d'origine externe. Corrigé Igloo 7.10.1 (ASM 9.11.1).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.ow2\.asm/asm@.*$</packageUrl>
+    <cve>CVE-2026-110258</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: asm-9.9.1.jar
+    Non concerné : Pas de bytecode d'origine externe. Corrigé Igloo 7.10.1 (ASM 9.11.1).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.ow2\.asm/asm@.*$</packageUrl>
+    <cve>CVE-2026-110259</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: asm-9.9.1.jar
+    Non concerné : Pas de bytecode d'origine externe. Corrigé Igloo 7.10.1 (ASM 9.11.1).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.ow2\.asm/asm@.*$</packageUrl>
+    <cve>CVE-2026-110260</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: asm-9.9.1.jar
+    Non concerné : Pas de bytecode d'origine externe. Corrigé Igloo 7.10.1 (ASM 9.11.1).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.ow2\.asm/asm@.*$</packageUrl>
+    <cve>CVE-2026-110261</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: asm-9.9.1.jar
+    Non concerné : Pas de bytecode d'origine externe. Corrigé Igloo 7.10.1 (ASM 9.11.1).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/org\.ow2\.asm/asm@.*$</packageUrl>
+    <cve>CVE-2026-110263</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: commons-codec-1.22.1.jar
+    Non concerné : Classe non utilisée. Corrigé Igloo 7.10.1 (commons-codec 1.23.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/commons-codec/commons-codec@.*$</packageUrl>
+    <cve>CVE-2026-119078</cve>
+  </suppress>
+  <suppress>
+    <notes><![CDATA[
+    file name: commons-codec-1.22.1.jar
+    Non concerné : Classe non utilisée. Corrigé Igloo 7.10.1 (commons-codec 1.23.0).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/commons-codec/commons-codec@.*$</packageUrl>
+    <cve>CVE-2026-124077</cve>
+  </suppress>
 
   <!--                                                              -->
   <!--                    IGLOO 7.8.0                               -->
