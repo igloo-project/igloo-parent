@@ -30,6 +30,10 @@
     "$resolver": "mdc",
     "key": "ow-url"
   },
+  "urlNormalize": {
+    "$resolver": "mdc",
+    "key": "ow-url-normalize"
+  },
   "methodeSignature": {
     "$resolver": "mdc",
     "key": "methode-signature"
