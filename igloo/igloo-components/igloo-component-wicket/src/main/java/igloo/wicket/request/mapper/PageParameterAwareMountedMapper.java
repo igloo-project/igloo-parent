@@ -54,7 +54,7 @@ import org.iglooproject.functional.Supplier2;
  *
  * @author <a href="mailto:unterstein@me.com">Johannes Unterstein</a>
  */
-public class PageParameterAwareMountedMapper extends MdcMountedMapper {
+public class PageParameterAwareMountedMapper extends MountedMapper {
 
   public PageParameterAwareMountedMapper(
       String mountPath,

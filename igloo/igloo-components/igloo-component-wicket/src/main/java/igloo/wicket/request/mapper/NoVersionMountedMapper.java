@@ -15,6 +15,7 @@
 package igloo.wicket.request.mapper;
 
 import org.apache.wicket.core.request.handler.ListenerRequestHandler;
+import org.apache.wicket.core.request.mapper.MountedMapper;
 import org.apache.wicket.request.IRequestHandler;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.component.IRequestablePage;
@@ -23,7 +24,7 @@ import org.apache.wicket.request.mapper.parameter.IPageParametersEncoder;
 import org.iglooproject.functional.Supplier2;
 
 /** Provides a mount strategy that drops the version number from stateful page urls. */
-public class NoVersionMountedMapper extends MdcMountedMapper {
+public class NoVersionMountedMapper extends MountedMapper {
 
   public NoVersionMountedMapper(
       String mountPath,

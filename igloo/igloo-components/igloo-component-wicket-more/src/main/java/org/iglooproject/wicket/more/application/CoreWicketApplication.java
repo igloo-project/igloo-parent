@@ -19,7 +19,6 @@ import igloo.select2.Select2JavaScriptResourceReference;
 import igloo.select2.Select2MoreJavaScriptResourceReference;
 import igloo.wicket.application.ICoreApplication;
 import igloo.wicket.request.cycle.MdcRequestCycleListener;
-import igloo.wicket.request.mapper.MdcMountedMapper;
 import igloo.wicket.request.mapper.NoVersionMountedMapper;
 import igloo.wicket.request.mapper.PageParameterAwareMountedMapper;
 import igloo.wicket.request.mapper.StaticResourceMapper;
@@ -35,7 +34,6 @@ import org.apache.wicket.DefaultPageManagerProvider;
 import org.apache.wicket.Page;
 import org.apache.wicket.RuntimeConfigurationType;
 import org.apache.wicket.WicketRuntimeException;
-import org.apache.wicket.core.request.mapper.MountedMapper;
 import org.apache.wicket.markup.html.SecurePackageResourceGuard;
 import org.apache.wicket.pageStore.FilePageStore;
 import org.apache.wicket.pageStore.IPageStore;
@@ -119,6 +117,7 @@ public abstract class CoreWicketApplication extends WebApplication
     // injection Spring
     getComponentInstantiationListeners().add(new SpringComponentInjector(this, applicationContext));
 
+    // normalized url of the page in the MDC, to filter logs by page
     getRequestCycleListeners().add(new MdcRequestCycleListener());
 
     // nettoyage des tags Wicket
@@ -279,13 +278,6 @@ public abstract class CoreWicketApplication extends WebApplication
 
   protected final void mountStaticResourceDirectory(final String path, final Class<?> clazz) {
     mount(new StaticResourceMapper("/static" + path, clazz));
-  }
-
-  @Override
-  public <T extends Page> MountedMapper mountPage(final String path, final Class<T> pageClass) {
-    MountedMapper mapper = new MdcMountedMapper(path, pageClass);
-    mount(mapper);
-    return mapper;
   }
 
   public final <T extends Page> void mountUnversionedPage(
