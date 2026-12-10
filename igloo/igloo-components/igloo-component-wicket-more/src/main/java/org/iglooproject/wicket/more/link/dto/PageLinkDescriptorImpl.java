@@ -2,9 +2,12 @@ package org.iglooproject.wicket.more.link.dto;
 
 import igloo.wicket.model.Detachables;
 import java.util.Objects;
+import org.apache.wicket.Application;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseException;
+import org.apache.wicket.Session;
 import org.apache.wicket.WicketRuntimeException;
+import org.apache.wicket.authorization.UnauthorizedInstantiationException;
 import org.apache.wicket.injection.Injector;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.Url;
@@ -20,31 +23,43 @@ import org.iglooproject.wicket.more.link.dto.base.IPageLinkDescriptor;
 import org.iglooproject.wicket.more.link.dto.base.IPageLinkExtractor;
 import org.iglooproject.wicket.more.link.dto.base.IPageLinkGenerator;
 import org.iglooproject.wicket.more.link.dto.component.PageLinkBookmarkablePageLink;
+import org.iglooproject.wicket.more.link.dto.dto.AccessibleLinkDataDto;
 import org.iglooproject.wicket.more.link.dto.dto.ILinkDataDto;
 import org.iglooproject.wicket.more.link.dto.exception.PageLinkExtractionException;
+import org.iglooproject.wicket.more.link.dto.exception.PageLinkUnauthorizedException;
 import org.iglooproject.wicket.more.link.dto.mapping.LinkDataDtoMappings;
 import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionEvaluator;
 import org.iglooproject.wicket.more.markup.html.template.model.NavigationMenuItem;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 class PageLinkDescriptorImpl<P extends Page, D extends ILinkDataDto>
     implements IPageLinkDescriptor<P, D> {
 
   private static final long serialVersionUID = 1L;
 
+  private static final Logger LOGGER = LoggerFactory.getLogger(PageLinkDescriptorImpl.class);
+
   private final Class<P> pageClass;
   private final SerializableSupplier2<D> dataDtoFactory;
   private final LinkDataDtoMappings<D> mappings;
   private final SerializableFunction2<D, String> permissionProvider;
+  private final PageLinkFailure invalidFailure;
+  private final PageLinkFailure unauthorizedFailure;
 
   PageLinkDescriptorImpl(
       Class<P> pageClass,
       SerializableSupplier2<D> dataDtoFactory,
       LinkDataDtoMappings<D> mappings,
-      SerializableFunction2<D, String> permissionProvider) {
+      SerializableFunction2<D, String> permissionProvider,
+      PageLinkFailure invalidFailure,
+      PageLinkFailure unauthorizedFailure) {
     this.pageClass = pageClass;
     this.dataDtoFactory = dataDtoFactory;
     this.mappings = Objects.requireNonNull(mappings);
     this.permissionProvider = permissionProvider;
+    this.invalidFailure = Objects.requireNonNull(invalidFailure);
+    this.unauthorizedFailure = Objects.requireNonNull(unauthorizedFailure);
   }
 
   @Override
@@ -65,6 +80,24 @@ class PageLinkDescriptorImpl<P extends Page, D extends ILinkDataDto>
   @Override
   public IPageLinkExtractor<D> extractor() {
     return new PageLinkExtractor();
+  }
+
+  // TODO RFO DTO -> Niveau ds loggers ? A valider avec Laurent, stack ?
+  // `warn` (error en prod aujourd'hui)
+  @Override
+  public D extractOrRedirect(PageParameters parameters) {
+    try {
+      // Map the parameters to the data DTO, then check the permission of the descriptor
+      return extractor().get(parameters);
+    } catch (PageLinkUnauthorizedException e) {
+      // Access denied, caught before PageLinkExtractionException which it extends
+      LOGGER.warn("Unauthorized access to {}: {}", pageClass.getName(), e.getMessage());
+      throw unauthorizedFailure.exception();
+    } catch (PageLinkExtractionException e) {
+      // Invalid parameters
+      LOGGER.warn("Invalid parameters for {}: {}", pageClass.getName(), e.getMessage());
+      throw invalidFailure.exception();
+    }
   }
 
   private class PageLinkGenerator implements IPageLinkGenerator<P> {
@@ -100,7 +133,7 @@ class PageLinkDescriptorImpl<P extends Page, D extends ILinkDataDto>
         return false;
       }
 
-      if (bypassPermissions) {
+      if (bypassPermissions || dataDto instanceof AccessibleLinkDataDto) {
         return true;
       }
 
@@ -183,9 +216,13 @@ class PageLinkDescriptorImpl<P extends Page, D extends ILinkDataDto>
 
       mappings.extract(dataDto, parameters);
 
+      if (dataDto instanceof AccessibleLinkDataDto) {
+        return dataDto;
+      }
+
       String permission = permissionProvider.apply(dataDto);
       if (!permissionEvaluator.hasPermission(dataDto, permission)) {
-        throw new PageLinkExtractionException("Unauthorized access.");
+        throw new PageLinkUnauthorizedException("Unauthorized access.");
       }
 
       return dataDto;

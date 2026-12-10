@@ -6,10 +6,11 @@ import org.apache.wicket.request.flow.RedirectToUrlException;
 import org.iglooproject.spring.util.StringUtils;
 import org.iglooproject.wicket.more.link.descriptor.IPageLinkDescriptor;
 import org.iglooproject.wicket.more.link.descriptor.builder.LinkDescriptorBuilder;
+import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionBypassPage;
 import org.iglooproject.wicket.more.markup.html.CoreWebPage;
 import org.iglooproject.wicket.more.request.cycle.RequestCycleUtils;
 
-public class LoginSuccessPage extends CoreWebPage {
+public class LoginSuccessPage extends CoreWebPage implements IPageLinkPermissionBypassPage {
 
   private static final long serialVersionUID = -875304387617628398L;
 

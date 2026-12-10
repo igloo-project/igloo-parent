@@ -12,8 +12,9 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.http.WebResponse;
 import org.apache.wicket.util.string.Strings;
+import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionBypassPage;
 
-public abstract class AbstractMonitoringPage extends Page {
+public abstract class AbstractMonitoringPage extends Page implements IPageLinkPermissionBypassPage {
 
   private static final long serialVersionUID = -2327468306332270500L;
 

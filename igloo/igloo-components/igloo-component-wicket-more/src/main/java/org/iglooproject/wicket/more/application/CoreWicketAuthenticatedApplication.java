@@ -114,6 +114,10 @@ public abstract class CoreWicketAuthenticatedApplication extends CoreWicketAppli
     mountParameterizedPage(path, descriptor.getPageClass());
   }
 
+  public final PageLinkDescriptorRegistry getPageLinkDescriptorRegistry() {
+    return pageLinkDescriptorRegistry;
+  }
+
   @Override
   public final boolean hasAnyRole(final Roles roles) {
     final Roles sessionRoles = AuthenticatedWebSession.get().getRoles();

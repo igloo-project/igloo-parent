@@ -5,6 +5,7 @@ import org.iglooproject.wicket.more.AbstractCoreAuthenticatedSession;
 import org.iglooproject.wicket.more.CoreDefaultExceptionMapper;
 import org.iglooproject.wicket.more.application.CoreWicketAuthenticatedApplication;
 import org.iglooproject.wicket.more.link.descriptor.IPageLinkDescriptor;
+import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionBypassPage;
 import org.iglooproject.wicket.more.markup.html.CoreWebPage;
 
 /**
@@ -15,7 +16,7 @@ import org.iglooproject.wicket.more.markup.html.CoreWebPage;
  * <p>Due to how Spring Security is built, this generally can only happen for someone who already is
  * authenticated, but lacks the necessary authorizations.
  */
-public class AccessDeniedPage extends CoreWebPage {
+public class AccessDeniedPage extends CoreWebPage implements IPageLinkPermissionBypassPage {
 
   private static final long serialVersionUID = 4583415457223655426L;
 

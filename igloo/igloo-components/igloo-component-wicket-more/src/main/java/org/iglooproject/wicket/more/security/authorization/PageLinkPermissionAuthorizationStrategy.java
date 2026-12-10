@@ -10,15 +10,21 @@ import org.apache.wicket.request.component.IRequestableComponent;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.request.resource.IResource;
 import org.iglooproject.wicket.more.link.dto.PageLinkDescriptorRegistry;
+import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionBypassPage;
 import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionEvaluator;
+import org.iglooproject.wicket.more.link.dto.security.PageLinkPageInstantiation;
 
 /**
- * Checks page instantiation with the {@link IPageLinkPermissionEvaluator}, for pages registered in
- * the {@link PageLinkDescriptorRegistry} (pages mounted with their link descriptor).
+ * Permissions are checked by the page factory, which has the page parameters: Wicket only gives the
+ * page class here. This strategy refuses:
  *
- * <p>The evaluator is called with a new data DTO (from the descriptor factory) and a {@code null}
- * permission: it must only check global access to the page. Access to a given object is checked
- * when extracting the data DTO from the page parameters.
+ * <ul>
+ *   <li>a page of the {@link PageLinkDescriptorRegistry} not built by the page factory;
+ *   <li>a page without descriptor, unless it is a {@link IPageLinkPermissionBypassPage} or a Wicket
+ *       page.
+ * </ul>
+ *
+ * <p>Nothing is checked without {@link IPageLinkPermissionEvaluator}.
  */
 public class PageLinkPermissionAuthorizationStrategy implements IAuthorizationStrategy {
 
@@ -39,15 +45,18 @@ public class PageLinkPermissionAuthorizationStrategy implements IAuthorizationSt
     if (!Page.class.isAssignableFrom(componentClass)) {
       return true;
     }
-    IPageLinkPermissionEvaluator permissionEvaluator = permissionEvaluatorSupplier.get();
-    if (permissionEvaluator == null) {
+    // App without DTO
+    if (permissionEvaluatorSupplier.get() == null) {
       return true;
     }
-    // TODO RFO DTO -> rendre obligatoire la mise dans le registre avec les DTO -> orElse(false) ?
     return descriptorRegistry
         .getDescriptor(componentClass.asSubclass(Page.class))
-        .map(descriptor -> permissionEvaluator.hasPermission(descriptor.newDataDto(), null))
-        .orElse(true);
+        .map(_ -> PageLinkPageInstantiation.isInstantiatedByPageFactory(componentClass))
+        // Page without descriptor (Wicket page / Igloo Pages)
+        .orElseGet(
+            () ->
+                IPageLinkPermissionBypassPage.class.isAssignableFrom(componentClass)
+                    || componentClass.getName().startsWith("org.apache.wicket."));
   }
 
   @Override

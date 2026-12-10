@@ -19,11 +19,13 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.iglooproject.jpa.security.service.IAuthenticationService;
 import org.iglooproject.spring.property.service.IPropertyService;
 import org.iglooproject.wicket.more.AbstractCoreAuthenticatedSession;
+import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionBypassPage;
 import org.iglooproject.wicket.more.markup.html.feedback.AnimatedGlobalFeedbackPanel;
 import org.iglooproject.wicket.more.markup.html.template.AbstractWebPageTemplate;
 import org.iglooproject.wicket.more.markup.html.template.model.BreadCrumbElement;
 
-public abstract class ConsoleAccessTemplate extends AbstractWebPageTemplate {
+public abstract class ConsoleAccessTemplate extends AbstractWebPageTemplate
+    implements IPageLinkPermissionBypassPage {
 
   private static final long serialVersionUID = 3342562716259012460L;
 
