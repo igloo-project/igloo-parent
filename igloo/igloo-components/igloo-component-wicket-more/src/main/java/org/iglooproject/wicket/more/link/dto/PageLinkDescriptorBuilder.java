@@ -6,6 +6,7 @@ import org.apache.wicket.Application;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseException;
 import org.apache.wicket.authorization.UnauthorizedInstantiationException;
+import org.danekja.java.util.function.serializable.SerializableConsumer;
 import org.iglooproject.functional.SerializableFunction2;
 import org.iglooproject.functional.SerializableSupplier2;
 import org.iglooproject.wicket.more.link.dto.base.IPageLinkDescriptor;
@@ -18,6 +19,7 @@ public class PageLinkDescriptorBuilder<P extends Page, D extends ILinkDataDto> {
   private final Class<P> pageClass;
   private final SerializableSupplier2<D> dataDtoFactory;
   private final LinkDataDtoMappingRegistry<D> mappingRegistry = new LinkDataDtoMappingRegistry<>();
+  private SerializableConsumer<D> enforcer = _ -> {};
   private SerializableFunction2<D, String> permissionProvider = _ -> null;
   private SerializableSupplier2<? extends RuntimeException> invalidExceptionSupplier;
   private String invalidErrorMessageKey = "common.error.unexpected";
@@ -40,6 +42,11 @@ public class PageLinkDescriptorBuilder<P extends Page, D extends ILinkDataDto> {
   public PageLinkDescriptorBuilder<P, D> mapping(
       Consumer<LinkDataDtoMappingRegistry<D>> configurer) {
     configurer.accept(mappingRegistry);
+    return this;
+  }
+
+  public PageLinkDescriptorBuilder<P, D> enforce(SerializableConsumer<D> enforcer) {
+    this.enforcer = Objects.requireNonNull(enforcer);
     return this;
   }
 
@@ -100,6 +107,7 @@ public class PageLinkDescriptorBuilder<P extends Page, D extends ILinkDataDto> {
         pageClass,
         dataDtoFactory,
         mappingRegistry.build(),
+        enforcer,
         permissionProvider,
         new PageLinkFailure(invalidExceptionSupplier, invalidErrorMessageKey),
         new PageLinkFailure(unauthorizedExceptionSupplier, unauthorizedErrorMessageKey));

@@ -2,14 +2,12 @@ package org.iglooproject.wicket.more.link.dto;
 
 import igloo.wicket.model.Detachables;
 import java.util.Objects;
-import org.apache.wicket.Application;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseException;
-import org.apache.wicket.Session;
 import org.apache.wicket.WicketRuntimeException;
-import org.apache.wicket.authorization.UnauthorizedInstantiationException;
 import org.apache.wicket.injection.Injector;
 import org.apache.wicket.model.IModel;
+import org.apache.wicket.model.LoadableDetachableModel;
 import org.apache.wicket.request.Url;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
@@ -43,6 +41,7 @@ class PageLinkDescriptorImpl<P extends Page, D extends ILinkDataDto>
   private final Class<P> pageClass;
   private final SerializableSupplier2<D> dataDtoFactory;
   private final LinkDataDtoMappings<D> mappings;
+  private final SerializableConsumer<D> enforcer;
   private final SerializableFunction2<D, String> permissionProvider;
   private final PageLinkFailure invalidFailure;
   private final PageLinkFailure unauthorizedFailure;
@@ -51,12 +50,14 @@ class PageLinkDescriptorImpl<P extends Page, D extends ILinkDataDto>
       Class<P> pageClass,
       SerializableSupplier2<D> dataDtoFactory,
       LinkDataDtoMappings<D> mappings,
+      SerializableConsumer<D> enforcer,
       SerializableFunction2<D, String> permissionProvider,
       PageLinkFailure invalidFailure,
       PageLinkFailure unauthorizedFailure) {
     this.pageClass = pageClass;
     this.dataDtoFactory = dataDtoFactory;
     this.mappings = Objects.requireNonNull(mappings);
+    this.enforcer = Objects.requireNonNull(enforcer);
     this.permissionProvider = permissionProvider;
     this.invalidFailure = Objects.requireNonNull(invalidFailure);
     this.unauthorizedFailure = Objects.requireNonNull(unauthorizedFailure);
@@ -73,8 +74,13 @@ class PageLinkDescriptorImpl<P extends Page, D extends ILinkDataDto>
   }
 
   @Override
-  public IPageLinkGenerator<P> generator(IModel<D> dataDtoModel) {
-    return new PageLinkGenerator(dataDtoModel);
+  public IPageLinkGenerator<P> generator() {
+    return generator(_ -> {});
+  }
+
+  @Override
+  public IPageLinkGenerator<P> generator(SerializableConsumer<D> customizer) {
+    return new PageLinkGenerator(Objects.requireNonNull(customizer));
   }
 
   @Override
@@ -109,8 +115,17 @@ class PageLinkDescriptorImpl<P extends Page, D extends ILinkDataDto>
     private final IModel<D> dataDtoModel;
     private boolean bypassPermissions = false;
 
-    private PageLinkGenerator(IModel<D> dataDtoModel) {
-      this.dataDtoModel = dataDtoModel;
+    private PageLinkGenerator(SerializableConsumer<D> customizer) {
+      this.dataDtoModel =
+          LoadableDetachableModel.of(
+              () -> {
+                D dataDto = dataDtoFactory.get();
+                if (dataDto != null) {
+                  customizer.accept(dataDto);
+                  enforcer.accept(dataDto);
+                }
+                return dataDto;
+              });
       Injector.get().inject(this);
     }
 
@@ -215,6 +230,7 @@ class PageLinkDescriptorImpl<P extends Page, D extends ILinkDataDto>
       }
 
       mappings.extract(dataDto, parameters);
+      enforcer.accept(dataDto);
 
       if (dataDto instanceof AccessibleLinkDataDto) {
         return dataDto;
