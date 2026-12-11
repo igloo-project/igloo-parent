@@ -79,7 +79,7 @@ public class SecurityPasswordExpirationContentPanel extends GenericPanel<User> {
 
               Session.get().success(getString("security.password.expiration.validate.success"));
 
-              throw LoginSuccessPage.linkDescriptor().newRestartResponseException();
+              throw LoginSuccessPage.linkDescriptor().restartResponseException();
             } catch (RestartResponseException e) {
               throw e;
             } catch (Exception e) {

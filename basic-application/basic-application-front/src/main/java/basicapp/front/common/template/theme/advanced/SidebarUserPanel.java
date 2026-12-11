@@ -64,7 +64,7 @@ public class SidebarUserPanel extends Panel {
                               LOGGER.error("Erreur lors de la reconnexion de l'utilisateur.", e);
                               Session.get().error(getString("common.error.unknown"));
                             }
-                            throw LoginSuccessPage.linkDescriptor().newRestartResponseException();
+                            throw LoginSuccessPage.linkDescriptor().restartResponseException();
                           }
                         }),
                 ProfilePage.linkDescriptor()

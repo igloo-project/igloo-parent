@@ -45,7 +45,7 @@ public class ExampleHtmlNotificationPage extends AbstractHtmlNotificationPage<Us
         LoadableDetachableModel.of(
             () ->
                 BasicApplicationApplication.get()
-                    .getHomePageLinkDescriptor()
+                    .getHomePageLinkGenerator()
                     .bypassPermissions()
                     .fullUrl());
 

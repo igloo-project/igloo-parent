@@ -4,7 +4,7 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.iglooproject.wicket.more.AbstractCoreAuthenticatedSession;
 import org.iglooproject.wicket.more.CoreDefaultExceptionMapper;
 import org.iglooproject.wicket.more.application.CoreWicketAuthenticatedApplication;
-import org.iglooproject.wicket.more.link.descriptor.IPageLinkDescriptor;
+import org.iglooproject.wicket.more.link.descriptor.generator.IBasicPageLinkGenerator;
 import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionBypassPage;
 import org.iglooproject.wicket.more.markup.html.CoreWebPage;
 
@@ -20,15 +20,15 @@ public class AccessDeniedPage extends CoreWebPage implements IPageLinkPermission
 
   private static final long serialVersionUID = 4583415457223655426L;
 
-  private final IPageLinkDescriptor redirectLinkDescriptor;
+  private final IBasicPageLinkGenerator redirectLinkGenerator;
 
   public AccessDeniedPage() {
-    this(CoreWicketAuthenticatedApplication.get().getHomePageLinkDescriptor());
+    this(CoreWicketAuthenticatedApplication.get().getHomePageLinkGenerator());
   }
 
-  protected AccessDeniedPage(IPageLinkDescriptor redirectLinkDescriptor) {
+  protected AccessDeniedPage(IBasicPageLinkGenerator redirectLinkGenerator) {
     super(new PageParameters());
-    this.redirectLinkDescriptor = redirectLinkDescriptor;
+    this.redirectLinkGenerator = redirectLinkGenerator;
   }
 
   @Override
@@ -38,6 +38,6 @@ public class AccessDeniedPage extends CoreWebPage implements IPageLinkPermission
     AbstractCoreAuthenticatedSession.get().getFeedbackMessages().clear();
     AbstractCoreAuthenticatedSession.get().error(getString("access.denied"));
 
-    throw redirectLinkDescriptor.newRestartResponseException();
+    throw redirectLinkGenerator.restartResponseException();
   }
 }

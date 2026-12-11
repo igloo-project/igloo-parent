@@ -164,7 +164,7 @@ public class AnnouncementSavePopup extends AbstractAjaxModalPopupPanel<Announcem
               announcementControllerService.saveAnnouncement(announcement);
 
               Session.get().success(getString("common.success"));
-              throw AnnouncementListPage.linkDescriptor().newRestartResponseException();
+              throw AnnouncementListPage.linkDescriptor().restartResponseException();
             } catch (RestartResponseException e) { // NOSONAR
               throw e;
             } catch (Exception e) {

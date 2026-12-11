@@ -56,8 +56,8 @@ public class SecurityPasswordRecoveryRequestResetContentPanel extends Panel {
               if (BasicApplicationSession.get().isSignedIn()) {
                 BasicApplicationSession.get().invalidate();
                 throw BasicApplicationApplication.get()
-                    .getSignInPageLinkDescriptor()
-                    .newRestartResponseException();
+                    .getSignInPageLinkGenerator()
+                    .restartResponseException();
               }
 
               userControllerService.initPasswordRecoveryRequest(emailAddressModel.getObject());
@@ -66,8 +66,8 @@ public class SecurityPasswordRecoveryRequestResetContentPanel extends Panel {
                   .success(getString("security.password.recovery.request.reset.validate.success"));
 
               throw CoreWicketAuthenticatedApplication.get()
-                  .getSignInPageLinkDescriptor()
-                  .newRestartResponseException();
+                  .getSignInPageLinkGenerator()
+                  .restartResponseException();
             } catch (RestartResponseException e) {
               throw e;
             } catch (Exception e) {

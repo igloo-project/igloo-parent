@@ -105,7 +105,7 @@ public class CorePageLinkDescriptorImpl extends AbstractCoreExplicitelyParameter
       if (StringUtils.hasText(errorMessage)) {
         Session.get().error(errorMessage);
       }
-      throw fallbackLink.newRestartResponseException();
+      throw fallbackLink.restartResponseException();
     }
   }
 
@@ -145,7 +145,7 @@ public class CorePageLinkDescriptorImpl extends AbstractCoreExplicitelyParameter
   }
 
   @Override
-  public RestartResponseException newRestartResponseException()
+  public RestartResponseException restartResponseException()
       throws LinkParameterValidationRuntimeException {
     Class<? extends Page> pageClass = getValidPageClass();
     PageParameters parameters = getValidatedParameters();
@@ -239,7 +239,7 @@ public class CorePageLinkDescriptorImpl extends AbstractCoreExplicitelyParameter
       if (StringUtils.hasText(errorMessage)) {
         Session.get().error(errorMessage);
       }
-      throw fallbackLink.newRestartResponseException();
+      throw fallbackLink.restartResponseException();
     }
   }
 

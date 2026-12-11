@@ -94,8 +94,8 @@ public class SecurityPasswordResetContentPanel extends GenericPanel<User> {
               if (BasicApplicationSession.get().isSignedIn()) {
                 BasicApplicationSession.get().invalidate();
                 throw BasicApplicationApplication.get()
-                    .getSignInPageLinkDescriptor()
-                    .newRestartResponseException();
+                    .getSignInPageLinkGenerator()
+                    .restartResponseException();
               }
 
               User user = SecurityPasswordResetContentPanel.this.getModelObject();
@@ -103,7 +103,7 @@ public class SecurityPasswordResetContentPanel extends GenericPanel<User> {
 
               Session.get().success(getString("security.password.reset.validate.success"));
 
-              throw LoginSuccessPage.linkDescriptor().newRestartResponseException();
+              throw LoginSuccessPage.linkDescriptor().restartResponseException();
             } catch (RestartResponseException e) {
               throw e;
             } catch (Exception e) {

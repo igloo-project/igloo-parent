@@ -17,8 +17,7 @@ import org.apache.wicket.request.Response;
 import org.iglooproject.functional.SerializableSupplier2;
 import org.iglooproject.jpa.security.service.IAuthenticationService;
 import org.iglooproject.wicket.more.CoreDefaultExceptionMapper;
-import org.iglooproject.wicket.more.link.descriptor.IPageLinkDescriptor;
-import org.iglooproject.wicket.more.link.descriptor.builder.LinkDescriptorBuilder;
+import org.iglooproject.wicket.more.link.descriptor.generator.IBasicPageLinkGenerator;
 import org.iglooproject.wicket.more.link.dto.PageLinkDescriptorRegistry;
 import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionEvaluator;
 import org.iglooproject.wicket.more.markup.CoreMarkupFactory;
@@ -159,9 +158,7 @@ public abstract class CoreWicketAuthenticatedApplication extends CoreWicketAppli
 
   public abstract Class<? extends WebPage> getSignInPageClass();
 
-  public final IPageLinkDescriptor getSignInPageLinkDescriptor() {
-    return LinkDescriptorBuilder.start().page(getSignInPageClass());
-  }
+  public abstract IBasicPageLinkGenerator getSignInPageLinkGenerator();
 
   @Override
   public SerializableSupplier2<IExceptionMapper> getExceptionMapperProvider() {

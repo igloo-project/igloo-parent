@@ -74,7 +74,7 @@ public class BasicUserListSearchPanel extends Panel {
                                     quickAccessModel.detach();
 
                                     if (linkDescriptor.isAccessible()) {
-                                      throw linkDescriptor.newRestartResponseException();
+                                      throw linkDescriptor.restartResponseException();
                                     }
                                   }
                                 }))));

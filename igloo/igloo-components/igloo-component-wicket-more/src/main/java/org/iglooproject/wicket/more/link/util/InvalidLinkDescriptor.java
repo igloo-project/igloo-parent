@@ -121,7 +121,7 @@ class InvalidLinkDescriptor implements IPageLinkDescriptor, IImageResourceLinkDe
   }
 
   @Override
-  public RestartResponseException newRestartResponseException()
+  public RestartResponseException restartResponseException()
       throws LinkInvalidTargetRuntimeException,
           LinkParameterValidationRuntimeException,
           LinkParameterInjectionRuntimeException {

@@ -98,8 +98,8 @@ public class SecurityPasswordCreationContentPanel extends GenericPanel<User> {
               if (BasicApplicationSession.get().isSignedIn()) {
                 BasicApplicationSession.get().invalidate();
                 throw BasicApplicationApplication.get()
-                    .getSignInPageLinkDescriptor()
-                    .newRestartResponseException();
+                    .getSignInPageLinkGenerator()
+                    .restartResponseException();
               }
 
               User user = SecurityPasswordCreationContentPanel.this.getModelObject();
@@ -107,7 +107,7 @@ public class SecurityPasswordCreationContentPanel extends GenericPanel<User> {
 
               Session.get().success(getString("security.password.creation.validate.success"));
 
-              throw LoginSuccessPage.linkDescriptor().newRestartResponseException();
+              throw LoginSuccessPage.linkDescriptor().restartResponseException();
             } catch (RestartResponseException e) {
               throw e;
             } catch (Exception e) {

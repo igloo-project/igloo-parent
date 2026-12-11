@@ -14,6 +14,7 @@ public interface IPageLinkGenerator<P extends Page> extends IDetachable, IBasicP
 
   Class<P> getPageClass();
 
+  @Override
   IPageLinkGenerator<P> bypassPermissions();
 
   boolean isValid();
@@ -21,10 +22,12 @@ public interface IPageLinkGenerator<P extends Page> extends IDetachable, IBasicP
   @Override
   PageLinkBookmarkablePageLink<P> link(String wicketId);
 
+  @Override
   RestartResponseException restartResponseException();
 
   String url();
 
+  @Override
   String fullUrl();
 
   NavigationMenuItem navigationMenuItem(IModel<String> labelModel)

@@ -31,7 +31,7 @@ public class ChangeApplicationThemeAjaxLink extends AjaxLink<Void> {
       propertyService.set(
           BasicApplicationFrontPropertyIds.APPLICATION_THEME, applicationTheme.next());
 
-      throw HomePage.linkDescriptor().newRestartResponseException();
+      throw HomePage.linkDescriptor().restartResponseException();
     } catch (Exception e) {
       throw new IllegalStateException("Error on updating application theme.", e);
     }

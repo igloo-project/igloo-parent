@@ -69,7 +69,7 @@ public abstract class AbstractHtmlNotificationPage<T> extends CoreWebPage {
             LoadableDetachableModel.of(
                 () ->
                     BasicApplicationApplication.get()
-                        .getHomePageLinkDescriptor()
+                        .getHomePageLinkGenerator()
                         .bypassPermissions()
                         .fullUrl())));
   }

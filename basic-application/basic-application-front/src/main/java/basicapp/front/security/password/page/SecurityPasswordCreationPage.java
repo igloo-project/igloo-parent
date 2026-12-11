@@ -49,16 +49,14 @@ public class SecurityPasswordCreationPage extends SecurityPasswordTemplate {
         .map(userModel, tokenModel)
         .extractSafely(
             parameters,
-            BasicApplicationApplication.get().getHomePageLinkDescriptor(),
+            BasicApplicationApplication.get().getHomePageLinkGenerator(),
             getString("common.error.unexpected"));
 
     if (!tokenModel
         .getObject()
         .equals(userModel.getObject().getPasswordRecoveryRequest().getToken())) {
       BasicApplicationSession.get().error(getString("security.password.creation.wrongToken"));
-      throw BasicApplicationApplication.get()
-          .getHomePageLinkDescriptor()
-          .newRestartResponseException();
+      throw BasicApplicationApplication.get().getHomePageLinkGenerator().restartResponseException();
     }
   }
 

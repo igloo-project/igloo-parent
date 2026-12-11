@@ -48,14 +48,14 @@ public class SignInContentPanel extends Panel {
               if (BasicApplicationSession.get().isSignedIn()) {
                 BasicApplicationSession.get().invalidate();
                 throw BasicApplicationApplication.get()
-                    .getSignInPageLinkDescriptor()
-                    .newRestartResponseException();
+                    .getSignInPageLinkGenerator()
+                    .restartResponseException();
               }
 
               BasicApplicationSession.get()
                   .signIn(usernameModel.getObject(), passwordModel.getObject());
               onSuccess(BasicApplicationSession.get().getUser());
-              throw LoginSuccessPage.linkDescriptor().newRestartResponseException();
+              throw LoginSuccessPage.linkDescriptor().restartResponseException();
             } catch (BadCredentialsException _) { // NOSONAR
               Session.get().error(getString("signIn.error.authentication"));
               onBadCredentials(usernameModel.getObject());
@@ -69,8 +69,8 @@ public class SignInContentPanel extends Panel {
             }
 
             throw BasicApplicationApplication.get()
-                .getSignInPageLinkDescriptor()
-                .newRestartResponseException();
+                .getSignInPageLinkGenerator()
+                .restartResponseException();
           }
         };
     add(form);

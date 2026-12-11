@@ -75,7 +75,7 @@ public class TechnicalUserListSearchPanel extends Panel {
                                     quickAccessModel.detach();
 
                                     if (linkDescriptor.isAccessible()) {
-                                      throw linkDescriptor.newRestartResponseException();
+                                      throw linkDescriptor.restartResponseException();
                                     }
                                   }
                                 }))));

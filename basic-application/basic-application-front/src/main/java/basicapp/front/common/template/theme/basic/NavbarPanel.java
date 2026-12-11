@@ -46,7 +46,7 @@ public class NavbarPanel extends AbstractNavbarPanel {
       Supplier<Class<? extends WebPage>> secondMenuPageSupplier) {
     super(id);
 
-    add(BasicApplicationApplication.get().getHomePageLinkDescriptor().link("home"));
+    add(BasicApplicationApplication.get().getHomePageLinkGenerator().link("home"));
 
     EnclosureContainer navbarNavContainer = new EnclosureContainer("navbarNavContainer");
     add(navbarNavContainer.anyChildVisible());
@@ -207,7 +207,7 @@ public class NavbarPanel extends AbstractNavbarPanel {
               LOGGER.error("Erreur lors de la reconnexion de l'utilisateur.", e);
               Session.get().error(getString("common.error.unknown"));
             }
-            throw LoginSuccessPage.linkDescriptor().newRestartResponseException();
+            throw LoginSuccessPage.linkDescriptor().restartResponseException();
           }
 
           @Override

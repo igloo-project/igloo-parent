@@ -32,10 +32,10 @@ import org.apache.wicket.spring.injection.annot.SpringBean;
 import org.iglooproject.spring.property.SpringPropertyIds;
 import org.iglooproject.spring.property.service.IPropertyService;
 import org.iglooproject.wicket.more.AbstractCoreAuthenticatedSession;
+import org.iglooproject.wicket.more.application.CoreWicketApplication;
 import org.iglooproject.wicket.more.console.common.model.ConsoleMenuItem;
 import org.iglooproject.wicket.more.console.common.model.ConsoleMenuSection;
-import org.iglooproject.wicket.more.link.descriptor.IPageLinkDescriptor;
-import org.iglooproject.wicket.more.link.descriptor.builder.LinkDescriptorBuilder;
+import org.iglooproject.wicket.more.link.descriptor.generator.IBasicPageLinkGenerator;
 import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionBypassPage;
 import org.iglooproject.wicket.more.markup.html.feedback.AnimatedGlobalFeedbackPanel;
 import org.iglooproject.wicket.more.markup.html.template.AbstractWebPageTemplate;
@@ -69,7 +69,8 @@ public abstract class ConsoleTemplate extends AbstractWebPageTemplate
     EnclosureContainer navbarNavContainer = new EnclosureContainer("navbarNavContainer");
     add(navbarNavContainer.anyChildVisible());
 
-    navbarNavContainer.add(getApplicationHomePageLinkDescriptor().link("applicationHomePageLink"));
+    navbarNavContainer.add(
+        getApplicationHomePageLinkGenerator().link("applicationHomePageLink").disableIfInvalid());
 
     List<ConsoleMenuSection> menuItems = ConsoleConfiguration.get().getMenuSections();
 
@@ -192,8 +193,8 @@ public abstract class ConsoleTemplate extends AbstractWebPageTemplate
     add(new BootstrapTooltipBehavior(getBootstrapTooltipOptionsModel()));
   }
 
-  protected IPageLinkDescriptor getApplicationHomePageLinkDescriptor() {
-    return LinkDescriptorBuilder.start().page(getApplication().getHomePage());
+  protected IBasicPageLinkGenerator getApplicationHomePageLinkGenerator() {
+    return CoreWicketApplication.get().getHomePageLinkGenerator();
   }
 
   @Override

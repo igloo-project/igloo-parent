@@ -34,9 +34,9 @@ public class RoleSaveFooterPanel extends GenericPanel<Role> {
           @Override
           public void onClick(AjaxRequestTarget target) {
             if (roleModel.getObject().isNew()) {
-              throw RoleListPage.linkDescriptor().newRestartResponseException();
+              throw RoleListPage.linkDescriptor().restartResponseException();
             } else {
-              throw RoleDetailPage.MAPPER.map(roleModel).newRestartResponseException();
+              throw RoleDetailPage.MAPPER.map(roleModel).restartResponseException();
             }
           }
         },
@@ -48,7 +48,7 @@ public class RoleSaveFooterPanel extends GenericPanel<Role> {
             try {
               roleControllerService.saveRole(roleModel.getObject());
               Session.get().success(getString("common.success"));
-              throw RoleDetailPage.MAPPER.map(roleModel).newRestartResponseException();
+              throw RoleDetailPage.MAPPER.map(roleModel).restartResponseException();
             } catch (RestartResponseException e) {
               throw e;
             } catch (Exception e) {

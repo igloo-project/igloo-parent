@@ -131,7 +131,7 @@ public class ConsoleMaintenanceSearchReindexPartialPanel extends Panel {
                   Session.get().error(getString("common.error.unexpected"));
                 }
 
-                throw ConsoleMaintenanceSearchPage.linkDescriptor().newRestartResponseException();
+                throw ConsoleMaintenanceSearchPage.linkDescriptor().restartResponseException();
               }
 
               @Override

@@ -48,7 +48,7 @@ public class ConsoleMaintenanceAuthenticationPage extends ConsoleMaintenanceTemp
               AbstractCoreAuthenticatedSession.get()
                   .error(
                       getString("console.maintenance.authentication.signInAs.error.userUnknown"));
-              throw linkDescriptor().newRestartResponseException();
+              throw linkDescriptor().restartResponseException();
             }
 
             try {
@@ -59,7 +59,7 @@ public class ConsoleMaintenanceAuthenticationPage extends ConsoleMaintenanceTemp
                           .setParameters(username)
                           .getObject());
 
-              throw LoginSuccessPage.linkDescriptor().newRestartResponseException();
+              throw LoginSuccessPage.linkDescriptor().restartResponseException();
             } catch (UsernameNotFoundException e) {
               AbstractCoreAuthenticatedSession.get()
                   .error(
@@ -70,7 +70,7 @@ public class ConsoleMaintenanceAuthenticationPage extends ConsoleMaintenanceTemp
                       getString("console.maintenance.authentication.signInAs.error.userDisabled"));
             }
 
-            throw linkDescriptor().newRestartResponseException();
+            throw linkDescriptor().restartResponseException();
           }
         }.add(
             new TextField<>("username", usernameModel)

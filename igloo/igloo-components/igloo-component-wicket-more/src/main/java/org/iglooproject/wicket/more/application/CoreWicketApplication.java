@@ -50,8 +50,7 @@ import org.apache.wicket.util.resource.IResourceStream;
 import org.iglooproject.spring.property.service.IPropertyService;
 import org.iglooproject.spring.util.StringUtils;
 import org.iglooproject.wicket.more.css.scss.service.ICachedScssService;
-import org.iglooproject.wicket.more.link.descriptor.IPageLinkDescriptor;
-import org.iglooproject.wicket.more.link.descriptor.builder.LinkDescriptorBuilder;
+import org.iglooproject.wicket.more.link.descriptor.generator.IBasicPageLinkGenerator;
 import org.iglooproject.wicket.more.markup.head.CoreHeaderItemComparator;
 import org.iglooproject.wicket.more.markup.html.template.AbstractWebPageTemplate;
 import org.slf4j.Logger;
@@ -323,9 +322,7 @@ public abstract class CoreWicketApplication extends WebApplication
     return bootstrapSettings;
   }
 
-  public final IPageLinkDescriptor getHomePageLinkDescriptor() {
-    return LinkDescriptorBuilder.start().page(getHomePage());
-  }
+  public abstract IBasicPageLinkGenerator getHomePageLinkGenerator();
 
   @Override
   public Locale getNumberFormatLocale() {

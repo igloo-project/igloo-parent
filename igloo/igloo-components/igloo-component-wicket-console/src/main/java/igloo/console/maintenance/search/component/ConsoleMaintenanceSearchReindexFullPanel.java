@@ -275,7 +275,7 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
                                                 getString(
                                                     "console.maintenance.search.reindex.full.selection.error.empty"));
                                         throw ConsoleMaintenanceSearchPage.linkDescriptor()
-                                            .newRestartResponseException();
+                                            .restartResponseException();
                                       }
 
                                       LOGGER.warn("Indexing - Start");
@@ -291,7 +291,7 @@ public class ConsoleMaintenanceSearchReindexFullPanel extends Panel {
                                     }
 
                                     throw ConsoleMaintenanceSearchPage.linkDescriptor()
-                                        .newRestartResponseException();
+                                        .restartResponseException();
                                   }
 
                                   @Override

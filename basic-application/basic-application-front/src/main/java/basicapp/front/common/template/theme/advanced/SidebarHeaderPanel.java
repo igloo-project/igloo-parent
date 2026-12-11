@@ -13,6 +13,6 @@ public class SidebarHeaderPanel extends Panel {
 
     add(Condition.anyChildVisible(this).thenShow());
 
-    add(BasicApplicationApplication.get().getHomePageLinkDescriptor().link("home"));
+    add(BasicApplicationApplication.get().getHomePageLinkGenerator().link("home"));
   }
 }

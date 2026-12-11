@@ -76,7 +76,8 @@ public interface IPageLinkGenerator extends ILinkGenerator, IDetachable, IBasicP
    *     (most probably during the conversion)
    * @see RestartResponseException
    */
-  RestartResponseException newRestartResponseException()
+  @Override
+  RestartResponseException restartResponseException()
       throws LinkInvalidTargetRuntimeException,
           LinkParameterValidationRuntimeException,
           LinkParameterInjectionRuntimeException;
@@ -169,5 +170,6 @@ public interface IPageLinkGenerator extends ILinkGenerator, IDetachable, IBasicP
    *
    * @return this (chainable method)
    */
+  @Override
   IPageLinkGenerator bypassPermissions();
 }

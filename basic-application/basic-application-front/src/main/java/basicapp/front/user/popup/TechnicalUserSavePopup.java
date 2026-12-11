@@ -187,7 +187,7 @@ public class TechnicalUserSavePopup extends AbstractAjaxModalPopupPanel<User> {
                 throw TechnicalUserDetailPage.MAPPER
                     .ignoreParameter2()
                     .map(userModel)
-                    .newRestartResponseException();
+                    .restartResponseException();
               } else {
                 if (authenticatedUser != null
                     && authenticatedUser.equals(user)
