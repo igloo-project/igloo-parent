@@ -2,6 +2,18 @@
 <suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
 
   <!--                                                              -->
+  <!--                    IGLOO (version à définir)                 -->
+  <!--                                                              -->
+
+  <suppress>
+    <notes><![CDATA[
+    file name: jackson-databind-3.2.4.jar
+    NON IMPACTÉ : Aucun projet ne désérialise d'entrée externe vers un type polymorphe dont l'identifiant de type peut arriver en dernier : le typage par défaut d'Igloo utilise WRAPPER_ARRAY sur des données produites par l'application, et les autres usages polymorphes (silib OIDC, ordo-plus Digitec) portent sur des données écrites par le serveur ou sérialisées seulement. Corrigé Igloo (version à définir) (jackson-databind 3.3.1).
+    ]]></notes>
+    <packageUrl regex="true">^pkg:maven/(com\.fasterxml|tools)\.jackson.*$</packageUrl>
+    <cve>CVE-2026-142546</cve>
+  </suppress>
+  <!--                                                              -->
   <!--                    IGLOO 7.12.0                               -->
   <!--                                                              -->
   
