@@ -19,6 +19,7 @@ import org.iglooproject.commons.util.fieldpath.FieldPath;
 import org.iglooproject.jpa.more.rendering.IRenderable;
 import org.iglooproject.jpa.more.rendering.RenderableTypes;
 import org.iglooproject.jpa.more.rendering.service.IRendererService;
+import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionBypassPage;
 import org.iglooproject.wicket.more.notification.service.IWicketContextProvider;
 import org.iglooproject.wicket.more.rendering.EnumRenderer;
 import org.javatuples.Triplet;
@@ -251,15 +252,7 @@ public class RendererServiceImpl implements IRendererService, IRendererRegistry 
       return new StringResourceModel(resourceKey)
           .setModel(modelParameter)
           .setParameters(positionalParameters)
-          .wrapOnAssignment(
-              new WebPage() {
-                private static final long serialVersionUID = 1L;
-
-                @Override
-                public Locale getLocale() {
-                  return locale;
-                }
-              })
+          .wrapOnAssignment(new LocalizationPage(locale))
           .getObject();
     }
   }
@@ -280,6 +273,22 @@ public class RendererServiceImpl implements IRendererService, IRendererRegistry 
           .getConverterLocator()
           .getConverter(clazz)
           .convertToString(value, locale != null ? locale : Session.get().getLocale());
+    }
+  }
+
+  private static class LocalizationPage extends WebPage implements IPageLinkPermissionBypassPage {
+
+    private static final long serialVersionUID = 1L;
+
+    private final Locale locale;
+
+    private LocalizationPage(Locale locale) {
+      this.locale = locale;
+    }
+
+    @Override
+    public Locale getLocale() {
+      return locale;
     }
   }
 }
