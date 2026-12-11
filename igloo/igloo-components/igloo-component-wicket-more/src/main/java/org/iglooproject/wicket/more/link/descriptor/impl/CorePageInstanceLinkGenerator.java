@@ -177,7 +177,7 @@ public class CorePageInstanceLinkGenerator implements IPageLinkGenerator {
   }
 
   @Override
-  public RestartResponseException newRestartResponseException()
+  public RestartResponseException restartResponseException()
       throws LinkInvalidTargetRuntimeException {
     return new RestartResponseException(getValidPageInstance());
   }

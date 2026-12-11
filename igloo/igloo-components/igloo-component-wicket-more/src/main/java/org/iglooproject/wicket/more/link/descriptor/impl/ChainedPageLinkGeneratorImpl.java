@@ -64,11 +64,11 @@ public class ChainedPageLinkGeneratorImpl extends AbstractChainedLinkGenerator<I
   }
 
   @Override
-  public RestartResponseException newRestartResponseException()
+  public RestartResponseException restartResponseException()
       throws LinkInvalidTargetRuntimeException,
           LinkParameterValidationRuntimeException,
           LinkParameterInjectionRuntimeException {
-    return delegate().newRestartResponseException();
+    return delegate().restartResponseException();
   }
 
   @Override

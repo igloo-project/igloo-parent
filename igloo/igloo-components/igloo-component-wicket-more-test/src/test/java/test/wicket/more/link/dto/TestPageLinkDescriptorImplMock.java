@@ -133,13 +133,11 @@ class TestPageLinkDescriptorImplMock {
   void testRestartResponseException_Enforce() {
     IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
-            .mapping(
-                m ->
-                    m.map(
-                        a ->
-                            a.name("id")
-                                .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
-                                .required()))
+            .mapping(m ->
+                m.map(a ->
+                    a.name("id")
+                        .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
+                        .required()))
             .enforce(d -> d.setId(1L))
             .build();
 
@@ -186,13 +184,11 @@ class TestPageLinkDescriptorImplMock {
   void testExtractOrRedirect_Ok() {
     IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
-            .mapping(
-                m ->
-                    m.map(
-                        a ->
-                            a.name("id")
-                                .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
-                                .required()))
+            .mapping(m ->
+                m.map(a ->
+                    a.name("id")
+                        .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
+                        .required()))
             .permission("READ")
             .build();
     when(permissionEvaluatorMock.hasPermission(any(TestLinkDataDto.class), eq("READ")))
@@ -208,13 +204,11 @@ class TestPageLinkDescriptorImplMock {
   void testExtractOrRedirect_Enforce() {
     IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
-            .mapping(
-                m ->
-                    m.map(
-                        a ->
-                            a.name("id")
-                                .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
-                                .required()))
+            .mapping(m ->
+                m.map(a ->
+                    a.name("id")
+                        .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
+                        .required()))
             .enforce(d -> d.setId(1L))
             .permission("READ")
             .build();
@@ -320,13 +314,11 @@ class TestPageLinkDescriptorImplMock {
   void testExtractOrRedirect_Invalid_RestartResponseException() {
     IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
-            .mapping(
-                m ->
-                    m.map(
-                        a ->
-                            a.name("id")
-                                .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
-                                .required()))
+            .mapping(m ->
+                m.map(a ->
+                    a.name("id")
+                        .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
+                        .required()))
             .permission("READ")
             .build();
 
@@ -353,13 +345,11 @@ class TestPageLinkDescriptorImplMock {
             .build();
     IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
-            .mapping(
-                m ->
-                    m.map(
-                        a ->
-                            a.name("id")
-                                .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
-                                .required()))
+            .mapping(m ->
+                m.map(a ->
+                    a.name("id")
+                        .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
+                        .required()))
             .permission("READ")
             .onInvalid(fallbackDescriptor::generator)
             .build();
@@ -383,13 +373,11 @@ class TestPageLinkDescriptorImplMock {
   void testExtractOrRedirect_InvalidErrorMessageKey_RestartResponseException() {
     IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
-            .mapping(
-                m ->
-                    m.map(
-                        a ->
-                            a.name("id")
-                                .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
-                                .required()))
+            .mapping(m ->
+                m.map(a ->
+                    a.name("id")
+                        .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
+                        .required()))
             .permission("READ")
             .onInvalid("test.linkDto.invalid")
             .build();
@@ -416,13 +404,11 @@ class TestPageLinkDescriptorImplMock {
             .build();
     IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
-            .mapping(
-                m ->
-                    m.map(
-                        a ->
-                            a.name("id")
-                                .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
-                                .required()))
+            .mapping(m ->
+                m.map(a ->
+                    a.name("id")
+                        .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
+                        .required()))
             .permission("READ")
             .onInvalid(fallbackDescriptor::generator, "test.linkDto.invalid")
             .build();

@@ -61,7 +61,7 @@ public class SidebarQuickSearchPanel extends Panel {
                                     searchUserModel.detach();
 
                                     if (linkDescriptor.isAccessible()) {
-                                      throw linkDescriptor.newRestartResponseException();
+                                      throw linkDescriptor.restartResponseException();
                                     }
                                   }
                                 }))

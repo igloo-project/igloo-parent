@@ -157,7 +157,7 @@ public class ConsoleMaintenanceTaskDetailPage extends ConsoleMaintenanceTaskTemp
                                                     "console.maintenance.task.detail.mainInformation.reload.success"));
                                         throw MAPPER
                                             .map(queuedTaskHolderModel)
-                                            .newRestartResponseException();
+                                            .restartResponseException();
                                       } catch (RestartResponseException e) {
                                         throw e;
                                       } catch (Exception e) {
@@ -198,7 +198,7 @@ public class ConsoleMaintenanceTaskDetailPage extends ConsoleMaintenanceTaskTemp
                                                     "console.maintenance.task.detail.mainInformation.cancel.success"));
                                         throw MAPPER
                                             .map(queuedTaskHolderModel)
-                                            .newRestartResponseException();
+                                            .restartResponseException();
                                       } catch (RestartResponseException e) {
                                         throw e;
                                       } catch (Exception e) {

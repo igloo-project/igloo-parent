@@ -70,7 +70,7 @@ public abstract class MainTemplate extends AbstractWebPageTemplate {
     if (BasicApplicationSession.get().getOriginalAuthentication() == null
         && securityManagementController.isPasswordExpired(
             BasicApplicationSession.get().getUser())) {
-      throw SecurityPasswordExpirationPage.linkDescriptor().newRestartResponseException();
+      throw SecurityPasswordExpirationPage.linkDescriptor().restartResponseException();
     }
 
     add(
@@ -108,7 +108,7 @@ public abstract class MainTemplate extends AbstractWebPageTemplate {
   protected List<NavigationMenuItem> getMainNav() {
     return List.of(
         BasicApplicationApplication.get()
-            .getHomePageLinkDescriptor()
+            .getHomePageLinkGenerator()
             .navigationMenuItem(new ResourceModel("navigation.home"))
             .iconClasses(Model.of("fa fa-fw fa-home")),
         ReferenceDataPage.linkDescriptor()

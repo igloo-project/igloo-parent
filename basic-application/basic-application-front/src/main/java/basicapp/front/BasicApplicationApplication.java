@@ -79,6 +79,8 @@ import org.iglooproject.jpa.more.business.history.model.embeddable.HistoryValue;
 import org.iglooproject.spring.property.service.IPropertyService;
 import org.iglooproject.wicket.more.application.CoreWicketAuthenticatedApplication;
 import org.iglooproject.wicket.more.console.common.model.ConsoleMenuSection;
+import org.iglooproject.wicket.more.link.descriptor.IPageLinkDescriptor;
+import org.iglooproject.wicket.more.link.descriptor.builder.LinkDescriptorBuilder;
 import org.iglooproject.wicket.more.link.descriptor.parameter.CommonParameters;
 import org.iglooproject.wicket.more.markup.html.pages.monitoring.DatabaseMonitoringPage;
 import org.iglooproject.wicket.more.rendering.BooleanRenderer;
@@ -295,7 +297,17 @@ public class BasicApplicationApplication extends CoreWicketAuthenticatedApplicat
   }
 
   @Override
+  public IPageLinkDescriptor getHomePageLinkGenerator() {
+    return LinkDescriptorBuilder.start().page(getHomePage());
+  }
+
+  @Override
   public Class<? extends WebPage> getSignInPageClass() {
     return SignInPage.class;
+  }
+
+  @Override
+  public IPageLinkDescriptor getSignInPageLinkGenerator() {
+    return LinkDescriptorBuilder.start().page(getSignInPageClass());
   }
 }

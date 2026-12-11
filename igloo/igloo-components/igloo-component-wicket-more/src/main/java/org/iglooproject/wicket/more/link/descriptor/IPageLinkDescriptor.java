@@ -23,7 +23,7 @@ public interface IPageLinkDescriptor
     extends ILinkDescriptor, IPageLinkGenerator, IPageLinkParametersExtractor, IDetachable {
 
   /**
-   * Attempts to validate the underlying models, {@link #newRestartResponseException() throwing a
+   * Attempts to validate the underlying models, {@link #restartResponseException() throwing a
    * RestartResponseException} with the provided fallback link if any {@link Exception} is caught.
    *
    * <p>If an exception is caught, it is {@link Logger logged} at error level on the {@link
@@ -34,7 +34,7 @@ public interface IPageLinkDescriptor
   void checkModelsSafely(IPageLinkGenerator fallbackLink);
 
   /**
-   * Attempts to validate the underlying models, {@link #newRestartResponseException() throwing a
+   * Attempts to validate the underlying models, {@link #restartResponseException() throwing a
    * RestartResponseException} with the provided fallback link if any {@link Exception} is caught.
    * The provided error message is added to the session.
    *

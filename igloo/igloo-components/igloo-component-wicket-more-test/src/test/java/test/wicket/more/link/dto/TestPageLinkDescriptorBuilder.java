@@ -17,8 +17,7 @@ class TestPageLinkDescriptorBuilder {
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new);
 
     assertThatNullPointerException()
-        .isThrownBy(
-            () -> builder.onInvalid((SerializableSupplier2<IPageLinkGenerator<?>>) null));
+        .isThrownBy(() -> builder.onInvalid((SerializableSupplier2<IPageLinkGenerator<?>>) null));
   }
 
   @Test

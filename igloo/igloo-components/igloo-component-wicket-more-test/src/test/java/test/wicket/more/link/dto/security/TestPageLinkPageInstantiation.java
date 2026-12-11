@@ -54,13 +54,12 @@ class TestPageLinkPageInstantiation {
 
   @Test
   void testInstantiate_IllegalStateException() {
-    assertThatThrownBy(
-            () ->
-                PageLinkPageInstantiation.instantiate(
-                    TestLinkDtoPage.class,
-                    () -> {
-                      throw new IllegalStateException();
-                    }))
+    assertThatThrownBy(() ->
+            PageLinkPageInstantiation.instantiate(
+                TestLinkDtoPage.class,
+                () -> {
+                  throw new IllegalStateException();
+                }))
         .isInstanceOf(IllegalStateException.class);
     assertThat(PageLinkPageInstantiation.isInstantiatedByPageFactory(TestLinkDtoPage.class))
         .isFalse();

@@ -54,24 +54,20 @@ public class SecurityPasswordResetPage extends SecurityPasswordTemplate {
         .map(userModel, tokenModel)
         .extractSafely(
             parameters,
-            BasicApplicationApplication.get().getHomePageLinkDescriptor(),
+            BasicApplicationApplication.get().getHomePageLinkGenerator(),
             getString("common.error.unexpected"));
 
     if (!tokenModel
         .getObject()
         .equals(userModel.getObject().getPasswordRecoveryRequest().getToken())) {
       Session.get().error(getString("security.password.reset.wrongToken"));
-      throw BasicApplicationApplication.get()
-          .getHomePageLinkDescriptor()
-          .newRestartResponseException();
+      throw BasicApplicationApplication.get().getHomePageLinkGenerator().restartResponseException();
     }
 
     if (securityManagementControllerService.isPasswordRecoveryRequestExpired(
         userModel.getObject())) {
       BasicApplicationSession.get().error(getString("security.password.reset.expired"));
-      throw BasicApplicationApplication.get()
-          .getHomePageLinkDescriptor()
-          .newRestartResponseException();
+      throw BasicApplicationApplication.get().getHomePageLinkGenerator().restartResponseException();
     }
   }
 

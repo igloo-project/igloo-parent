@@ -120,15 +120,14 @@ class PageLinkDescriptorImpl<P extends Page, D extends ILinkDataDto>
 
     private PageLinkGenerator(SerializableConsumer<D> customizer) {
       this.dataDtoModel =
-          LoadableDetachableModel.of(
-              () -> {
-                D dataDto = dataDtoFactory.get();
-                if (dataDto != null) {
-                  customizer.accept(dataDto);
-                  enforcer.accept(dataDto);
-                }
-                return dataDto;
-              });
+          LoadableDetachableModel.of(() -> {
+            D dataDto = dataDtoFactory.get();
+            if (dataDto != null) {
+              customizer.accept(dataDto);
+              enforcer.accept(dataDto);
+            }
+            return dataDto;
+          });
       Injector.get().inject(this);
     }
 

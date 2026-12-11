@@ -53,10 +53,9 @@ public class PageLinkPermissionAuthorizationStrategy implements IAuthorizationSt
         .getDescriptor(componentClass.asSubclass(Page.class))
         .map(_ -> PageLinkPageInstantiation.isInstantiatedByPageFactory(componentClass))
         // Page without descriptor (Wicket page / Igloo Pages)
-        .orElseGet(
-            () ->
-                IPageLinkPermissionBypassPage.class.isAssignableFrom(componentClass)
-                    || componentClass.getName().startsWith("org.apache.wicket."));
+        .orElseGet(() ->
+            IPageLinkPermissionBypassPage.class.isAssignableFrom(componentClass)
+                || componentClass.getName().startsWith("org.apache.wicket."));
   }
 
   @Override

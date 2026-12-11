@@ -2,10 +2,7 @@ package org.iglooproject.wicket.more.link.dto;
 
 import java.util.Objects;
 import java.util.function.Consumer;
-import org.apache.wicket.Application;
 import org.apache.wicket.Page;
-import org.apache.wicket.RestartResponseException;
-import org.apache.wicket.authorization.UnauthorizedInstantiationException;
 import org.danekja.java.util.function.serializable.SerializableConsumer;
 import org.iglooproject.functional.SerializableFunction2;
 import org.iglooproject.functional.SerializableSupplier2;

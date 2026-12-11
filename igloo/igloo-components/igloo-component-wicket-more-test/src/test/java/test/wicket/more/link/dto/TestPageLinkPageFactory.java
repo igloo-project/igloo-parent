@@ -75,13 +75,11 @@ class TestPageLinkPageFactory {
     PageLinkDescriptorRegistry registry = new PageLinkDescriptorRegistry();
     registry.register(
         PageLinkDescriptorBuilder.create(TestLinkDtoDataPage.class, TestLinkDataDto::new)
-            .mapping(
-                m ->
-                    m.map(
-                        a ->
-                            a.name("id")
-                                .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
-                                .required()))
+            .mapping(m ->
+                m.map(a ->
+                    a.name("id")
+                        .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
+                        .required()))
             .build());
     PageLinkPageFactory pageFactory = new PageLinkPageFactory(registry);
 

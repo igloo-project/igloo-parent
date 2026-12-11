@@ -12,6 +12,6 @@ public class NavbarPanel extends AbstractNavbarPanel {
   public NavbarPanel(String id, Supplier<Class<? extends WebPage>> firstMenuPageSupplier) {
     super(id);
 
-    add(BasicApplicationApplication.get().getHomePageLinkDescriptor().link("home"));
+    add(BasicApplicationApplication.get().getHomePageLinkGenerator().link("home"));
   }
 }

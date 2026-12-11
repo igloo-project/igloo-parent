@@ -32,13 +32,12 @@ public final class LinkDataDtoMappings<D> implements Serializable {
 
   public PageParameters toPageParameters(D dataDto) {
     PageParameters pageParameters = new PageParameters();
-    entries.forEach(
-        entry -> {
-          String value = entry.serializer().apply(dataDto);
-          if (value != null) {
-            pageParameters.add(entry.paramName(), value);
-          }
-        });
+    entries.forEach(entry -> {
+      String value = entry.serializer().apply(dataDto);
+      if (value != null) {
+        pageParameters.add(entry.paramName(), value);
+      }
+    });
     return pageParameters;
   }
 

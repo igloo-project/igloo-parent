@@ -10,6 +10,6 @@ public class SidebarNavbarPanel extends Panel {
   public SidebarNavbarPanel(String id) {
     super(id);
 
-    add(BasicApplicationApplication.get().getHomePageLinkDescriptor().link("home"));
+    add(BasicApplicationApplication.get().getHomePageLinkGenerator().link("home"));
   }
 }
