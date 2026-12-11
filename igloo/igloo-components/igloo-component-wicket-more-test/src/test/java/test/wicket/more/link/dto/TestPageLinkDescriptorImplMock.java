@@ -3,16 +3,18 @@ package test.wicket.more.link.dto;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.util.concurrent.atomic.AtomicLong;
 import org.apache.wicket.RestartResponseException;
 import org.apache.wicket.authorization.UnauthorizedInstantiationException;
 import org.apache.wicket.core.request.handler.RenderPageRequestHandler;
 import org.apache.wicket.feedback.FeedbackMessage;
-import org.apache.wicket.model.Model;
 import org.apache.wicket.request.IRequestHandlerDelegate;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.spring.injection.annot.SpringComponentInjector;
@@ -20,6 +22,7 @@ import org.apache.wicket.spring.test.ApplicationContextMock;
 import org.apache.wicket.util.tester.WicketTester;
 import org.iglooproject.wicket.more.link.dto.PageLinkDescriptorBuilder;
 import org.iglooproject.wicket.more.link.dto.base.IPageLinkDescriptor;
+import org.iglooproject.wicket.more.link.dto.base.IPageLinkGenerator;
 import org.iglooproject.wicket.more.link.dto.dto.AccessibleLinkDataDto;
 import org.iglooproject.wicket.more.link.dto.exception.PageLinkUnauthorizedException;
 import org.iglooproject.wicket.more.link.dto.security.IPageLinkPermissionEvaluator;
@@ -64,10 +67,93 @@ class TestPageLinkDescriptorImplMock {
             .permission("READ")
             .build();
 
-    boolean result = descriptor.generator(Model.of(new AccessibleLinkDataDto())).isValid();
+    boolean result = descriptor.generator().isValid();
 
     verify(permissionEvaluatorMock, never()).hasPermission(any(), any());
     assertThat(result).isTrue();
+  }
+
+  @Test
+  void testIsValid_Customizer() {
+    IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
+        PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
+            .permission("READ")
+            .build();
+    when(permissionEvaluatorMock.hasPermission(any(TestLinkDataDto.class), eq("READ")))
+        .thenReturn(true);
+
+    boolean result = descriptor.generator(d -> d.setId(2L)).isValid();
+
+    verify(permissionEvaluatorMock)
+        .hasPermission(argThat(d -> ((TestLinkDataDto) d).getId().equals(2L)), eq("READ"));
+    assertThat(result).isTrue();
+  }
+
+  @Test
+  void testDetach_Customizer() {
+    IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
+        PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
+            .permission("READ")
+            .build();
+    when(permissionEvaluatorMock.hasPermission(any(TestLinkDataDto.class), eq("READ")))
+        .thenReturn(true);
+    AtomicLong id = new AtomicLong(2L);
+    IPageLinkGenerator<TestLinkDtoPage> generator = descriptor.generator(d -> d.setId(id.get()));
+    generator.isValid();
+    id.set(3L);
+
+    generator.isValid();
+    generator.detach();
+    generator.isValid();
+
+    verify(permissionEvaluatorMock, times(2))
+        .hasPermission(argThat(d -> ((TestLinkDataDto) d).getId().equals(2L)), eq("READ"));
+    verify(permissionEvaluatorMock)
+        .hasPermission(argThat(d -> ((TestLinkDataDto) d).getId().equals(3L)), eq("READ"));
+  }
+
+  @Test
+  void testIsValid_Enforce() {
+    IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
+        PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
+            .enforce(d -> d.setId(1L))
+            .permission("READ")
+            .build();
+    when(permissionEvaluatorMock.hasPermission(any(TestLinkDataDto.class), eq("READ")))
+        .thenReturn(true);
+
+    boolean result = descriptor.generator().isValid();
+
+    verify(permissionEvaluatorMock)
+        .hasPermission(argThat(d -> ((TestLinkDataDto) d).getId().equals(1L)), eq("READ"));
+    assertThat(result).isTrue();
+  }
+
+  @Test
+  void testRestartResponseException_Enforce() {
+    IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
+        PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
+            .mapping(
+                m ->
+                    m.map(
+                        a ->
+                            a.name("id")
+                                .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
+                                .required()))
+            .enforce(d -> d.setId(1L))
+            .build();
+
+    RestartResponseException result =
+        descriptor.generator(d -> d.setId(2L)).restartResponseException();
+
+    assertThat(
+            ((RenderPageRequestHandler)
+                    ((IRequestHandlerDelegate) result.getReplacementRequestHandler())
+                        .getDelegateHandler())
+                .getPageParameters()
+                .get("id")
+                .toLongObject())
+        .isEqualTo(1L);
   }
 
   @Test
@@ -119,6 +205,29 @@ class TestPageLinkDescriptorImplMock {
   }
 
   @Test
+  void testExtractOrRedirect_Enforce() {
+    IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
+        PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
+            .mapping(
+                m ->
+                    m.map(
+                        a ->
+                            a.name("id")
+                                .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
+                                .required()))
+            .enforce(d -> d.setId(1L))
+            .permission("READ")
+            .build();
+    when(permissionEvaluatorMock.hasPermission(any(TestLinkDataDto.class), eq("READ")))
+        .thenReturn(true);
+
+    TestLinkDataDto result = descriptor.extractOrRedirect(new PageParameters().add("id", 12L));
+
+    verify(permissionEvaluatorMock).hasPermission(result, "READ");
+    assertThat(result.getId()).isEqualTo(1L);
+  }
+
+  @Test
   void testExtractOrRedirect_Unauthorized_UnauthorizedInstantiationException() {
     IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
@@ -142,8 +251,7 @@ class TestPageLinkDescriptorImplMock {
     IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
             .permission("READ")
-            .onUnauthorized(
-                () -> fallbackDescriptor.generator(Model.of(new AccessibleLinkDataDto())))
+            .onUnauthorized(fallbackDescriptor::generator)
             .build();
     when(permissionEvaluatorMock.hasPermission(any(TestLinkDataDto.class), eq("READ")))
         .thenReturn(false);
@@ -188,9 +296,7 @@ class TestPageLinkDescriptorImplMock {
     IPageLinkDescriptor<TestLinkDtoPage, TestLinkDataDto> descriptor =
         PageLinkDescriptorBuilder.create(TestLinkDtoPage.class, TestLinkDataDto::new)
             .permission("READ")
-            .onUnauthorized(
-                () -> fallbackDescriptor.generator(Model.of(new AccessibleLinkDataDto())),
-                "test.linkDto.unauthorized")
+            .onUnauthorized(fallbackDescriptor::generator, "test.linkDto.unauthorized")
             .build();
     when(permissionEvaluatorMock.hasPermission(any(TestLinkDataDto.class), eq("READ")))
         .thenReturn(false);
@@ -255,7 +361,7 @@ class TestPageLinkDescriptorImplMock {
                                 .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
                                 .required()))
             .permission("READ")
-            .onInvalid(() -> fallbackDescriptor.generator(Model.of(new AccessibleLinkDataDto())))
+            .onInvalid(fallbackDescriptor::generator)
             .build();
 
     assertThatThrownBy(() -> descriptor.extractOrRedirect(new PageParameters()))
@@ -318,9 +424,7 @@ class TestPageLinkDescriptorImplMock {
                                 .mapLong(TestLinkDataDto::getId, TestLinkDataDto::setId)
                                 .required()))
             .permission("READ")
-            .onInvalid(
-                () -> fallbackDescriptor.generator(Model.of(new AccessibleLinkDataDto())),
-                "test.linkDto.invalid")
+            .onInvalid(fallbackDescriptor::generator, "test.linkDto.invalid")
             .build();
 
     assertThatThrownBy(() -> descriptor.extractOrRedirect(new PageParameters()))
