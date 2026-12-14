@@ -2,9 +2,11 @@ package org.iglooproject.wicket.more.link.dto;
 
 import igloo.wicket.model.Detachables;
 import java.util.Objects;
+import org.apache.wicket.Application;
 import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseException;
 import org.apache.wicket.WicketRuntimeException;
+import org.apache.wicket.authorization.UnauthorizedInstantiationException;
 import org.apache.wicket.injection.Injector;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.LoadableDetachableModel;
