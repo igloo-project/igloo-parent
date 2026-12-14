@@ -13,8 +13,8 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.slf4j.MDC;
 
 /**
- * Puts the normalized url of the requested page in the {@link MDC}, e.g. <code>/user/{id}/</code>
- * for <code>/user/12/</code>, so that logs can be filtered by page whatever the parameter values.
+ * Puts the normalized url of the requested page in the {@link MDC}, e.g. <code>/user/{id}</code>
+ * for <code>/user/12</code>, so that logs can be filtered by page whatever the parameter values.
  */
 public class MdcRequestCycleListener implements IRequestCycleListener {
 

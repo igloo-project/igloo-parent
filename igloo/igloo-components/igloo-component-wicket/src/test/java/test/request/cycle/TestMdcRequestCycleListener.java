@@ -40,6 +40,19 @@ class TestMdcRequestCycleListener {
   }
 
   @Test
+  void testOnRequestHandlerResolved_NoTrailingSlash() {
+    WicketTester tester = new WicketTester();
+    MountedMapper mapper = tester.getApplication().mountPage("/test/${id}", DummyHomePage.class);
+    IRequestHandler handler = mapper.mapRequest(new MockWebRequest(Url.parse("test/12")));
+    MdcRequestCycleListener listener = new MdcRequestCycleListener();
+
+    listener.onRequestHandlerResolved(tester.getRequestCycle(), handler);
+    tester.destroy();
+
+    assertThat(MDC.get(MdcRequestCycleListener.MDC_URL_NORMALIZE_KEY)).isEqualTo("/test/{id}");
+  }
+
+  @Test
   void testOnRequestHandlerResolved_MdcNotNull() {
     MDC.put(MdcRequestCycleListener.MDC_URL_NORMALIZE_KEY, "/test/{id}");
     MdcRequestCycleListener listener = new MdcRequestCycleListener();
