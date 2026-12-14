@@ -45,6 +45,7 @@ import org.hibernate.search.mapper.pojo.mapping.definition.annotation.KeywordFie
 import org.iglooproject.commons.util.collections.CollectionUtils;
 import org.iglooproject.functional.Joiners;
 import org.iglooproject.jpa.business.generic.model.GenericEntity;
+import org.iglooproject.jpa.more.business.history.annotation.HistoryResourceKey;
 import org.iglooproject.jpa.more.business.history.model.embeddable.HistoryEventSummary;
 import org.iglooproject.jpa.search.bridge.GenericEntityIdBridge;
 import org.iglooproject.jpa.security.business.user.model.IUser;
@@ -55,6 +56,7 @@ import org.iglooproject.spring.util.StringUtils;
 @Bindable
 @Cacheable
 @Entity(name = "user_")
+@HistoryResourceKey("user")
 public class User extends GenericEntity<Long, User> implements IUser, INotificationRecipient {
 
   private static final long serialVersionUID = 1L;
