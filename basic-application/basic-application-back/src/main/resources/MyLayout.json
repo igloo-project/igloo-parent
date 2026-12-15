@@ -32,7 +32,7 @@
   },
   "urlNormalize": {
     "$resolver": "mdc",
-    "key": "ow-url-normalize"
+    "key": "url-normalize"
   },
   "requestId": {
     "$resolver": "mdc",

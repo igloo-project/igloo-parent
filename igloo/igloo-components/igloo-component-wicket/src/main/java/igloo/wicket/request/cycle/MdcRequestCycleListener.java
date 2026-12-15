@@ -10,6 +10,8 @@ import org.apache.wicket.request.cycle.IRequestCycleListener;
 import org.apache.wicket.request.cycle.RequestCycle;
 import org.apache.wicket.request.mapper.parameter.INamedParameters;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 
 /**
@@ -18,7 +20,9 @@ import org.slf4j.MDC;
  */
 public class MdcRequestCycleListener implements IRequestCycleListener {
 
-  public static final String MDC_URL_NORMALIZE_KEY = "ow-url-normalize";
+  public static final String MDC_URL_NORMALIZE_KEY = "url-normalize";
+
+  private static final Logger LOGGER = LoggerFactory.getLogger(MdcRequestCycleListener.class);
 
   /**
    * A single request can chain several handlers (e.g. a form submit followed by a setResponsePage),
@@ -37,30 +41,44 @@ public class MdcRequestCycleListener implements IRequestCycleListener {
    */
   @Override
   public void onRequestHandlerResolved(RequestCycle cycle, IRequestHandler handler) {
-    if (MDC.get(MDC_URL_NORMALIZE_KEY) == null
-        && handler instanceof IPageClassRequestHandler pageClassRequestHandler) {
-      // Keep only the parameters read from the url path and replace each value by its name
-      // (id=12 becomes id={id}).
-      PageParameters placeholders =
-          Optional.ofNullable(pageClassRequestHandler.getPageParameters()).stream()
-              .flatMap(
-                  parameters -> parameters.getAllNamedByType(INamedParameters.Type.PATH).stream())
-              .collect(
-                  PageParameters::new,
-                  (parameters, pair) ->
-                      parameters.add(pair.getKey(), "{%s}".formatted(pair.getKey())),
-                  PageParameters::mergeWith);
-      // Wicket then builds the url of the page as it does for a link: the mount path if the page
-      // is mounted, /wicket/bookmarkable/<class name> otherwise.
-      MDC.put(
-          MDC_URL_NORMALIZE_KEY,
-          cycle
-              .mapUrlFor(
-                  new BookmarkablePageRequestHandler(
-                      new PageProvider(pageClassRequestHandler.getPageClass(), placeholders)))
-              .getSegments()
-              .stream()
-              .collect(Collectors.joining("/", "/", "")));
+    try {
+      if (MDC.get(MDC_URL_NORMALIZE_KEY) == null
+          && handler instanceof IPageClassRequestHandler pageClassRequestHandler) {
+        // Keep only the parameters read from the url path and replace each value by its name
+        // (id=12 becomes id={id}).
+        PageParameters placeholders =
+            Optional.ofNullable(pageClassRequestHandler.getPageParameters()).stream()
+                .flatMap(
+                    parameters -> parameters.getAllNamedByType(INamedParameters.Type.PATH).stream())
+                .collect(
+                    PageParameters::new,
+                    (parameters, pair) ->
+                        parameters.add(pair.getKey(), "{%s}".formatted(pair.getKey())),
+                    PageParameters::mergeWith);
+        // Wicket is then used to generate the url of the page from its class and the normalized
+        // parameters (/wicket/bookmarkable/<class name> if the page is not mounted).
+        MDC.put(
+            MDC_URL_NORMALIZE_KEY,
+            cycle
+                .mapUrlFor(
+                    new BookmarkablePageRequestHandler(
+                        new PageProvider(pageClassRequestHandler.getPageClass(), placeholders)))
+                .getSegments()
+                .stream()
+                .collect(Collectors.joining("/", "/", "")));
+      }
+    } catch (RuntimeException e) {
+      LOGGER.warn(
+          "Unable to normalize the url of the page {}",
+          Optional.ofNullable(handler)
+              .filter(IPageClassRequestHandler.class::isInstance)
+              .map(IPageClassRequestHandler.class::cast)
+              .map(IPageClassRequestHandler::getPageClass)
+              .map(Class::getName)
+              .or(() -> Optional.ofNullable(handler).map(Object::getClass).map(Class::getName))
+              .orElse("unknown"),
+          e);
+      MDC.put(MDC_URL_NORMALIZE_KEY, "Unresolved url");
     }
   }
 
