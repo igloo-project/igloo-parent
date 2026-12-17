@@ -1,5 +1,7 @@
 package igloo.loginmdc.annotation;
 
+import static org.springframework.core.Ordered.HIGHEST_PRECEDENCE;
+
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Optional;
@@ -14,6 +16,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.context.annotation.Scope;
 import org.springframework.core.annotation.AnnotatedElementUtils;
+import org.springframework.core.annotation.Order;
 import org.springframework.expression.common.TemplateParserContext;
 import org.springframework.expression.spel.standard.SpelExpressionParser;
 import org.springframework.expression.spel.support.StandardEvaluationContext;
@@ -23,6 +26,7 @@ import org.springframework.util.StringUtils;
 
 @Aspect
 @Scope
+@Order(HIGHEST_PRECEDENCE)
 public class LogExecutionContributor {
 
   private static final String LOG4J_EXECUTION_TIME_MAP_KEY = "execution-time";

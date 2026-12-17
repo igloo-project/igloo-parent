@@ -11,7 +11,6 @@ import org.springframework.core.annotation.Order;
 public class BasicApplicationBackLoggerConfig {
 
   @Bean
-  @Order(HIGHEST_PRECEDENCE)
   public LogExecutionContributor loginContributor() {
     return new LogExecutionContributor();
   }
