@@ -2,6 +2,7 @@ package basicapp.back.business.role.service;
 
 import basicapp.back.business.role.dao.IRoleDao;
 import basicapp.back.business.role.model.Role;
+import igloo.loginmdc.annotation.LogExecution;
 import java.util.Objects;
 import org.iglooproject.jpa.business.generic.service.GenericEntityServiceImpl;
 import org.iglooproject.jpa.exception.SecurityServiceException;
@@ -19,6 +20,7 @@ public class RoleServiceImpl extends GenericEntityServiceImpl<Long, Role> implem
   }
 
   @Override
+  @LogExecution
   public void saveRole(Role role) throws ServiceException, SecurityServiceException {
     Objects.requireNonNull(role);
 

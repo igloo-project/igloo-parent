@@ -3,6 +3,7 @@ package basicapp.back.business.user.service.controller;
 import basicapp.back.business.common.model.EmailAddress;
 import basicapp.back.business.user.model.User;
 import basicapp.back.business.user.service.business.IUserService;
+import igloo.loginmdc.annotation.LogExecution;
 import org.iglooproject.jpa.exception.SecurityServiceException;
 import org.iglooproject.jpa.exception.ServiceException;
 import org.springframework.stereotype.Service;
@@ -17,28 +18,33 @@ public class UserControllerServiceImpl implements IUserControllerService {
   }
 
   @Override
+  @LogExecution
   public void saveBasicUser(User user, String password)
       throws SecurityServiceException, ServiceException {
     userService.saveBasicUser(user, password);
   }
 
   @Override
+  @LogExecution
   public void saveTechnicalUser(User user, String password)
       throws SecurityServiceException, ServiceException {
     userService.saveTechnicalUser(user, password);
   }
 
   @Override
+  @LogExecution
   public void updateRoles(User user) throws SecurityServiceException, ServiceException {
     userService.updateRoles(user);
   }
 
   @Override
+  @LogExecution
   public void enable(User user) throws SecurityServiceException, ServiceException {
     userService.enable(user);
   }
 
   @Override
+  @LogExecution
   public void disable(User user) throws SecurityServiceException, ServiceException {
     userService.disable(user);
   }
@@ -54,6 +60,7 @@ public class UserControllerServiceImpl implements IUserControllerService {
   }
 
   @Override
+  @LogExecution
   public void initPasswordRecoveryRequest(EmailAddress emailAddress)
       throws SecurityServiceException, ServiceException {
     userService.initPasswordRecoveryRequest(emailAddress);

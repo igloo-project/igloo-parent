@@ -5,6 +5,7 @@ import basicapp.back.business.announcement.model.Announcement;
 import basicapp.back.business.history.service.IHistoryEventSummaryService;
 import basicapp.back.business.user.service.business.IUserService;
 import com.google.common.annotations.VisibleForTesting;
+import igloo.loginmdc.annotation.LogExecution;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -52,6 +53,7 @@ public class AnnouncementServiceImpl extends GenericEntityServiceImpl<Long, Anno
   }
 
   @Override
+  @LogExecution
   public void saveAnnouncement(Announcement announcement)
       throws ServiceException, SecurityServiceException {
     Objects.requireNonNull(announcement);
@@ -95,6 +97,7 @@ public class AnnouncementServiceImpl extends GenericEntityServiceImpl<Long, Anno
   }
 
   @Override
+  @LogExecution
   public void deleteAnnouncement(Announcement announcement)
       throws ServiceException, SecurityServiceException {
     Objects.requireNonNull(announcement);

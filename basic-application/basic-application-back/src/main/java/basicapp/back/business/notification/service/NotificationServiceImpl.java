@@ -1,6 +1,7 @@
 package basicapp.back.business.notification.service;
 
 import basicapp.back.business.user.model.User;
+import igloo.loginmdc.annotation.LogExecution;
 import java.time.Instant;
 import java.util.Date;
 import org.iglooproject.jpa.exception.ServiceException;
@@ -44,6 +45,7 @@ public class NotificationServiceImpl extends AbstractNotificationServiceImpl
   }
 
   @Override
+  @LogExecution
   public void sendUserPasswordRecoveryRequest(User user) throws ServiceException {
     try {
       Instant instant = Instant.now();

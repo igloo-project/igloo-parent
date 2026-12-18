@@ -14,6 +14,7 @@ import basicapp.back.business.user.model.atomic.UserType;
 import basicapp.back.security.service.IBasicApplicationAuthenticationService;
 import basicapp.back.security.service.ISecurityManagementService;
 import com.google.common.base.Preconditions;
+import igloo.loginmdc.annotation.LogExecution;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Locale;
@@ -90,6 +91,7 @@ public class UserServiceImpl extends GenericEntityServiceImpl<Long, User> implem
   }
 
   @Override
+  @LogExecution
   public void saveBasicUser(User user, String password)
       throws SecurityServiceException, ServiceException {
     user.setType(UserType.BASIC);
@@ -98,6 +100,7 @@ public class UserServiceImpl extends GenericEntityServiceImpl<Long, User> implem
   }
 
   @Override
+  @LogExecution
   public void saveTechnicalUser(User user, String password)
       throws SecurityServiceException, ServiceException {
     user.setType(UserType.TECHNICAL);
@@ -150,6 +153,7 @@ public class UserServiceImpl extends GenericEntityServiceImpl<Long, User> implem
   }
 
   @Override
+  @LogExecution
   public void setPassword(User user, String rawPassword)
       throws ServiceException, SecurityServiceException {
     Preconditions.checkArgument(StringUtils.hasText(rawPassword));
@@ -169,6 +173,7 @@ public class UserServiceImpl extends GenericEntityServiceImpl<Long, User> implem
   }
 
   @Override
+  @LogExecution
   public void initPasswordRecoveryRequest(EmailAddress emailAddress)
       throws SecurityServiceException, ServiceException {
     User user = getByEmailAddressCaseInsensitive(emailAddress);
@@ -184,6 +189,7 @@ public class UserServiceImpl extends GenericEntityServiceImpl<Long, User> implem
   }
 
   @Override
+  @LogExecution
   public void enable(User user) throws ServiceException, SecurityServiceException {
     Objects.requireNonNull(user);
     Preconditions.checkArgument(!user.isEnabled());
@@ -194,6 +200,7 @@ public class UserServiceImpl extends GenericEntityServiceImpl<Long, User> implem
   }
 
   @Override
+  @LogExecution
   public void disable(User user) throws ServiceException, SecurityServiceException {
     Objects.requireNonNull(user);
     Preconditions.checkArgument(user.isEnabled());
@@ -217,6 +224,7 @@ public class UserServiceImpl extends GenericEntityServiceImpl<Long, User> implem
   }
 
   @Override
+  @LogExecution
   public void updateRoles(User user) throws SecurityServiceException, ServiceException {
     Objects.requireNonNull(user);
     update(user);
