@@ -10,4 +10,9 @@ public class UserDifferenceServiceImpl extends AbstractConfiguredDifferenceServi
   public UserDifferenceServiceImpl(DifferenceFields fields) {
     super(fields);
   }
+
+  @Override
+  public String getEntityResourceKey() {
+    return ".user";
+  }
 }

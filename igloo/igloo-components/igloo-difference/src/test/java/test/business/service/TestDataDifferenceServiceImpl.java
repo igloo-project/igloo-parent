@@ -10,4 +10,9 @@ public class TestDataDifferenceServiceImpl extends AbstractConfiguredDifferenceS
   public TestDataDifferenceServiceImpl(DifferenceFields fields) {
     super(fields);
   }
+
+  @Override
+  public String getEntityResourceKey() {
+    return ".testData";
+  }
 }

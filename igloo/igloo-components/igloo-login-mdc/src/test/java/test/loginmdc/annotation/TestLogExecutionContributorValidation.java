@@ -56,96 +56,88 @@ class TestLogExecutionContributorValidation {
   void testAfterSingletonsInstantiated_JdkProxyMethodNotInInterface_IllegalStateException() {
     contextRunner
         .withBean(IMethodNotInInterfaceService.class, MethodNotInInterfaceServiceImpl::new)
-        .run(
-            context ->
-                assertThat(context)
-                    .getFailure()
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("MethodNotInInterfaceServiceImpl#methodNotInInterface()"));
+        .run(context ->
+            assertThat(context)
+                .getFailure()
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("MethodNotInInterfaceServiceImpl#methodNotInInterface()"));
   }
 
   @Test
   void testAfterSingletonsInstantiated_CglibProxyFinalMethod_IllegalStateException() {
     contextRunner
         .withBean(FinalMethodService.class, FinalMethodService::new)
-        .run(
-            context ->
-                assertThat(context)
-                    .getFailure()
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("FinalMethodService#finalMethod()"));
+        .run(context ->
+            assertThat(context)
+                .getFailure()
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("FinalMethodService#finalMethod()"));
   }
 
   @Test
   void testAfterSingletonsInstantiated_CglibProxyPrivateMethod_IllegalStateException() {
     contextRunner
         .withBean(PrivateMethodService.class, PrivateMethodService::new)
-        .run(
-            context ->
-                assertThat(context)
-                    .getFailure()
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("PrivateMethodService#privateMethod()"));
+        .run(context ->
+            assertThat(context)
+                .getFailure()
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("PrivateMethodService#privateMethod()"));
   }
 
   @Test
   void testAfterSingletonsInstantiated_CglibProxyStaticMethod_IllegalStateException() {
     contextRunner
         .withBean(StaticMethodService.class, StaticMethodService::new)
-        .run(
-            context ->
-                assertThat(context)
-                    .getFailure()
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("StaticMethodService#staticMethod()"));
+        .run(context ->
+            assertThat(context)
+                .getFailure()
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("StaticMethodService#staticMethod()"));
   }
 
   @Test
   void testAfterSingletonsInstantiated_AnnotationOnInterface_IllegalStateException() {
     contextRunner
         .withBean(IAnnotatedInterfaceService.class, AnnotatedInterfaceServiceImpl::new)
-        .run(
-            context ->
-                assertThat(context)
-                    .getFailure()
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("IAnnotatedInterfaceService"));
+        .run(context ->
+            assertThat(context)
+                .getFailure()
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("IAnnotatedInterfaceService"));
   }
 
   @Test
   void testAfterSingletonsInstantiated_AnnotationOnInterfaceMethod_IllegalStateException() {
     contextRunner
         .withBean(IAnnotatedInterfaceMethodService.class, AnnotatedInterfaceMethodServiceImpl::new)
-        .run(
-            context ->
-                assertThat(context)
-                    .getFailure()
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("IAnnotatedInterfaceMethodService#method()"));
+        .run(context ->
+            assertThat(context)
+                .getFailure()
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("IAnnotatedInterfaceMethodService#method()"));
   }
 
   @Test
   void testAfterSingletonsInstantiated_NotProxied_IllegalStateException() {
     contextRunner
         .withBean(INotProxiedService.class, NotProxiedServiceImpl::new)
-        .run(
-            context ->
-                assertThat(context)
-                    .getFailure()
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("NotProxiedServiceImpl#method()"));
+        .run(context ->
+            assertThat(context)
+                .getFailure()
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("NotProxiedServiceImpl#method()"));
   }
 
   @Test
   void testAfterSingletonsInstantiated_OverriddenWithoutAnnotation_IllegalStateException() {
     contextRunner
         .withBean(OverridingChildService.class, OverridingChildService::new)
-        .run(
-            context ->
-                assertThat(context)
-                    .getFailure()
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("AnnotatedParentService#method()"));
+        .run(context ->
+            assertThat(context)
+                .getFailure()
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("AnnotatedParentService#method()"));
   }
 
   @Test
@@ -153,13 +145,12 @@ class TestLogExecutionContributorValidation {
     contextRunner
         .withBean(IMethodNotInInterfaceService.class, MethodNotInInterfaceServiceImpl::new)
         .withBean(FinalMethodService.class, FinalMethodService::new)
-        .run(
-            context ->
-                assertThat(context)
-                    .getFailure()
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("MethodNotInInterfaceServiceImpl#methodNotInInterface()")
-                    .hasMessageContaining("FinalMethodService#finalMethod()"));
+        .run(context ->
+            assertThat(context)
+                .getFailure()
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("MethodNotInInterfaceServiceImpl#methodNotInInterface()")
+                .hasMessageContaining("FinalMethodService#finalMethod()"));
   }
 
   @Configuration
