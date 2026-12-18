@@ -70,34 +70,32 @@ public class PageLinkPageFactory implements IPageFactory {
         () ->
             // has constructor (PageParameters, Dto)
             Arrays.stream(pageClass.getDeclaredConstructors())
-                .filter(
-                    constructor ->
-                        constructor.getParameterCount() == 2
-                            && PageParameters.class.equals(constructor.getParameterTypes()[0])
-                            && constructor.getParameterTypes()[1].isInstance(dataDto))
+                .filter(constructor ->
+                    constructor.getParameterCount() == 2
+                        && PageParameters.class.equals(constructor.getParameterTypes()[0])
+                        && constructor.getParameterTypes()[1].isInstance(dataDto))
                 .findFirst()
-                .map(
-                    constructor -> {
-                      try {
-                        C page = pageClass.cast(constructor.newInstance(pageParameters, dataDto));
-                        // Same as DefaultPageFactory for any page it builds
-                        ((Page) page).setWasCreatedBookmarkable(true);
-                        return page;
-                      } catch (InvocationTargetException e) {
-                        // Same as DefaultPageFactory: redirects, authorization and markup errors
-                        // thrown by the page constructor are rethrown as is, for Wicket to handle
-                        if (e.getTargetException() instanceof ReplaceHandlerException
-                            || e.getTargetException() instanceof AuthorizationException
-                            || e.getTargetException() instanceof MarkupException) {
-                          throw (RuntimeException) e.getTargetException();
-                        }
-                        throw new WicketRuntimeException(
-                            "Can't instantiate page using constructor '" + constructor + "'.", e);
-                      } catch (ReflectiveOperationException e) {
-                        throw new WicketRuntimeException(
-                            "Can't instantiate page using constructor '" + constructor + "'.", e);
-                      }
-                    })
+                .map(constructor -> {
+                  try {
+                    C page = pageClass.cast(constructor.newInstance(pageParameters, dataDto));
+                    // Same as DefaultPageFactory for any page it builds
+                    ((Page) page).setWasCreatedBookmarkable(true);
+                    return page;
+                  } catch (InvocationTargetException e) {
+                    // Same as DefaultPageFactory: redirects, authorization and markup errors
+                    // thrown by the page constructor are rethrown as is, for Wicket to handle
+                    if (e.getTargetException() instanceof ReplaceHandlerException
+                        || e.getTargetException() instanceof AuthorizationException
+                        || e.getTargetException() instanceof MarkupException) {
+                      throw (RuntimeException) e.getTargetException();
+                    }
+                    throw new WicketRuntimeException(
+                        "Can't instantiate page using constructor '" + constructor + "'.", e);
+                  } catch (ReflectiveOperationException e) {
+                    throw new WicketRuntimeException(
+                        "Can't instantiate page using constructor '" + constructor + "'.", e);
+                  }
+                })
                 // No DTO constructor: the page is built as usual, its DTO having been checked
                 .orElseGet(() -> defaultPageFactory.newPage(pageClass, pageParameters)));
   }
@@ -110,12 +108,10 @@ public class PageLinkPageFactory implements IPageFactory {
     return (Page.class.isAssignableFrom(pageClass)
             && descriptorRegistry.getDescriptor(pageClass.asSubclass(Page.class)).isPresent()
             && Arrays.stream(pageClass.getDeclaredConstructors())
-                .anyMatch(
-                    constructor ->
-                        constructor.getParameterCount() == 2
-                            && PageParameters.class.equals(constructor.getParameterTypes()[0])
-                            && ILinkDataDto.class.isAssignableFrom(
-                                constructor.getParameterTypes()[1])))
+                .anyMatch(constructor ->
+                    constructor.getParameterCount() == 2
+                        && PageParameters.class.equals(constructor.getParameterTypes()[0])
+                        && ILinkDataDto.class.isAssignableFrom(constructor.getParameterTypes()[1])))
         || defaultPageFactory.isBookmarkable(pageClass);
   }
 }
