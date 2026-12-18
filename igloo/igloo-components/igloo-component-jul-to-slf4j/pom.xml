@@ -20,7 +20,7 @@
       </dependency>
       <dependency>
         <groupId>org.iglooproject</groupId>
-        <artifactId>dependencies-wicket</artifactId>
+        <artifactId>dependencies-spring</artifactId>
         <version>${igloo-maven.version}</version>
         <type>pom</type>
         <scope>import</scope>
