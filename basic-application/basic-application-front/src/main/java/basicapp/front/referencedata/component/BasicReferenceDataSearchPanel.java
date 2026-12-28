@@ -4,6 +4,7 @@ import basicapp.back.business.referencedata.model.ReferenceData;
 import basicapp.back.business.referencedata.search.BasicReferenceDataSort;
 import basicapp.back.util.binding.Bindings;
 import basicapp.front.referencedata.model.BasicReferenceDataDataProvider;
+import igloo.wicket.behavior.FormCancelDefaultSubmitBehavior;
 import igloo.wicket.feedback.FeedbackUtils;
 import igloo.wicket.markup.html.form.PageableSearchForm;
 import igloo.wicket.model.BindingModel;
@@ -42,7 +43,8 @@ public class BasicReferenceDataSearchPanel<T extends ReferenceData<? super T>> e
             target.add(table);
             FeedbackUtils.refreshFeedback(target, getPage());
           }
-        });
+        },
+        new FormCancelDefaultSubmitBehavior());
 
     form.add(
         new TextField<>(

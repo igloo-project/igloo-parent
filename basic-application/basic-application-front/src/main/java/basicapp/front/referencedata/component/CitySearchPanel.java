@@ -5,6 +5,7 @@ import basicapp.back.business.referencedata.model.City;
 import basicapp.back.business.referencedata.search.CitySort;
 import basicapp.back.util.binding.Bindings;
 import basicapp.front.referencedata.model.CityDataProvider;
+import igloo.wicket.behavior.FormCancelDefaultSubmitBehavior;
 import igloo.wicket.feedback.FeedbackUtils;
 import igloo.wicket.markup.html.form.PageableSearchForm;
 import igloo.wicket.model.BindingModel;
@@ -41,7 +42,8 @@ public class CitySearchPanel extends Panel {
             target.add(table);
             FeedbackUtils.refreshFeedback(target, getPage());
           }
-        });
+        },
+        new FormCancelDefaultSubmitBehavior());
 
     form.add(
         new TextField<>(
