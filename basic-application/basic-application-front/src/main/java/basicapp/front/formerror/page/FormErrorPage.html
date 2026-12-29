@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:extend>
+	<div class="content-header-section">
+		<div class="content-header-container">
+			<div class="content-header">
+				<h1 wicket:id="title" class="content-header-title" />
+				<div class="content-header-elements-section">
+					<div class="row g-2 align-items-center">
+						<div class="col-auto ms-auto">
+							<a wicket:id="reset" class="btn btn-outline-secondary">Réinitialiser la page</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="content-body-section">
+		<div class="content-body-container">
+			<div class="content-body">
+				<div class="row g-4">
+					<div wicket:id="fields" class="col-12"></div>
+					<div wicket:id="reminder" class="col-12"></div>
+					<div wicket:id="state" class="col-12"></div>
+					<div wicket:id="pageRefresh" class="col-12"></div>
+					<div wicket:id="nestedForms" class="col-xl-6"></div>
+					<div class="col-xl-6">
+						<div class="row g-4">
+							<div wicket:id="popups" class="col-12"></div>
+							<div wicket:id="ajax" class="col-12"></div>
+						</div>
+					</div>
+					<div wicket:id="repeaters" class="col-12"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</wicket:extend>
+</html>

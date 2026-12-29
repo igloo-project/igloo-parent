@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<head></head>
+<body>
+	<div wicket:id="feedback"></div>
+	<input wicket:id="alone" type="checkbox" />
+	<input wicket:id="aloneUpdated" type="text" />
+	<a wicket:id="link"></a>
+
+	<form wicket:id="fields">
+		<input wicket:id="text" type="text" class="form-control" />
+		<textarea wicket:id="textArea" class="form-control"></textarea>
+		<input wicket:id="password" type="password" class="form-control" />
+		<select wicket:id="select" class="form-control"></select>
+		<select wicket:id="select2" class="form-control"></select>
+		<select wicket:id="select2Multiple" class="form-control"></select>
+		<input wicket:id="checkBox" type="checkbox" class="form-check-input" />
+		<div wicket:id="radioGroup">
+			<input wicket:id="a" type="radio" class="form-check-input" />
+			<input wicket:id="b" type="radio" class="form-check-input" />
+		</div>
+		<wicket:container wicket:id="checkGroup">
+			<input wicket:id="a" type="checkbox" class="form-check-input" />
+			<input wicket:id="b" type="checkbox" class="form-check-input" />
+		</wicket:container>
+		<div wicket:id="panel"></div>
+		<vue-date-picker wicket:id="date"></vue-date-picker>
+		<input wicket:id="optional" type="text" />
+		<input wicket:id="disabled" type="text" />
+		<input wicket:id="hidden" type="text" />
+		<div wicket:id="elsewhere"></div>
+		<input wicket:id="radioElsewhere" type="radio" />
+		<button wicket:id="submit" type="submit"></button>
+		<button wicket:id="ajaxSubmit" type="button"></button>
+		<button wicket:id="ajaxSubmitWithoutProcessing" type="button"></button>
+	</form>
+
+	<form wicket:id="root">
+		<input wicket:id="text" type="text" />
+		<button wicket:id="submit" type="button"></button>
+		<form wicket:id="nested">
+			<input wicket:id="text" type="text" />
+			<button wicket:id="submit" type="button"></button>
+		</form>
+		<form wicket:id="independent">
+			<input wicket:id="text" type="text" />
+			<button wicket:id="submit" type="button"></button>
+			<button wicket:id="submitWithoutProcessing" type="button"></button>
+			<form wicket:id="nested">
+				<input wicket:id="text" type="text" />
+				<button wicket:id="submit" type="button"></button>
+			</form>
+		</form>
+		<form wicket:id="wrapper">
+			<input wicket:id="text" type="text" />
+			<button wicket:id="submit" type="button"></button>
+			<form wicket:id="nested">
+				<input wicket:id="text" type="text" />
+				<button wicket:id="submit" type="button"></button>
+			</form>
+		</form>
+	</form>
+
+	<form wicket:id="repeaters">
+		<div wicket:id="reused"><input wicket:id="text" type="text" /></div>
+		<div wicket:id="recreated"><input wicket:id="text" type="text" /></div>
+		<div wicket:id="listView"><input wicket:id="text" type="text" /></div>
+		<button wicket:id="submit" type="button"></button>
+		<button wicket:id="submitWithRefresh" type="button"></button>
+		<button wicket:id="plainSubmit" type="submit"></button>
+		<button wicket:id="refreshWithoutProcessing" type="button"></button>
+	</form>
+
+	<form wicket:id="updating">
+		<input wicket:id="text" type="text" />
+		<input wicket:id="updated" type="text" />
+		<button wicket:id="submit" type="button"></button>
+	</form>
+
+	<form wicket:id="confirmation">
+		<input wicket:id="text" type="text" />
+		<div wicket:id="panel"></div>
+		<button wicket:id="submit" type="button"></button>
+	</form>
+
+	<form wicket:id="state">
+		<input wicket:id="text" type="text" />
+		<input wicket:id="updated" type="text" />
+		<input wicket:id="disabled" type="text" />
+		<button wicket:id="submit" type="button"></button>
+		<button wicket:id="disable" type="button"></button>
+		<a wicket:id="clearInput"></a>
+		<button wicket:id="submitWithClearInput" type="button"></button>
+		<a wicket:id="hide"></a>
+		<a wicket:id="restore"></a>
+		<a wicket:id="refresh"></a>
+	</form>
+
+	<form wicket:id="outcome">
+		<input wicket:id="text" type="text" />
+		<input wicket:id="lockable" type="text" />
+		<button wicket:id="submit" type="button"></button>
+		<button wicket:id="submitWithPageRefresh" type="button"></button>
+		<button wicket:id="submitWithLock" type="button"></button>
+		<button wicket:id="plainSubmitWithTextHidden" type="submit"></button>
+		<a wicket:id="showText"></a>
+	</form>
+
+	<div wicket:id="popup"></div>
+	<button wicket:id="openPopup" type="button"></button>
+
+	<form wicket:id="host">
+		<input wicket:id="text" type="text" />
+		<button wicket:id="submit" type="button"></button>
+		<div wicket:id="popup"></div>
+		<button wicket:id="openPopup" type="button"></button>
+	</form>
+</body>
+</html>

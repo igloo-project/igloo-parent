@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:panel>
+	<div class="card">
+		<div class="card-header">
+			<div class="card-header-title">Forms imbriqués</div>
+		</div>
+		<div class="card-body">
+			<form wicket:id="root" class="border rounded p-3 mt-3">
+				<div class="heading-section">Form racine</div>
+				<p class="text-muted">Envoie aussi « imbriqué » et « enveloppe », mais pas les IndependentNestedForm.</p>
+				<div wicket:id="sample"></div>
+				<form wicket:id="nested" class="border rounded p-3 mt-3">
+					<div class="heading-section">Form imbriqué</div>
+					<p class="text-muted">Seul ce form est validé.</p>
+					<div wicket:id="sample"></div>
+				</form>
+				<form wicket:id="independent" class="border rounded p-3 mt-3">
+					<div class="heading-section">IndependentNestedForm</div>
+					<p class="text-muted">Valide ce form et celui imbriqué dedans, jamais le form racine.</p>
+					<div wicket:id="sample"></div>
+					<form wicket:id="nested" class="border rounded p-3 mt-3">
+						<div class="heading-section">Form imbriqué dans l'IndependentNestedForm</div>
+						<p class="text-muted">Seul ce form est validé.</p>
+						<div wicket:id="sample"></div>
+					</form>
+				</form>
+				<form wicket:id="wrapper" class="border rounded p-3 mt-3">
+					<div class="heading-section">Form enveloppe (wantSubmitOnNestedFormSubmit)</div>
+					<p class="text-muted">Validé aussi quand on envoie le form qu'il contient.</p>
+					<div wicket:id="sample"></div>
+					<form wicket:id="nested" class="border rounded p-3 mt-3">
+						<div class="heading-section">Form contenu</div>
+						<p class="text-muted">Valide aussi le form enveloppe.</p>
+						<div wicket:id="sample"></div>
+					</form>
+				</form>
+			</form>
+		</div>
+	</div>
+</wicket:panel>
+</html>

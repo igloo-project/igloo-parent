@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:panel>
+	<div class="card">
+		<div class="card-header">
+			<div class="card-header-title">Tous les types de champs</div>
+		</div>
+		<div class="card-body">
+			<p class="text-muted">Tous les champs sont obligatoires, sauf « Facultatif » et « Désactivé ».</p>
+			<form wicket:id="form">
+				<div class="row row-form">
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="text" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<input wicket:id="text" class="form-control" type="text" />
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="textArea" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<textarea wicket:id="textArea" class="form-control" rows="2"></textarea>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="password" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<input wicket:id="password" class="form-control" type="password" />
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="number" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<input wicket:id="number" class="form-control" type="text" />
+								<div class="form-text">Saisir « abc » pour une erreur de conversion.</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="inputGroup" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<div class="input-group">
+									<span class="input-group-text" aria-hidden="true"><span class="fa fa-fw fa-user" /></span>
+									<input wicket:id="inputGroup" class="form-control" type="text" />
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<div class="col-form-label form-label">Label flottant</div>
+							</div>
+							<div class="col-md-8">
+								<div class="form-floating">
+									<input wicket:id="floating" class="form-control" type="text" />
+									<label wicket:for="floating"><wicket:label /></label>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="select" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<select wicket:id="select" class="form-select"></select>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="select2" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<select wicket:id="select2" class="form-control"></select>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="select2Multiple" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<select wicket:id="select2Multiple" class="form-control"></select>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="select2Ajax" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<select wicket:id="select2Ajax" class="form-control"></select>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="date" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<vue-date-picker wicket:id="date"></vue-date-picker>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<div class="col-form-label form-label">Datepicker Vue (période)</div>
+							</div>
+							<div class="col-md-8">
+								<vue-date-picker wicket:id="dateTimeRange"></vue-date-picker>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="jqueryUiDate" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<input wicket:id="jqueryUiDate" class="form-control" type="text" />
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="file" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<input wicket:id="file" class="form-control" type="file" />
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="checkBox" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<div class="form-check form-switch form-control-plaintext">
+									<input wicket:id="checkBox" class="form-check-input" type="checkbox" role="switch" />
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<div class="col-form-label form-label">RadioGroup</div>
+							</div>
+							<div class="col-md-8">
+								<div wicket:id="radioGroup" class="form-control-plaintext">
+									<div class="form-check form-check-inline">
+										<input wicket:id="a" class="form-check-input" type="radio" />
+										<label wicket:for="a" class="form-check-label"><wicket:label /></label>
+									</div>
+									<div class="form-check form-check-inline">
+										<input wicket:id="b" class="form-check-input" type="radio" />
+										<label wicket:for="b" class="form-check-label"><wicket:label /></label>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<div class="col-form-label form-label">CheckGroup (sur wicket:container)</div>
+							</div>
+							<div class="col-md-8">
+								<wicket:container wicket:id="checkGroup">
+									<div class="form-check form-check-inline">
+										<input wicket:id="a" class="form-check-input" type="checkbox" />
+										<label wicket:for="a" class="form-check-label"><wicket:label /></label>
+									</div>
+									<div class="form-check form-check-inline">
+										<input wicket:id="b" class="form-check-input" type="checkbox" />
+										<label wicket:for="b" class="form-check-label"><wicket:label /></label>
+									</div>
+								</wicket:container>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<div class="col-form-label form-label">FormComponentPanel</div>
+							</div>
+							<div class="col-md-8">
+								<div wicket:id="panel"></div>
+								<div class="form-text">Les deux valeurs doivent être identiques : sinon, seule la seconde est en erreur.</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="optional" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<input wicket:id="optional" class="form-control" type="text" />
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="disabled" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<input wicket:id="disabled" class="form-control" type="text" />
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row g-2 justify-content-end mt-3">
+					<div class="col-auto">
+						<button wicket:id="submitWithoutProcessing" class="btn btn-outline-secondary" type="button">Envoyer sans validation</button>
+					</div>
+					<div class="col-auto">
+						<button wicket:id="submit" class="btn btn-outline-primary" type="submit">Envoyer (sans Ajax)</button>
+					</div>
+					<div class="col-auto">
+						<button wicket:id="ajaxSubmit" class="btn btn-primary" type="button">Envoyer (Ajax)</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</wicket:panel>
+</html>

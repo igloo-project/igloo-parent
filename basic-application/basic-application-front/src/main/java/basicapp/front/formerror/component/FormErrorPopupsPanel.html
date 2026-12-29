@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:panel>
+	<div wicket:id="formPopup"></div>
+	<div wicket:id="independentNestedFormPopup"></div>
+
+	<div class="card">
+		<div class="card-header">
+			<div class="card-header-title">Popups</div>
+		</div>
+		<div class="card-body">
+			<div class="row g-2">
+				<div class="col-auto">
+					<button wicket:id="openFormPopup" class="btn btn-primary" type="button">Popup avec Form</button>
+				</div>
+				<div class="col-auto">
+					<button wicket:id="openIndependentNestedFormPopup" class="btn btn-primary" type="button">Popup avec IndependentNestedForm</button>
+				</div>
+			</div>
+			<form wicket:id="host" class="border rounded p-3 mt-3">
+				<div class="heading-section">Form contenant une popup</div>
+				<p class="text-muted">La popup contient un IndependentNestedForm : chacun des deux forms s'envoie sans l'autre.</p>
+				<div wicket:id="popup"></div>
+				<div wicket:id="sample"></div>
+				<div class="row g-2 justify-content-end mt-1">
+					<div class="col-auto">
+						<button wicket:id="openPopup" class="btn btn-outline-secondary" type="button">Ouvrir la popup du form</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</wicket:panel>
+</html>

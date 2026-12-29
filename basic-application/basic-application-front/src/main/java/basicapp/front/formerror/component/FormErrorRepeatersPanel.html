@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:panel>
+	<div class="card">
+		<div class="card-header">
+			<div class="card-header-title">Répéteurs</div>
+		</div>
+		<div class="card-body">
+			<p class="text-muted">Après réaffichage du form, les lignes recréées perdent leur erreur et leur saisie.</p>
+			<form wicket:id="form">
+				<div class="row g-4">
+					<div class="col-md-4">
+						<div class="heading-section">CollectionView avec ReuseIfModelsEqualStrategy</div>
+						<div wicket:id="reused" class="row row-form-group form-group">
+							<div class="col-4">
+								<label wicket:for="text" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-8">
+								<input wicket:id="text" class="form-control" type="text" />
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="heading-section">CollectionView sans stratégie de réutilisation</div>
+						<div wicket:id="recreated" class="row row-form-group form-group">
+							<div class="col-4">
+								<label wicket:for="text" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-8">
+								<input wicket:id="text" class="form-control" type="text" />
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="heading-section">ListView avec reuseItems</div>
+						<div wicket:id="listView" class="row row-form-group form-group">
+							<div class="col-4">
+								<label wicket:for="text" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-8">
+								<input wicket:id="text" class="form-control" type="text" />
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row g-2 justify-content-end mt-3">
+					<div class="col-auto">
+						<button wicket:id="add" class="btn btn-outline-secondary" type="button">Ajouter une ligne</button>
+					</div>
+					<div class="col-auto">
+						<button wicket:id="remove" class="btn btn-outline-secondary" type="button">Retirer une ligne</button>
+					</div>
+					<div class="col-auto">
+						<button wicket:id="ajaxSubmitWithRefresh" class="btn btn-outline-primary" type="button">Envoyer (Ajax) et réafficher le form</button>
+					</div>
+					<div class="col-auto">
+						<button wicket:id="ajaxSubmit" class="btn btn-primary" type="button">Envoyer (Ajax)</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</wicket:panel>
+</html>

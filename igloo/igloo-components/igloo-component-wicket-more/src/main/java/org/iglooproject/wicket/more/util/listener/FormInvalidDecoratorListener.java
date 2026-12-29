@@ -37,7 +37,6 @@ public final class FormInvalidDecoratorListener {
     application.getComponentPreOnBeforeRenderListeners().add(PRE_ON_BEFORE_RENDER_LISTENER);
     application.getComponentPostOnBeforeRenderListeners().add(POST_ON_BEFORE_RENDER_LISTENER);
     application.getComponentOnAfterRenderListeners().add(ON_AFTER_RENDER_LISTENER);
-    // TODO FLA : supprimer ce listener ajax ?
     application.getAjaxRequestTargetListeners().add(AJAX_LISTENER);
     FormProcessedListener.init(application);
   }
@@ -231,6 +230,12 @@ public final class FormInvalidDecoratorListener {
                             ((IVueComponent) formComponent)
                                 .jsRemoveCssClass(target, IS_INVALID_CSS_CLASS);
                           }
+                          target.appendJavaScript(
+                              "document.getElementById('%s')?.classList.toggle('%s', %s);"
+                                  .formatted(
+                                      formComponent.getMarkupId(),
+                                      IS_INVALID_CSS_CLASS,
+                                      isInvalid(formComponent)));
                           return;
                         }
                         if (!isInvalid(formComponent)) {

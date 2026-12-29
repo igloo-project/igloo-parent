@@ -77,6 +77,7 @@ export function mount(id: string, config: DatePickerConfig): void {
   render(h(WicketDatePicker, { id, config }), host);
   hosts.set(id, host);
   linkLabels(id);
+  syncCssClass(id, host);
 }
 
 /** Unmounts the datepicker `id`, if mounted. The host is left empty in the page. */
@@ -214,6 +215,16 @@ function linkLabels(id: string): void {
   document.querySelectorAll<HTMLLabelElement>(`label[for="${id}"]`).forEach(label => {
     label.htmlFor = `dp-input-${id}`;
   });
+}
+
+function syncCssClass(id: string, host: HTMLElement): void {
+  const sync = (): void => {
+    if (hosts.get(id) === host) {
+      changeInputClasses(id, 'is-invalid', host.classList.contains('is-invalid'));
+    }
+  };
+  sync();
+  new MutationObserver(sync).observe(host, { attributeFilter: ['class'] });
 }
 
 function changeInputClasses(id: string, cssClass: string, add: boolean): void {

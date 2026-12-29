@@ -1,5 +1,6 @@
 package igloo.bootstrap.modal;
 
+import igloo.wicket.behavior.FormInvalidFieldBehavior;
 import igloo.wicket.feedback.FeedbackUtils;
 import org.apache.wicket.Component;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -58,6 +59,7 @@ public abstract class AbstractAjaxModalPopupPanel<O> extends AbstractModalPopupP
     onShow(target);
     if (resetInputOnShow) {
       visitChildren(Form.class, (IVisitor<Form<?>, Void>) (component, _) -> component.clearInput());
+      FormInvalidFieldBehavior.clear(this);
     }
     visitChildren(IAjaxModalShowListener.class, new OnShowVisitor<>(target));
     FeedbackUtils.refreshFeedback(target, getPage());

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:panel>
+	<div class="card">
+		<div class="card-header">
+			<div class="card-header-title">Champs désactivés ou cachés</div>
+		</div>
+		<div class="card-body">
+			<p class="text-muted">Envoyer à vide, puis désactiver ou cacher un champ et le faire revenir.</p>
+			<form wicket:id="form">
+				<div class="row row-form">
+					<div class="col-12">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="disabled" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-5">
+								<input wicket:id="disabled" class="form-control" type="text" />
+								<div class="form-text">Désactivé : pas de rouge. Réactivé : le rouge revient, sauf si le formulaire a été envoyé entre-temps.</div>
+							</div>
+							<div class="col-md-3">
+								<button wicket:id="toggleDisabled" class="btn btn-outline-secondary" type="button">Désactiver / Réactiver</button>
+							</div>
+						</div>
+					</div>
+					<div class="col-12">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="hidden" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-5">
+								<input wicket:id="hidden" class="form-control" type="text" />
+								<div class="form-text">Réaffiché : le rouge revient, sauf si le formulaire a été envoyé entre-temps.</div>
+							</div>
+							<div class="col-md-3">
+								<button wicket:id="toggleHidden" class="btn btn-outline-secondary" type="button">Cacher / Réafficher</button>
+							</div>
+						</div>
+					</div>
+					<div class="col-12">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="hiddenCleared" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-5">
+								<input wicket:id="hiddenCleared" class="form-control" type="text" />
+								<div class="form-text">FormInvalidFieldBehavior.clear(champ) : réaffiché, il revient sans rouge.</div>
+							</div>
+							<div class="col-md-3">
+								<button wicket:id="toggleHiddenCleared" class="btn btn-outline-secondary" type="button">Cacher / Réafficher</button>
+							</div>
+						</div>
+					</div>
+					<div class="col-12">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="type" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-5">
+								<select wicket:id="type" class="form-select"></select>
+								<div class="form-text">« Autre » affiche le champ « Précisez » (UpdateOnChangeAjaxEventBehavior).</div>
+							</div>
+						</div>
+					</div>
+					<div wicket:id="otherContainer" class="col-12">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="other" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-5">
+								<input wicket:id="other" class="form-control" type="text" />
+								<div class="form-text">Changer le type, puis revenir sur « Autre » : le rouge revient, sauf si le formulaire a été envoyé entre-temps.</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row g-2 justify-content-end mt-3">
+					<div class="col-auto">
+						<button wicket:id="submit" class="btn btn-outline-primary" type="submit">Envoyer (sans Ajax)</button>
+					</div>
+					<div class="col-auto">
+						<button wicket:id="ajaxSubmit" class="btn btn-primary" type="button">Envoyer (Ajax)</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</wicket:panel>
+</html>

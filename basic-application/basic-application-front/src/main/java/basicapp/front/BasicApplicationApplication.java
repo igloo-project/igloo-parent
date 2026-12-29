@@ -26,6 +26,7 @@ import basicapp.front.console.common.component.ConsoleAccessHeaderAdditionalCont
 import basicapp.front.console.common.component.ConsoleHeaderAdditionalContentPanel;
 import basicapp.front.console.common.component.ConsoleHeaderEnvironmentPanel;
 import basicapp.front.console.notification.demo.page.ConsoleNotificationDemoListPage;
+import basicapp.front.formerror.page.FormErrorPage;
 import basicapp.front.history.renderer.IHistoryValueRenderer;
 import basicapp.front.navigation.page.HomePage;
 import basicapp.front.navigation.page.MaintenancePage;
@@ -58,6 +59,7 @@ import igloo.console.navigation.page.ConsoleLoginFailurePage;
 import igloo.console.navigation.page.ConsoleLoginSuccessPage;
 import igloo.console.navigation.page.ConsoleSignInPage;
 import igloo.console.template.ConsoleConfiguration;
+import igloo.wicket.behavior.FormInvalidFieldBehavior;
 import igloo.wicket.convert.EnumClassAwareConverterLocator;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -87,7 +89,6 @@ import org.iglooproject.wicket.more.rendering.LocaleRenderer;
 import org.iglooproject.wicket.more.security.page.LoginFailurePage;
 import org.iglooproject.wicket.more.security.page.LoginSuccessPage;
 import org.iglooproject.wicket.more.util.convert.HibernateProxyAwareConverterLocator;
-import org.iglooproject.wicket.more.util.listener.FormInvalidDecoratorListener;
 import org.springframework.beans.factory.annotation.Autowired;
 
 @SuppressWarnings("squid:S6813")
@@ -139,7 +140,7 @@ public class BasicApplicationApplication extends CoreWicketAuthenticatedApplicat
                 new ClassStringResourceLoader(BasicApplicationNavigationResources.class),
                 new ClassStringResourceLoader(BasicApplicationNotificationResources.class)));
 
-    FormInvalidDecoratorListener.init(this);
+    FormInvalidFieldBehavior.init(this);
   }
 
   @Override
@@ -192,6 +193,9 @@ public class BasicApplicationApplication extends CoreWicketAuthenticatedApplicat
 
     // Profile
     mountPage("/profile/", ProfilePage.class);
+
+    // Form error
+    mountPage("/form-error/", FormErrorPage.class);
 
     // Reference data
     mountPage("/reference-data/", ReferenceDataPage.class);

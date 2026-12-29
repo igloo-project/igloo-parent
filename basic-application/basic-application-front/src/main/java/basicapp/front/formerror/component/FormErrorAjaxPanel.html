@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:panel>
+	<div class="card">
+		<div class="card-header">
+			<div class="card-header-title">Champs mis à jour en Ajax</div>
+		</div>
+		<div class="card-body">
+			<form wicket:id="form">
+				<div class="row row-form">
+					<div class="col-12">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="updating" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<input wicket:id="updating" class="form-control" type="text" />
+								<div class="form-text">AjaxFormComponentUpdatingBehavior : l'erreur (moins de 3 caractères) apparaît en quittant le champ.</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-12">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="updateOnChange" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<input wicket:id="updateOnChange" class="form-control" type="text" />
+								<div class="form-text">UpdateOnChangeAjaxEventBehavior : ne signale jamais d'erreur au changement, seulement à l'envoi.</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-12">
+						<div class="row row-form-group form-group">
+							<div class="col-md-4">
+								<label wicket:for="neighbour" class="col-form-label form-label"><wicket:label /></label>
+							</div>
+							<div class="col-md-8">
+								<input wicket:id="neighbour" class="form-control" type="text" />
+								<div class="form-text">La saisie en cours ici doit survivre aux erreurs des autres champs.</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row g-2 justify-content-end mt-3">
+					<div class="col-auto">
+						<button wicket:id="link" class="btn btn-outline-secondary" type="button">Action Ajax sans rapport</button>
+					</div>
+					<div class="col-auto">
+						<button wicket:id="ajaxSubmit" class="btn btn-primary" type="button">Envoyer (Ajax)</button>
+					</div>
+				</div>
+			</form>
+			<div class="col-12 mt-3">
+				<div class="row row-form-group form-group">
+					<div class="col-md-4">
+						<label wicket:for="alone" class="col-form-label form-label"><wicket:label /></label>
+					</div>
+					<div class="col-md-8">
+						<div class="form-check form-control-plaintext">
+							<input wicket:id="alone" class="form-check-input" type="checkbox" />
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</wicket:panel>
+</html>

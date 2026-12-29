@@ -230,8 +230,9 @@ other datepicker, which is reactive.
 
 ## Validation feedback
 
-The fields implement `IVueComponent`: `FormInvalidDecoratorListener` adds and removes the `is-invalid`
-class on the datepicker input after each Ajax submission, as for other fields.
+`FormInvalidFieldBehavior` sets the `is-invalid` class on the `<vue-date-picker>` tag, and the
+datepicker copies it to its input. `FormInvalidDecoratorListener` only does it on Ajax requests:
+after a submit without Ajax, the datepicker is not shown invalid.
 
 ## Locales
 

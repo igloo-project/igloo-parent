@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:panel>
+	<div wicket:id="body">
+		<form wicket:id="form">
+			<div wicket:id="sample"></div>
+			<form wicket:id="independent" class="border rounded p-3 mt-3">
+				<div class="heading-section">IndependentNestedForm</div>
+				<p class="text-muted">S'envoie seul, et n'est pas envoyé par « Sauvegarder ».</p>
+				<div wicket:id="sample"></div>
+			</form>
+			<form wicket:id="nested" class="border rounded p-3 mt-3">
+				<div class="heading-section">Form imbriqué</div>
+				<p class="text-muted">Envoyé aussi par « Sauvegarder ».</p>
+				<div wicket:id="sample"></div>
+			</form>
+		</form>
+	</div>
+	<div wicket:id="footer">
+		<button wicket:id="cancel" class="btn btn-outline-secondary" type="button">
+			<wicket:message key="common.action.cancel" />
+		</button>
+		<button wicket:id="save" class="btn btn-success" type="button">
+			<span class="fa fa-fw fa-check" />
+			<wicket:message key="common.action.save" />
+		</button>
+	</div>
+</wicket:panel>
+</html>

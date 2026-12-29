@@ -239,6 +239,55 @@ describe('vue datepicker', () => {
       expect(datePickerInput('start')!.classList).not.toContain('is-invalid');
     });
 
+    it('follows the is-invalid class of its host', async () => {
+      renderPage({ start: {}, end: {} });
+      const host = document.getElementById('start')!;
+
+      host.classList.add('is-invalid');
+      await flush();
+      expect([...datePickerInput('start')!.classList]).toEqual(expect.arrayContaining(['form-control', 'is-invalid']));
+      expect(datePickerInput('end')!.classList).not.toContain('is-invalid');
+
+      host.classList.remove('is-invalid');
+      await flush();
+      expect(datePickerInput('start')!.classList).toContain('form-control');
+      expect(datePickerInput('start')!.classList).not.toContain('is-invalid');
+    });
+
+    it('stays invalid when another class of its host changes', async () => {
+      renderPage({ start: {} });
+      const host = document.getElementById('start')!;
+      host.classList.add('is-invalid');
+      await flush();
+
+      host.classList.add('highlight');
+      await flush();
+
+      expect([...datePickerInput('start')!.classList]).toEqual(expect.arrayContaining(['form-control', 'is-invalid']));
+    });
+
+    it('is invalid from the first rendering when its host is', async () => {
+      renderPage({ start: {} });
+      document.getElementById('container')!.innerHTML =
+        '<vue-date-picker id="start" class="is-invalid"></vue-date-picker>';
+
+      tester.renderHead('start');
+      await flush();
+
+      expect([...datePickerInput('start')!.classList]).toEqual(expect.arrayContaining(['form-control', 'is-invalid']));
+    });
+
+    it('ignores the is-invalid class of its previous host', async () => {
+      renderPage({ start: {} });
+
+      document.getElementById('start')!.classList.add('is-invalid');
+      refresh('start');
+      await flush();
+
+      expect(datePickerInput('start')!.classList).toContain('form-control');
+      expect(datePickerInput('start')!.classList).not.toContain('is-invalid');
+    });
+
     it('ignores a datepicker absent from the page', () => {
       // Wicket sends these calls for every Vue component of the page, rendered or not
       expect(() => tester.appendInputCssClass('missing', 'is-invalid')).not.toThrow();

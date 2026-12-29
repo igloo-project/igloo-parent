@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:panel>
+	<div class="row row-form">
+		<div class="col-12">
+			<div class="row row-form-group form-group">
+				<div class="col-md-4">
+					<label wicket:for="text" class="col-form-label form-label"><wicket:label /></label>
+				</div>
+				<div class="col-md-8">
+					<input wicket:id="text" class="form-control" type="text" />
+				</div>
+			</div>
+		</div>
+		<div class="col-12">
+			<div class="row row-form-group form-group">
+				<div class="col-md-4">
+					<label wicket:for="select2" class="col-form-label form-label"><wicket:label /></label>
+				</div>
+				<div class="col-md-8">
+					<select wicket:id="select2" class="form-control"></select>
+				</div>
+			</div>
+		</div>
+		<div class="col-12">
+			<div class="row row-form-group form-group">
+				<div class="col-md-4">
+					<label wicket:for="date" class="col-form-label form-label"><wicket:label /></label>
+				</div>
+				<div class="col-md-8">
+					<vue-date-picker wicket:id="date"></vue-date-picker>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row g-2 justify-content-end mt-3">
+		<div class="col-auto">
+			<button wicket:id="submit" class="btn btn-outline-primary" type="submit">Envoyer (sans Ajax)</button>
+		</div>
+		<div class="col-auto">
+			<button wicket:id="ajaxSubmit" class="btn btn-primary" type="button">Envoyer (Ajax)</button>
+		</div>
+	</div>
+</wicket:panel>
+</html>

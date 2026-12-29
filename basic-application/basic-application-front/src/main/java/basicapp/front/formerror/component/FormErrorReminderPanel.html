@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:head>
+	<style>
+		.card.is-invalid-reminder {
+			--bs-card-border-color: var(--bs-danger);
+		}
+		
+		td.is-invalid-reminder {
+			--bs-table-bg: var(--bs-danger-bg-subtle);
+		}
+	</style>
+</wicket:head>
+<wicket:panel>
+	<div class="card">
+		<div class="card-header">
+			<div class="card-header-title">Rappel d'erreur sur les cartes et les cellules</div>
+		</div>
+		<div class="card-body">
+			<p class="text-muted">Une carte ou une cellule avec form-decorator-invalid-reminder est en erreur tant qu'elle contient un champ en erreur.</p>
+			<form wicket:id="form">
+				<div class="row g-4">
+					<div class="col-md-4">
+						<div class="card form-decorator-invalid-reminder">
+							<div class="card-body">
+								<label wicket:for="text" class="form-label"><wicket:label /></label>
+								<input wicket:id="text" class="form-control" type="text" />
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="card form-decorator-invalid-reminder">
+							<div class="card-body">
+								<label wicket:for="select2" class="form-label"><wicket:label /></label>
+								<select wicket:id="select2" class="form-control"></select>
+								<div class="form-text">Envoyer sans Ajax en erreur, corriger, puis envoyer en Ajax : la carte ne doit pas rester en erreur.</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<table class="table table-bordered">
+							<tbody>
+								<tr>
+									<td class="form-decorator-invalid-reminder">
+										<label wicket:for="cell1" class="form-label"><wicket:label /></label>
+										<input wicket:id="cell1" class="form-control" type="text" />
+									</td>
+									<td class="form-decorator-invalid-reminder">
+										<label wicket:for="cell2" class="form-label"><wicket:label /></label>
+										<input wicket:id="cell2" class="form-control" type="text" />
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="col-md-4">
+						<div class="card form-decorator-invalid-reminder">
+							<div class="card-body">
+								<div wicket:id="popup"></div>
+								<button wicket:id="openPopup" class="btn btn-outline-secondary" type="button">Ouvrir la popup de la carte</button>
+								<div class="form-text">Ouvrir la popup, sauvegarder à vide, annuler, puis envoyer ce formulaire en Ajax : la carte ne doit pas être en erreur, sa popup est fermée.</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row g-2 justify-content-end mt-3">
+					<div class="col-auto">
+						<button wicket:id="submit" class="btn btn-outline-primary" type="submit">Envoyer (sans Ajax)</button>
+					</div>
+					<div class="col-auto">
+						<button wicket:id="ajaxSubmit" class="btn btn-primary" type="button">Envoyer (Ajax)</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</wicket:panel>
+</html>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd">
+<wicket:panel>
+	<div class="card">
+		<div class="card-header">
+			<div class="card-header-title">Page rechargée après un envoi réussi</div>
+		</div>
+		<div class="card-body">
+			<p class="text-muted">Envoyer à vide, remplir le champ, puis envoyer à nouveau.</p>
+			<form wicket:id="form">
+				<label wicket:for="text" class="form-label"><wicket:label /></label>
+				<input wicket:id="text" class="form-control" type="text" />
+				<div class="form-text">target.add(getPage()) : même page côté serveur, la saisie est conservée et le champ ne doit plus être rouge.</div>
+				<div class="form-text">setResponsePage(FormErrorPage.class) : nouvelle page, champ vide et sans rouge.</div>
+				<div class="row g-2 justify-content-end mt-3">
+					<div class="col-auto">
+						<button wicket:id="submitWithPageRefresh" class="btn btn-primary" type="button">Envoyer, puis target.add(getPage())</button>
+					</div>
+					<div class="col-auto">
+						<button wicket:id="submitWithNewPage" class="btn btn-outline-primary" type="button">Envoyer, puis nouvelle page</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</wicket:panel>
+</html>
